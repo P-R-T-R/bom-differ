@@ -1,0 +1,42 @@
+name: Distribution checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  distribution-checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate distribution files, history, scripts and Compose
+        run: python3 tools/check_distribution.py --compose --history
+      - name: Lint workflows and scan Git history
+        shell: bash
+        run: |
+          set -euo pipefail
+          tools=$(mktemp -d)
+          cd "$tools"
+          gitleaks=gitleaks_8.30.1_linux_x64.tar.gz
+          actionlint=actionlint_1.7.12_linux_amd64.tar.gz
+          curl --proto '=https' --proto-redir '=https' --tlsv1.2 --fail --silent --show-error --location \
+            --output "$gitleaks" "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/$gitleaks"
+          curl --proto '=https' --proto-redir '=https' --tlsv1.2 --fail --silent --show-error --location \
+            --output "$actionlint" "https://github.com/rhysd/actionlint/releases/download/v1.7.12/$actionlint"
+          sha256sum --check <<EOF
+          551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $gitleaks
+          8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $actionlint
+          EOF
+          tar -xzf "$gitleaks" gitleaks
+          tar -xzf "$actionlint" actionlint
+          cd "$GITHUB_WORKSPACE"
+          "$tools/actionlint"
+          "$tools/gitleaks" git --log-opts=HEAD --redact=100 --no-banner

@@ -1,0 +1,76 @@
+name: Verify published release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Approved release tag version without the v prefix
+        required: true
+        type: string
+      backend_package:
+        description: Approved backend package path in ghcr.io, including its namespace
+        required: true
+        type: string
+      gateway_package:
+        description: Approved gateway package path in ghcr.io, including its namespace
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  verify-downloads:
+    if: github.repository == 'P-R-T-R/bom-differ' && github.ref == 'refs/heads/main' && github.ref_protected
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Select the public release tag
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          git fetch --no-tags --depth=1 https://github.com/P-R-T-R/bom-differ.git "refs/tags/v$RELEASE_VERSION"
+          git checkout --detach FETCH_HEAD
+      - name: Verify the public release and both registry manifests anonymously
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+          BACKEND_PACKAGE: ${{ inputs.backend_package }}
+          GATEWAY_PACKAGE: ${{ inputs.gateway_package }}
+        run: |
+          python3 -B tools/verify_release.py --version "$RELEASE_VERSION" \
+            --backend-package "$BACKEND_PACKAGE" --gateway-package "$GATEWAY_PACKAGE" \
+            --output "$RUNNER_TEMP/customer-download"
+      - name: Authenticate the release and run the installed product
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh attestation trusted-root > "$RUNNER_TEMP/independent-trusted-root.jsonl"
+          python3 -B tools/verify_offline.py --directory "$RUNNER_TEMP/customer-download" \
+            --trusted-root "$RUNNER_TEMP/independent-trusted-root.jsonl" --workflow-commit "$(git rev-parse HEAD)"
+          cd "$RUNNER_TEMP/customer-download"
+          label="bom-differ-$RELEASE_VERSION-linux-amd64"
+          tar --no-same-owner -xzf "$label.tar.gz"
+          cd "$label"
+          export BOM_DIFF_CUSTOMER_PROJECT=bom-public-acceptance
+          export BOM_DIFF_CUSTOMER_STATE_DIR="$RUNNER_TEMP/customer-operator"
+          ./verify.sh
+          ./init-auth.sh
+          trap './uninstall.sh' EXIT
+          ./install.sh
+          ./smoke.sh
+          docker restart "$BOM_DIFF_CUSTOMER_PROJECT-backend-1" "$BOM_DIFF_CUSTOMER_PROJECT-gateway-1" >/dev/null
+          ./install.sh
+          ./smoke.sh
+          ./uninstall.sh
+          trap - EXIT
+          test -z "$(docker ps -aq --filter "label=com.docker.compose.project=$BOM_DIFF_CUSTOMER_PROJECT")"
+          test -z "$(docker network ls -q --filter "label=com.docker.compose.project=$BOM_DIFF_CUSTOMER_PROJECT")"

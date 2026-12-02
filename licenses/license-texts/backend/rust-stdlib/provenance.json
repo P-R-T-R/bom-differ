@@ -1,0 +1,102 @@
+{
+  "rustVersion": "1.96.1",
+  "gitCommit": "31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd",
+  "files": [
+    {
+      "path": "COPYRIGHT",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd/COPYRIGHT",
+      "gitBlob": "4dad74f234eaaaa3c311ca031216e16fc9c4e940",
+      "sha256": "172020dbfd5b53a226dfde77616190a48dcff519b0bc0e6deb91a8450782c4af"
+    },
+    {
+      "path": "LICENSE-APACHE",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd/LICENSE-APACHE",
+      "gitBlob": "1b5ec8b78e237b5c3b3d812a7c0a6589d0f7161d",
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    {
+      "path": "LICENSE-MIT",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd/LICENSE-MIT",
+      "gitBlob": "a2070c4be7acd5316f8d0357ca3c12419a2f3c62",
+      "sha256": "b71bd43a069ca0641a9ecfe585ca7b3c53b5cc1608f8b68321168698e28b5ea1"
+    },
+    {
+      "path": "library/compiler-builtins/LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd/library/compiler-builtins/LICENSE.txt",
+      "gitBlob": "00ae6140bd54e1b538d833f60438e11ed8be12cf",
+      "sha256": "ab6eec6caf0fa5775e411c7a8bc6a45c4ef2956b0980b157ab74fc5cd62a928b"
+    },
+    {
+      "path": "library/compiler-builtins/libm/LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd/library/compiler-builtins/libm/LICENSE.txt",
+      "gitBlob": "2f8e41f147472510b05e0adeadf350df6f5a6b96",
+      "sha256": "3823dda7cf046602f4b4e77ec8e227863dc4736037cc85bb33d9f19febe16bb7"
+    },
+    {
+      "path": "library/portable-simd/LICENSE-APACHE",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd/library/portable-simd/LICENSE-APACHE",
+      "gitBlob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "library/portable-simd/LICENSE-MIT",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd/library/portable-simd/LICENSE-MIT",
+      "gitBlob": "0e9d2f43a06002c1fe691a06a9650e652aaadee3",
+      "sha256": "eb07d497d26e6d68fbc76e793f5e5c9cfa197df2a580e47383569c287a55edf9"
+    },
+    {
+      "path": "library/portable-simd/crates/core_simd/LICENSE-APACHE",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd/library/portable-simd/crates/core_simd/LICENSE-APACHE",
+      "gitBlob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "library/portable-simd/crates/core_simd/LICENSE-MIT",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd/library/portable-simd/crates/core_simd/LICENSE-MIT",
+      "gitBlob": "0e9d2f43a06002c1fe691a06a9650e652aaadee3",
+      "sha256": "eb07d497d26e6d68fbc76e793f5e5c9cfa197df2a580e47383569c287a55edf9"
+    },
+    {
+      "path": "library/stdarch/LICENSE-APACHE",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd/library/stdarch/LICENSE-APACHE",
+      "gitBlob": "16fe87b06e802f094b3fbb0894b137bca2b16ef1",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "path": "library/stdarch/LICENSE-MIT",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd/library/stdarch/LICENSE-MIT",
+      "gitBlob": "52d82415d8b60cd3c5858c8939fa0d8fae1aeca0",
+      "sha256": "29662666b44dff84977b46e05642cdef910bc3a93a17b5fd86e632bafa59cf21"
+    },
+    {
+      "path": "library/stdarch/crates/core_arch/LICENSE-APACHE",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd/library/stdarch/crates/core_arch/LICENSE-APACHE",
+      "gitBlob": "16fe87b06e802f094b3fbb0894b137bca2b16ef1",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "path": "library/stdarch/crates/core_arch/LICENSE-MIT",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd/library/stdarch/crates/core_arch/LICENSE-MIT",
+      "gitBlob": "52d82415d8b60cd3c5858c8939fa0d8fae1aeca0",
+      "sha256": "29662666b44dff84977b46e05642cdef910bc3a93a17b5fd86e632bafa59cf21"
+    },
+    {
+      "path": "library/stdarch/crates/intrinsic-test/LICENSE-APACHE",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd/library/stdarch/crates/intrinsic-test/LICENSE-APACHE",
+      "gitBlob": "16fe87b06e802f094b3fbb0894b137bca2b16ef1",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "path": "library/stdarch/crates/intrinsic-test/LICENSE-MIT",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd/library/stdarch/crates/intrinsic-test/LICENSE-MIT",
+      "gitBlob": "ef223ae2c7c0c899caac9cabada3c2474c653c90",
+      "sha256": "8bc20184c0ddf3006df05e89fdf7193b33dbe4c751ae59d6bb1835f71bbe70da"
+    },
+    {
+      "path": "license-metadata.json",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd/license-metadata.json",
+      "gitBlob": "e8e13fa8d859c8523861aa7d14194892af80a93f",
+      "sha256": "03018f1893ab6446dfb220b9b953de78929ad63e9a4606591b05af142ce91cdd"
+    }
+  ]
+}

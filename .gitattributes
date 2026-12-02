@@ -1,0 +1,5 @@
+* text=auto eol=lf
+licenses/** -text -whitespace
+MANIFEST.json -text
+SHA256SUMS -text
+LICENSE -text -whitespace

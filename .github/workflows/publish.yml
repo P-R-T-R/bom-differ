@@ -1,0 +1,133 @@
+name: Publish qualified release
+run-name: Publish protected catalog from ${{ github.sha }}
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: bom-differ-stable-publication
+  cancel-in-progress: false
+
+jobs:
+  seed:
+    if: github.repository_id == '1480315618' && github.actor_id == '73823083' && github.triggering_actor == 'P-R-T-R' && github.ref == 'refs/heads/main' && github.ref_protected
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      actions: read
+      contents: write # Read the unpublished draft and its release asset IDs.
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Install OCI copy tools
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends skopeo
+      - name: Verify the sealed draft and seed exact OCI images
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B tools/publish_release.py seed --work "$RUNNER_TEMP/seed"
+
+  publish:
+    needs: seed
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      actions: read
+      contents: write
+      id-token: write
+      attestations: write
+    outputs:
+      version: ${{ steps.prepare.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify the draft and prepare release authorization
+        id: prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B tools/publish_release.py prepare --work "$RUNNER_TEMP/publish"
+      - name: Attest the exact release checksums and authorization
+        id: attest
+        if: steps.prepare.outputs.attest == 'true'
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-path: ${{ runner.temp }}/publish/SHA256SUMS
+          predicate-type: https://github.com/P-R-T-R/bom-differ/release-authorization/v1
+          predicate-path: ${{ runner.temp }}/publish/predicate.json
+      - name: Verify proof and publish the exact GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ATTESTATION_BUNDLE: ${{ steps.attest.outputs.bundle-path }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ -n "$ATTESTATION_BUNDLE" ]]; then
+            args+=(--bundle "$ATTESTATION_BUNDLE")
+          fi
+          python3 -B tools/publish_release.py publish --work "$RUNNER_TEMP/publish" "${args[@]}"
+
+  accept:
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    env:
+      RELEASE_VERSION: ${{ needs.publish.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Download the published assets and verify the proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh attestation trusted-root > "$RUNNER_TEMP/independent-trusted-root.jsonl"
+          python3 -B tools/verify_release.py --version "$RELEASE_VERSION" \
+            --backend-package p-r-t-r/bom-differ-backend --gateway-package p-r-t-r/bom-differ-gateway \
+            --output "$RUNNER_TEMP/customer-download"
+          python3 -B tools/verify_offline.py --directory "$RUNNER_TEMP/customer-download" \
+            --trusted-root "$RUNNER_TEMP/independent-trusted-root.jsonl" --workflow-commit "$GITHUB_SHA"
+      - name: Pull both complete published images as an anonymous customer
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends skopeo
+          for role in backend gateway; do
+            expected=$(jq --exit-status -r --arg role "$role" '.images[$role].manifestDigest' MANIFEST.json)
+            skopeo copy --preserve-digests --src-no-creds --dest-oci-accept-uncompressed-layers \
+              --digestfile "$RUNNER_TEMP/$role.digest" \
+              "docker://ghcr.io/p-r-t-r/bom-differ-$role@$expected" "oci:$RUNNER_TEMP/oci-$role:verified"
+            test "$(cat "$RUNNER_TEMP/$role.digest")" = "$expected"
+          done
+      - name: Install, authenticate, compare BOMs, restart and remove
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/customer-download"
+          label="bom-differ-$RELEASE_VERSION-linux-amd64"
+          tar --extract --gzip --no-same-owner --file "$label.tar.gz"
+          cd "$label"
+          export BOM_DIFF_CUSTOMER_PROJECT=bom-public-acceptance
+          export BOM_DIFF_CUSTOMER_STATE_DIR="$RUNNER_TEMP/customer-operator"
+          ./verify.sh
+          ./init-auth.sh
+          trap './uninstall.sh' EXIT
+          ./install.sh
+          ./smoke.sh
+          docker restart "$BOM_DIFF_CUSTOMER_PROJECT-backend-1" "$BOM_DIFF_CUSTOMER_PROJECT-gateway-1" >/dev/null
+          ./install.sh
+          ./smoke.sh
+          ./uninstall.sh
+          trap - EXIT
+          test -z "$(docker ps -aq --filter "label=com.docker.compose.project=$BOM_DIFF_CUSTOMER_PROJECT")"
+          test -z "$(docker network ls -q --filter "label=com.docker.compose.project=$BOM_DIFF_CUSTOMER_PROJECT")"
