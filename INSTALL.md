@@ -1,6 +1,6 @@
 # bom differ for Linux
 
-Use these instructions with a customer release supplied under written authorization. The current repository documents a held evaluation candidate. Run the scripts from the extracted, verified archive, which supplies the release metadata and both images.
+Use these instructions with the approved customer release under the product license. The current repository documents a held evaluation candidate. Run the scripts from the extracted, verified archive, which supplies the release metadata and both images.
 
 The offline bundle runs `bom differ` on one Linux amd64 Docker host. It opens two BOM tables, compares quantities by item name, and copies the result for use in a spreadsheet.
 
@@ -9,6 +9,35 @@ The offline bundle runs `bom differ` on one Linux amd64 Docker host. It opens tw
 Use a local Linux x86-64 Docker Engine with the Docker Compose plugin. The machine needs POSIX shell, GNU Coreutils, OpenSSL, and curl, Docker access for the installer account, and a free IPv4 loopback port. The default container memory limits total 352 MiB. Allow additional memory for the host and Docker and disk space for the archive, expanded bundle and loaded images. Prepare Docker and these tools before transferring the bundle to an offline host.
 
 Bring a gzip-capable tar extractor. For exact host versions and the separate Linux offline and Docker Desktop browser results, see the [compatibility matrix](COMPATIBILITY.md).
+
+## Verify a signed public release
+
+On the connected transfer computer, install Git, GnuPG, curl and GNU sha256sum. Obtain the release tag and the full signing-subkey and primary fingerprints through your independently authenticated publisher channel. For example, use the fingerprints on the signed delivery document you received separately. Set `tag`, `signing_fpr` and `primary_fpr` to those exact values. Use uppercase fingerprints without spaces. Run the following in a fresh directory containing the downloaded offline archive and its MANIFEST.json.
+
+```sh
+set -eu
+export GNUPGHOME="$(mktemp -d)"
+chmod 700 "$GNUPGHOME"
+curl -fsSLo publisher.asc https://github.com/P-R-T-R.gpg
+gpg --batch --import publisher.asc
+git init -q catalog
+git -C catalog fetch -q --depth=1 https://github.com/P-R-T-R/bom-differ.git "refs/tags/$tag"
+git -C catalog -c gpg.format=openpgp -c gpg.program=gpg verify-commit --raw FETCH_HEAD 2>signer.status
+awk -v signer="$signing_fpr" -v primary="$primary_fpr" '
+  $1=="[GNUPG:]" && $2=="GOODSIG" {good=1}
+  $1=="[GNUPG:]" && $2=="VALIDSIG" {valid++; matchkey=($3==signer && $NF==primary)}
+  $1=="[GNUPG:]" && $2 ~ /^(EXPKEYSIG|REVKEYSIG|EXPSIG|BADSIG|ERRSIG|KEYEXPIRED|SIGEXPIRED)$/ {bad=1}
+  END {exit !(good && valid==1 && matchkey && !bad)}
+' signer.status
+git -C catalog show FETCH_HEAD:SHA256SUMS > signed-sums
+archive="bom-differ-${tag#v}-linux-amd64.tar.gz"
+awk -v archive="$archive" 'NF==2 && length($1)==64 && $1 ~ /^[0-9a-f]+$/ {
+  if ($2==archive) a++; else if ($2=="MANIFEST.json") m++; else exit 1; next
+} {exit 1} END {if (a!=1 || m!=1 || NR!=2) exit 1}' signed-sums
+sha256sum --check --strict signed-sums
+```
+
+Continue only after both files pass. Transfer the verified archive and checksum record to the offline host. A customer only needs public key material.
 
 ## Offline installation
 

@@ -1,22 +1,28 @@
-Proprietary Software License
+bom differ customer license, version 0.1.0
 
-Copyright (c) 2026 P-R-T-R-AI.
-All rights reserved.
+Copyright (c) 2026 P-R-T-R-AI. All rights reserved in the original product.
 
-This repository and its contents, including source code, documentation, designs,
-visual assets, deployment configuration, and related materials, are proprietary
-intellectual property of P-R-T-R-AI and/or its authorized rightsholders.
+P-R-T-R-AI grants the customer a non-exclusive right to install and operate
+the delivered bom differ service for the customer's own activities, including
+commercial activities. The customer may copy the delivered materials as needed
+to install, verify, back up, update, roll back and remove the service, use its
+documented interfaces and settings, and run the supplied scripts as delivered.
+This license places no limits on users, installations or duration of use.
+The product requires no online activation, license server or telemetry.
 
-No permission is granted to use, copy, modify, publish, distribute, sublicense,
-sell, host, or otherwise exploit this software or any part of it except with
-prior written permission from P-R-T-R-AI.
+Ownership of the proprietary application and original materials remains with
+the owner. Changes to the proprietary application source and original scripts
+are reserved to the owner. Redistribution, resale and creation of derivative
+products based on the proprietary application require the owner's written
+permission. Delivery does not include the private engineering repository,
+development history, build environment or publication systems.
 
-Access to this repository does not grant any license, ownership, or transfer of
-rights. Any use of this software by contractors, partners, lab infrastructure,
-or third parties must be separately authorized by P-R-T-R-AI.
+Third-party components remain subject to their own licenses. Those licenses
+govern the corresponding sources and any rights to copy, modify, replace,
+relink, redistribute or reverse engineer for debugging such modifications.
+The product terms preserve those rights and any rights or exceptions that
+applicable law makes mandatory. See the accompanying third-party notices,
+license texts and source materials.
 
-Unless required by applicable law or agreed to in writing, this software is
-provided "as is", without warranties or conditions of any kind, either express
-or implied. P-R-T-R-AI is not liable for any claim, damages, or other liability
-arising from unauthorized or authorized use of the software.
-
+Unless required by applicable law or separately agreed in writing, the
+proprietary product is provided as is, without warranties of any kind.
