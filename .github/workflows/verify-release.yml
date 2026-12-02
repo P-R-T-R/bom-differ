@@ -1,0 +1,39 @@
+name: Verify published release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Approved release tag version without the v prefix
+        required: true
+        type: string
+      backend_package:
+        description: Approved backend package path in ghcr.io, including its namespace
+        required: true
+        type: string
+      gateway_package:
+        description: Approved gateway package path in ghcr.io, including its namespace
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  verify-downloads:
+    if: github.repository == 'P-R-T-R/bom-differ' && github.ref == 'refs/heads/main' && github.ref_protected
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify the public release and both registry manifests anonymously
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+          BACKEND_PACKAGE: ${{ inputs.backend_package }}
+          GATEWAY_PACKAGE: ${{ inputs.gateway_package }}
+        run: |
+          python3 -B tools/verify_release.py --version "$RELEASE_VERSION" \
+            --backend-package "$BACKEND_PACKAGE" --gateway-package "$GATEWAY_PACKAGE"

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "product": "bom differ",
+  "version": "0.1.0-rc.1",
+  "sourceRevision": "ae9c6a6e69a65d0edcef41e9426ad1ea7275f878",
+  "platform": "linux/amd64",
+  "distributionStatus": "INTERNAL_EVALUATION_ONLY",
+  "images": {
+    "backend": {
+      "reference": "bom-differ/customer-backend:0.1.0-rc.1",
+      "imageId": "sha256:9745ea3b0cfcd88d294beba23657f1a6f83875c7030036efb23dff2ef0a3bda4",
+      "manifestDigest": "sha256:c2980feea9e38c52c23c97c637e314796f5c6b4c985c8daa6442c3dad0c487c9",
+      "archive": "images/backend.tar",
+      "archiveSha256": "8c20c769af0df7911ff375926cff0bafced7c9e0cbb48bf39b3f81c655e86a39",
+      "sbom": "sbom/backend.cdx.json",
+      "sbomSha256": "0f6859d344cdd3a9f8f2ac1b25b4bb8f3cc067c97ca0962b6cb168138c6bb588"
+    },
+    "gateway": {
+      "reference": "bom-differ/customer-gateway:0.1.0-rc.1",
+      "imageId": "sha256:db8d02e120f06232440dc01b5cd7457397091d963896a8239e9932b126399354",
+      "manifestDigest": "sha256:3cbefc4cb8e9669a9f8441a37da62de59bcef15b93c1172b8563edfbe0e2007a",
+      "archive": "images/gateway.tar",
+      "archiveSha256": "00041135da1a81d77116dfcdd18fb68acd63b4766d1abbce2cfa34385f658c72",
+      "sbom": "sbom/gateway.cdx.json",
+      "sbomSha256": "8c25ff4cd8b81d00400f68b1de704026f497d5ba17610702694d3bd912255f4b"
+    }
+  }
+}

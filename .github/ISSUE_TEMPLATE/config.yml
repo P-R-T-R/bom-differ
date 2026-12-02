@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/P-R-T-R/bom-differ/security/advisories/new
+    about: Send security-sensitive details directly to the maintainers.

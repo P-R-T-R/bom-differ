@@ -1,0 +1,106 @@
+services:
+  backend:
+    image: ${BACKEND_IMAGE_ID:?release.env is required}
+    platform: linux/amd64
+    pull_policy: never
+    restart: unless-stopped
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        BOM_DIFF_BASIC_AUTH_USERNAME="$$(cat /run/bom-differ/username)"
+        BOM_DIFF_BASIC_AUTH_PASSWORD="$$(cat /run/bom-differ/password)"
+        test -n "$$BOM_DIFF_BASIC_AUTH_USERNAME"
+        test -n "$$BOM_DIFF_BASIC_AUTH_PASSWORD"
+        export BOM_DIFF_BASIC_AUTH_USERNAME BOM_DIFF_BASIC_AUTH_PASSWORD
+        exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --no-access-log --log-level warning
+    environment:
+      BOM_DIFF_ENABLE_API_DOCS: "false"
+      BOM_DIFF_DETAILED_ERRORS: "false"
+    volumes:
+      - type: bind
+        source: ${BOM_DIFF_CUSTOMER_STATE_DIR:?initialize credentials}/credentials/backend
+        target: /run/bom-differ
+        read_only: true
+        bind:
+          create_host_path: false
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: ${BOM_DIFF_CUSTOMER_BACKEND_MEMORY_MB:-256}m
+    cpus: ${BOM_DIFF_CUSTOMER_BACKEND_CPUS:-0.5}
+    pids_limit: 128
+    networks: [backend]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).read()"]
+      interval: 5s
+      timeout: 4s
+      retries: 6
+      start_period: 5s
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+
+  gateway:
+    image: ${GATEWAY_IMAGE_ID:?release.env is required}
+    platform: linux/amd64
+    pull_policy: never
+    restart: unless-stopped
+    environment:
+      BOM_DIFF_HTTP_PORT: ${BOM_DIFF_CUSTOMER_PORT:-18021}
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        case "$$BOM_DIFF_HTTP_PORT" in
+          ''|*[!0-9]*) exit 1 ;;
+        esac
+        sed "s/@PORT@/$$BOM_DIFF_HTTP_PORT/g" /etc/nginx/bom-differ.conf.template >/tmp/nginx.conf
+        exec nginx -g 'daemon off;' -c /tmp/nginx.conf
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${BOM_DIFF_CUSTOMER_PORT:-18021}:8080"
+    volumes:
+      - type: bind
+        source: ./nginx.conf
+        target: /etc/nginx/bom-differ.conf.template
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${BOM_DIFF_CUSTOMER_STATE_DIR:?initialize credentials}/credentials/htpasswd
+        target: /run/bom-differ/htpasswd
+        read_only: true
+        bind:
+          create_host_path: false
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx:size=32m,mode=0755,uid=101,gid=101
+      - /var/run:size=4m,mode=0755,uid=101,gid=101
+      - /tmp:size=16m,mode=1777,uid=101,gid=101
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: ${BOM_DIFF_CUSTOMER_GATEWAY_MEMORY_MB:-96}m
+    cpus: ${BOM_DIFF_CUSTOMER_GATEWAY_CPUS:-0.25}
+    pids_limit: 64
+    networks: [ingress, backend]
+    healthcheck:
+      test: [CMD, wget, -qO-, "http://127.0.0.1:8080/health"]
+      interval: 5s
+      timeout: 4s
+      retries: 6
+      start_period: 5s
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+
+networks:
+  ingress:
+    driver: bridge
+  backend:
+    driver: bridge
+    internal: true

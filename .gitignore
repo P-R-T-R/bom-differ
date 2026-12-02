@@ -1,0 +1,16 @@
+# Local installation state and release assets
+.env
+.env.*
+*.env
+credentials/
+state/
+images/
+*.tar
+*.tar.gz
+*.zip
+*.key
+*.pem
+*.log
+__pycache__/
+.venv/
+LICENSE*.DRAFT
