@@ -199,6 +199,65 @@ def validate_catalog(files):
     return manifest, sums
 
 
+def render_compose(root, env):
+    return json.loads(subprocess.check_output(
+        ["docker", "compose", "--env-file", "customer-settings.env.example",
+         "-f", "compose.yaml", "config", "--format", "json"], cwd=root, env=env,
+        stderr=subprocess.PIPE,
+    ))
+
+
+def bind_creation_proof(root, env, config):
+    # Older Compose JSON omits false. Probe the same input with the explicit
+    # flags inverted to prove each omitted value came from a literal false.
+    if not any(
+        "create_host_path" not in (mount.get("bind") or {})
+        for service in config["services"].values() for mount in service.get("volumes", [])
+        if mount.get("type") == "bind"
+    ):
+        return set()
+    path = root / "compose.yaml"
+    inverted, count = re.subn(
+        rb"(?m)^([ \t]+create_host_path:[ \t]+)false(?=[ \t]*(?:#[^\r\n]*)?\r?$)",
+        rb"\g<1>true", path.read_bytes(),
+    )
+    if not count:
+        return set()
+    path.write_bytes(inverted)
+    proof = render_compose(root, env)
+    return {
+        (role, mount["target"])
+        for role, service in proof["services"].items() for mount in service.get("volumes", [])
+        if mount.get("type") == "bind" and (mount.get("bind") or {}).get("create_host_path") is True
+    }
+
+
+def check_bind_mounts(role, volumes, expected_sources, creation_proof):
+    require(len(volumes) == len(expected_sources), f"Compose {role} has an unexpected number of mounts")
+    seen = set()
+    for mount in volumes:
+        target = mount.get("target")
+        require(target in expected_sources, f"Compose {role} has an unexpected mount target")
+        label = f"Compose {role} mount {target}"
+        require(target not in seen, f"{label} is duplicated")
+        seen.add(target)
+        require(mount.get("type") == "bind", f"{label} must use a bind mount")
+        require(mount.get("read_only") is True, f"{label} must be read only")
+        source = mount.get("source")
+        require(isinstance(source, str) and Path(source).is_absolute()
+                and Path(source).resolve() == expected_sources[target],
+                f"{label} must use its expected absolute source")
+        bind = mount.get("bind", {})
+        require(set(mount) <= {"type", "source", "target", "read_only", "bind"}
+                and isinstance(bind, dict) and set(bind) <= {"create_host_path"},
+                f"{label} has unexpected mount options")
+        if "create_host_path" in bind:
+            require(bind["create_host_path"] is False, f"{label} must disable host path creation")
+        else:
+            require((role, target) in creation_proof,
+                    f"{label} must explicitly set create_host_path to false")
+
+
 def check_compose(files):
     settings = {}
     for raw in files["customer-settings.env.example"].decode().splitlines():
@@ -229,11 +288,8 @@ def check_compose(files):
             "GATEWAY_IMAGE_ID": "sha256:" + "2" * 64,
             "BOM_DIFF_CUSTOMER_STATE_DIR": str(root / "state"),
         })
-        config = json.loads(subprocess.check_output(
-            ["docker", "compose", "--env-file", "customer-settings.env.example",
-             "-f", "compose.yaml", "config", "--format", "json"], cwd=root, env=env,
-            stderr=subprocess.PIPE,
-        ))
+        config = render_compose(root, env)
+        creation_proof = bind_creation_proof(root, env, config)
     services = config["services"]
     require(set(services) == {"backend", "gateway"}, "Unexpected Compose services")
     require(set(config["networks"]) == {"backend", "ingress"}
@@ -259,12 +315,7 @@ def check_compose(files):
                 and not service.get("privileged") and not service.get("cap_add")
                 and not service.get("network_mode") and not service.get("devices")
                 and not service.get("volumes_from"), f"Unexpected runtime privilege for {role}")
-        volumes = service["volumes"]
-        require(len(volumes) == len(mounts[role])
-                and {mount["target"]: Path(mount["source"]).resolve() for mount in volumes} == mounts[role]
-                and all(mount.get("read_only") is True and mount.get("type") == "bind"
-                        and mount.get("bind", {}).get("create_host_path") is False for mount in volumes),
-                f"Unexpected bind mounts for {role}")
+        check_bind_mounts(role, service.get("volumes", []), mounts[role], creation_proof)
 
     require(not services["backend"].get("ports"), "Compose backend must not publish ports")
     ports = services["gateway"]["ports"]
