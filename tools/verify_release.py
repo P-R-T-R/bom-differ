@@ -21,7 +21,7 @@ def request(url, headers=None):
     return urllib.request.urlopen(urllib.request.Request(url, headers=headers or {}), timeout=60)
 
 
-def published_release(manifest, sums, tag):
+def published_release(manifest, sums, tag, output=None):
     archive = f"bom-differ-{manifest['version']}-linux-amd64.tar.gz"
     require(manifest["distributionStatus"] == APPROVED and manifest["version"] != FROZEN_VERSION
             and sums[archive] != FROZEN_ARCHIVE,
@@ -45,7 +45,15 @@ def published_release(manifest, sums, tag):
         require(asset["state"] == "uploaded" and asset["browser_download_url"] == url
                 and asset["digest"] == "sha256:" + expected[name], f"Unexpected metadata for {name}")
         with request(url) as reply:
-            downloaded = hashlib.file_digest(reply, "sha256").hexdigest()
+            if output is None:
+                downloaded = hashlib.file_digest(reply, "sha256").hexdigest()
+            else:
+                h = hashlib.sha256()
+                with (output / name).open("xb") as target:
+                    while chunk := reply.read(1024 * 1024):
+                        h.update(chunk)
+                        target.write(chunk)
+                downloaded = h.hexdigest()
         require(downloaded == expected[name], f"Anonymous download checksum mismatch for {name}")
 
 
@@ -69,6 +77,7 @@ def main():
     parser.add_argument("--version", required=True)
     parser.add_argument("--backend-package", required=True)
     parser.add_argument("--gateway-package", required=True)
+    parser.add_argument("--output", type=Path, help="New directory for the verified public downloads")
     args = parser.parse_args()
     packages = {"backend": args.backend_package, "gateway": args.gateway_package}
     try:
@@ -77,7 +86,9 @@ def main():
                     for package in packages.values()), "Expected distinct packages in the public GHCR namespace")
         manifest, sums = validate_catalog(read_index(Path(__file__).resolve().parents[1]))
         require(args.version == manifest["version"], "Dispatch version must match the reviewed catalog exactly")
-        published_release(manifest, sums, f"v{args.version}")
+        if args.output:
+            args.output.mkdir(mode=0o700)
+        published_release(manifest, sums, f"v{args.version}", args.output)
         for role, package in packages.items():
             registry_manifest(package, args.version, manifest["images"][role])
     except (ValueError, KeyError, TypeError, OSError) as error:
