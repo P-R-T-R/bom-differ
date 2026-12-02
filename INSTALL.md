@@ -10,35 +10,9 @@ Use a local Linux x86-64 Docker Engine with the Docker Compose plugin. The machi
 
 The preceding internal candidate was qualified on Alpine Linux 3.24.4 x86-64 with Docker Engine 29.9.3 (containerd store) and Compose 5.7.2, and on Docker Desktop Linux/amd64 Engine 29.9.2 (classic store) and Compose 5.6.1 under Windows Git Bash 5.3.15. Consult the release-specific acceptance record for this archive. Older engines and other architectures have no qualification claim.
 
-## Verify a signed public release
+## Verify the release before installation
 
-On the connected transfer computer, install Git, GnuPG, curl and GNU sha256sum. Obtain the release tag and the full signing-subkey and primary fingerprints through your independently authenticated publisher channel. For example, use the fingerprints on the signed delivery document you received separately. Set `tag`, `signing_fpr` and `primary_fpr` to those exact values. Use uppercase fingerprints without spaces. Run the following in a fresh directory containing the downloaded offline archive and its MANIFEST.json.
-
-```sh
-set -eu
-export GNUPGHOME="$(mktemp -d)"
-chmod 700 "$GNUPGHOME"
-curl -fsSLo publisher.asc https://github.com/P-R-T-R.gpg
-gpg --batch --import publisher.asc
-git init -q catalog
-git -C catalog fetch -q --depth=1 https://github.com/P-R-T-R/bom-differ.git "refs/tags/$tag"
-git -C catalog -c gpg.format=openpgp -c gpg.program=gpg verify-commit --raw FETCH_HEAD 2>signer.status
-awk -v signer="$signing_fpr" -v primary="$primary_fpr" '
-  $1=="[GNUPG:]" && $2=="GOODSIG" {good=1}
-  $1=="[GNUPG:]" && $2=="VALIDSIG" {valid++; matchkey=($3==signer && $NF==primary)}
-  $1=="[GNUPG:]" && $2 ~ /^(EXPKEYSIG|REVKEYSIG|EXPSIG|BADSIG|ERRSIG|KEYEXPIRED|SIGEXPIRED)$/ {bad=1}
-  END {exit !(good && valid==1 && matchkey && !bad)}
-' signer.status
-git -C catalog show FETCH_HEAD:SHA256SUMS > signed-sums
-archive="bom-differ-${tag#v}-linux-amd64.tar.gz"
-awk -v archive="$archive" 'NF==2 && length($1)==64 && $1 ~ /^[0-9a-f]+$/ {
-  if ($2==archive) a++; else if ($2=="MANIFEST.json") m++; else exit 1; next
-} {exit 1} END {if (a!=1 || m!=1 || NR!=2) exit 1}' signed-sums
-sha256sum --check --strict signed-sums
-```
-
-Continue only after both files pass. Transfer the verified archive and checksum record to the offline host. A customer only needs public key material.
-
+Use the release attestation and independently provisioned Sigstore trust roots to authenticate the checksum record, offline archive, manifest, and image identities. Follow [release verification](RELEASE-VERIFICATION.md) before extracting the archive. The guide inside the sealed 0.1.0 archive contains an earlier OpenPGP verification procedure. The current guide uses the published GitHub Actions attestation.
 ## Install
 
 1. Obtain the archive and its SHA-256 from your authorized distributor through a trusted channel. Compare the SHA-256 before extracting or running scripts.

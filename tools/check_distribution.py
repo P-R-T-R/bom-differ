@@ -25,6 +25,8 @@ REPOSITORY_FILES = {
     ".github/ISSUE_TEMPLATE/feature_request.yml", ".github/PULL_REQUEST_TEMPLATE.md",
     ".github/CODEOWNERS",
     ".github/workflows/distribution.yml", ".github/workflows/verify-release.yml",
+    ".github/workflows/publish.yml", "tools/publish_release.py", "tools/verify_offline.py",
+    "release-qualification.json", "RELEASE-VERIFICATION.md",
     "tools/check_distribution.py", "tools/verify_release.py", "tools/license-files.sha256",
 }
 ALLOWED = CATALOG | REPOSITORY_FILES | SCRIPTS

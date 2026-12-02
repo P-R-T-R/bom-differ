@@ -30,17 +30,28 @@ def published_release(manifest, sums, tag, output=None):
         archive: sums[archive],
         f"{archive}.sha256": digest(f"{sums[archive]}  {archive}\n".encode()),
         "MANIFEST.json": sums["MANIFEST.json"],
+        "SHA256SUMS": digest(
+            (f"{sums[archive]}  {archive}\n"
+             f"{sums['MANIFEST.json']}  MANIFEST.json\n").encode()
+        ),
     }
+    verification_files = {"release.sigstore.jsonl", "trusted-root.jsonl", "release-qualification.json"}
     api = f"https://api.github.com/repos/{REPOSITORY}"
     with request(f"{api}/releases/tags/{tag}", {"Accept": "application/vnd.github+json"}) as reply:
         release = json.load(reply)
     require(release["tag_name"] == tag and release["draft"] is False
             and release["prerelease"] is ("-rc." in tag), "Unexpected published release metadata")
     assets = release["assets"]
-    require(len(assets) == len(expected) and {a["name"] for a in assets} == expected.keys(),
+    require(len(assets) == len(expected) + len(verification_files)
+            and {a["name"] for a in assets} == set(expected) | verification_files,
             "Unexpected published release assets")
     for asset in assets:
         name = asset["name"]
+        if name in verification_files:
+            require(asset["size"] <= 4 * 1024**2
+                    and re.fullmatch(r"sha256:[0-9a-f]{64}", asset["digest"]),
+                    f"Unexpected verification material: {name}")
+            expected[name] = asset["digest"].removeprefix("sha256:")
         url = f"https://github.com/{REPOSITORY}/releases/download/{tag}/{name}"
         require(asset["state"] == "uploaded" and asset["browser_download_url"] == url
                 and asset["digest"] == "sha256:" + expected[name], f"Unexpected metadata for {name}")

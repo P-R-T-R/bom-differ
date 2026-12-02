@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "status": "QUALIFIED_FOR_OWNER_DISPATCH",
+  "version": "0.1.0",
+  "sourceRevision": "9fc59d74951c3b662c334acffd0d47e2e163e5c4",
+  "archiveSha256": "502a6069f2fd87e6646ebb5804162b3071473a49dcb930cb34a3a91e62434fb1",
+  "manifestSha256": "8b1fda1d1172438652631d6043597b0d1e31d4e3e9dc93d21445414c11bdbf8b",
+  "images": {
+    "backend": "sha256:a6daa6bd6ebbbf44e8912f3d2596a08baeb76caae2da460e2e6669b21d3b5a4f",
+    "gateway": "sha256:b7cac3443782740315bed6e2696a4fc4c50a6100a9b2137c063bbd31f4366888"
+  },
+  "qualificationEvidenceSha256": "61ec790db5a555346f593ce9656c07eb2d31b069e428b7f75765bdf78042e802",
+  "sealedAcceptanceEvidenceSha256": "78626f1a690f9fb4dac6b9e6f2c7163227b30a2924d16afe4ab339d0df778986",
+  "materialDecisionSha256": "c984bcc737bbbcb5902144c5dabcd86cf3bb340c2f0604b5ce10492ea39f69e4",
+  "securityDisposition": {
+    "id": "CVE-2025-66382",
+    "decision": "OWNER_ACCEPTED_RESIDUAL_RISK",
+    "accessProfile": "Authenticated IPv4 loopback only",
+    "reassessOn": [
+      "upstream disclosure",
+      "vendor fix",
+      "access profile change"
+    ]
+  }
+}

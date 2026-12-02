@@ -15,14 +15,6 @@ on:
         description: Approved gateway package path in ghcr.io, including its namespace
         required: true
         type: string
-      primary_fingerprint:
-        description: Full primary OpenPGP fingerprint from the authenticated delivery record
-        required: true
-        type: string
-      signing_fingerprint:
-        description: Full signing-subkey fingerprint from the authenticated delivery record
-        required: true
-        type: string
 
 permissions:
   contents: read
@@ -37,6 +29,15 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+      - name: Select the public release tag
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          git fetch --no-tags --depth=1 https://github.com/P-R-T-R/bom-differ.git "refs/tags/v$RELEASE_VERSION"
+          git checkout --detach FETCH_HEAD
       - name: Verify the public release and both registry manifests anonymously
         env:
           RELEASE_VERSION: ${{ inputs.version }}
@@ -46,34 +47,16 @@ jobs:
           python3 -B tools/verify_release.py --version "$RELEASE_VERSION" \
             --backend-package "$BACKEND_PACKAGE" --gateway-package "$GATEWAY_PACKAGE" \
             --output "$RUNNER_TEMP/customer-download"
-      - name: Authenticate the catalog and run the installed product
+      - name: Authenticate the release and run the installed product
         env:
           RELEASE_VERSION: ${{ inputs.version }}
-          PRIMARY_FPR: ${{ inputs.primary_fingerprint }}
-          SIGNING_FPR: ${{ inputs.signing_fingerprint }}
         shell: bash
         run: |
           set -euo pipefail
-          for fingerprint in "$PRIMARY_FPR" "$SIGNING_FPR"; do
-            [[ "$fingerprint" =~ ^([A-F0-9]{40}|[A-F0-9]{64})$ ]]
-          done
-          export GNUPGHOME="$RUNNER_TEMP/publisher-public-key"
-          mkdir -m 700 "$GNUPGHOME"
+          gh attestation trusted-root > "$RUNNER_TEMP/independent-trusted-root.jsonl"
+          python3 -B tools/verify_offline.py --directory "$RUNNER_TEMP/customer-download" \
+            --trusted-root "$RUNNER_TEMP/independent-trusted-root.jsonl" --workflow-commit "$(git rev-parse HEAD)"
           cd "$RUNNER_TEMP/customer-download"
-          curl --fail --silent --show-error https://github.com/P-R-T-R.gpg -o publisher.asc
-          gpg --batch --import publisher.asc
-          git init -q catalog
-          git -C catalog fetch -q --depth=1 https://github.com/P-R-T-R/bom-differ.git "refs/tags/v$RELEASE_VERSION"
-          git -C catalog -c gpg.format=openpgp -c gpg.program=gpg verify-commit --raw FETCH_HEAD 2>signer.status
-          awk -v signer="$SIGNING_FPR" -v primary="$PRIMARY_FPR" '
-            $1=="[GNUPG:]" && $2=="GOODSIG" {good=1}
-            $1=="[GNUPG:]" && $2=="VALIDSIG" {valid++; matchkey=($3==signer && $NF==primary)}
-            $1=="[GNUPG:]" && $2 ~ /^(EXPKEYSIG|REVKEYSIG|EXPSIG|BADSIG|ERRSIG|KEYEXPIRED|SIGEXPIRED)$/ {bad=1}
-            END {exit !(good && valid==1 && matchkey && !bad)}
-          ' signer.status
-          git -C catalog show FETCH_HEAD:SHA256SUMS > signed-sums
-          cmp signed-sums "$GITHUB_WORKSPACE/SHA256SUMS"
-          sha256sum --check --strict signed-sums
           label="bom-differ-$RELEASE_VERSION-linux-amd64"
           tar --no-same-owner -xzf "$label.tar.gz"
           cd "$label"

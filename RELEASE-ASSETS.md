@@ -11,3 +11,5 @@ Expected upload filenames after approval:
 - `MANIFEST.json`
 
 The sealed package is eligible for the separate publication decision. Consult the approved catalog for download availability.
+
+The published release also supplies `SHA256SUMS`, `release-qualification.json`, `release.sigstore.jsonl` and `trusted-root.jsonl`. Obtain Sigstore trusted roots independently when verifying. [Release verification](RELEASE-VERIFICATION.md)
