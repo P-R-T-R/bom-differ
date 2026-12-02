@@ -33,6 +33,7 @@ FROZEN_VERSION = "0.1.0-rc.1"
 # Keep existing version pins when adding a newly reviewed release inventory.
 LICENSE_INVENTORY_PINS = {
     FROZEN_VERSION: "3c68fb13798f466edec07244f30407e64e72b014374dc730b5a4760ce3c81663",
+    "0.1.0": "bd3bd7972c1d772c009ef9a39c9283d6a316d40cc2aaac77acbb576ad982304e",
 }
 FROZEN_ARCHIVE = "65d5f190aa5aa5bdf7647fd35731a2b7af9970c7b6af253169ee064cf632d3ea"
 FROZEN_MANIFEST = "4c8c106706137bbf27cfe87cb300440684c498c630af1437655b34764ad45a0f"
@@ -76,7 +77,19 @@ def read_blob(root, oid, path):
     data = git(root, "cat-file", "blob", oid)
     require(data and b"\0" not in data, f"Empty or binary file: {path}")
     content = data.decode("utf-8")
-    require(not PRIVATE_MARKERS.search(content), f"Private material or secret signature in {path}")
+    # Two reviewed upstream texts contain a sed expression and a standard
+    # Windows documentation path. Exempt only the exact match in exact bytes.
+    upstream_examples = {
+        ("licenses/license-texts/alpine/bzip2-1.0.8-r6/APKBUILD",
+         "7e046e9c4b1c265af9791a790049ed864c361c0949b9cd68564a48bc0f672de2"):
+            "'s:\\$(PREFIX)/man:\\$(PREFIX)/share/",
+        ("licenses/license-texts/alpine/krb5-1.22.3-r0/krb5-1.22.3.tar.gz/README",
+         "3f4031fe195ba1c50fb14f74f43ae5cc79c2b916115a92268e587a0532e1e2e5"):
+            " C:\\ProgramData\\MIT\\",
+    }
+    benign = upstream_examples.get((path, hashlib.sha256(data).hexdigest()))
+    for match in PRIVATE_MARKERS.finditer(content):
+        require(match.group() == benign, f"Private material or secret signature in {path}")
     return data
 
 

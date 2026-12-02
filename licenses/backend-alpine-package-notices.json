@@ -1,11 +1,11 @@
 [
   {
-    "name": ".python-rundeps",
-    "version": "20261105.193119",
+    "name": ".bom-python-rundeps",
+    "version": "1",
     "architecture": "noarch",
-    "license": null,
     "origin": null,
-    "upstream_url": null,
+    "license": "",
+    "upstream_url": "",
     "packaging_commit": null,
     "packaging_tree": null
   },
@@ -13,8 +13,8 @@
     "name": "alpine-baselayout",
     "version": "3.7.2-r1",
     "architecture": "x86_64",
-    "license": "GPL-2.0-only",
     "origin": "alpine-baselayout",
+    "license": "GPL-2.0-only",
     "upstream_url": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/master/main/alpine-baselayout",
     "packaging_commit": "60a7585bbab2fa0f762504eb617dbca90216e31f",
     "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/60a7585bbab2fa0f762504eb617dbca90216e31f"
@@ -23,8 +23,8 @@
     "name": "alpine-baselayout-data",
     "version": "3.7.2-r1",
     "architecture": "x86_64",
-    "license": "GPL-2.0-only",
     "origin": "alpine-baselayout",
+    "license": "GPL-2.0-only",
     "upstream_url": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/master/main/alpine-baselayout",
     "packaging_commit": "60a7585bbab2fa0f762504eb617dbca90216e31f",
     "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/60a7585bbab2fa0f762504eb617dbca90216e31f"
@@ -33,8 +33,8 @@
     "name": "alpine-keys",
     "version": "2.6-r0",
     "architecture": "x86_64",
-    "license": "MIT",
     "origin": "alpine-keys",
+    "license": "MIT",
     "upstream_url": "https://alpinelinux.org",
     "packaging_commit": "b9f23becced4d7b3ccc0fa0f28530243ccd314a0",
     "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/b9f23becced4d7b3ccc0fa0f28530243ccd314a0"
@@ -43,48 +43,38 @@
     "name": "alpine-release",
     "version": "3.24.4-r0",
     "architecture": "x86_64",
-    "license": "MIT",
     "origin": "alpine-base",
+    "license": "MIT",
     "upstream_url": "https://alpinelinux.org",
     "packaging_commit": "105b835acd9971b9770fb61f5a1ddcc133c180dc",
     "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/105b835acd9971b9770fb61f5a1ddcc133c180dc"
   },
   {
-    "name": "apk-tools",
-    "version": "3.0.9-r0",
-    "architecture": "x86_64",
-    "license": "GPL-2.0-only",
-    "origin": "apk-tools",
-    "upstream_url": "https://gitlab.alpinelinux.org/alpine/apk-tools",
-    "packaging_commit": "13685e8f2cf1c103cbba2fb9efcfcf19f4918df0",
-    "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/13685e8f2cf1c103cbba2fb9efcfcf19f4918df0"
-  },
-  {
     "name": "busybox",
-    "version": "1.37.0-r31",
+    "version": "1.37.0-r32",
     "architecture": "x86_64",
-    "license": "GPL-2.0-only",
     "origin": "busybox",
+    "license": "GPL-2.0-only",
     "upstream_url": "https://busybox.net/",
-    "packaging_commit": "c3ef5d10e6ef6528852c51f0564963e2f8c1be19",
-    "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/c3ef5d10e6ef6528852c51f0564963e2f8c1be19"
+    "packaging_commit": "b52cea3aa8201f39769a614bd1a3d422eafc8a1c",
+    "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/b52cea3aa8201f39769a614bd1a3d422eafc8a1c"
   },
   {
     "name": "busybox-binsh",
-    "version": "1.37.0-r31",
+    "version": "1.37.0-r32",
     "architecture": "x86_64",
-    "license": "GPL-2.0-only",
     "origin": "busybox",
+    "license": "GPL-2.0-only",
     "upstream_url": "https://busybox.net/",
-    "packaging_commit": "c3ef5d10e6ef6528852c51f0564963e2f8c1be19",
-    "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/c3ef5d10e6ef6528852c51f0564963e2f8c1be19"
+    "packaging_commit": "b52cea3aa8201f39769a614bd1a3d422eafc8a1c",
+    "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/b52cea3aa8201f39769a614bd1a3d422eafc8a1c"
   },
   {
     "name": "ca-certificates",
     "version": "20261020-r0",
     "architecture": "x86_64",
-    "license": "MPL-2.0 AND MIT",
     "origin": "ca-certificates",
+    "license": "MPL-2.0 AND MIT",
     "upstream_url": "https://www.mozilla.org/en-US/about/governance/policies/security-group/certs/",
     "packaging_commit": "e78f5987166c6ffbe23f6472e2e8f040298fe2da",
     "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/e78f5987166c6ffbe23f6472e2e8f040298fe2da"
@@ -93,8 +83,8 @@
     "name": "ca-certificates-bundle",
     "version": "20261020-r0",
     "architecture": "x86_64",
-    "license": "MPL-2.0 AND MIT",
     "origin": "ca-certificates",
+    "license": "MPL-2.0 AND MIT",
     "upstream_url": "https://www.mozilla.org/en-US/about/governance/policies/security-group/certs/",
     "packaging_commit": "e78f5987166c6ffbe23f6472e2e8f040298fe2da",
     "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/e78f5987166c6ffbe23f6472e2e8f040298fe2da"
@@ -103,8 +93,8 @@
     "name": "gdbm",
     "version": "1.26-r0",
     "architecture": "x86_64",
-    "license": "GPL-3.0-or-later",
     "origin": "gdbm",
+    "license": "GPL-3.0-or-later",
     "upstream_url": "https://www.gnu.org/software/gdbm/",
     "packaging_commit": "1ea03990396db618edfcc8a9a0bc6b72662bac8f",
     "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/1ea03990396db618edfcc8a9a0bc6b72662bac8f"
@@ -113,8 +103,8 @@
     "name": "keyutils-libs",
     "version": "1.6.3-r4",
     "architecture": "x86_64",
-    "license": "GPL-2.0-or-later AND LGPL-2.0-or-later",
     "origin": "keyutils",
+    "license": "GPL-2.0-or-later AND LGPL-2.0-or-later",
     "upstream_url": "https://people.redhat.com/~dhowells/keyutils/",
     "packaging_commit": "8bac74716d06c84627ab02d101fd9d2bafd0a34c",
     "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/8bac74716d06c84627ab02d101fd9d2bafd0a34c"
@@ -123,8 +113,8 @@
     "name": "krb5-conf",
     "version": "1.0-r2",
     "architecture": "x86_64",
-    "license": "MIT",
     "origin": "krb5-conf",
+    "license": "MIT",
     "upstream_url": "https://web.mit.edu/kerberos/www/",
     "packaging_commit": "4a46b2cb955e25fd6d6f913794d35bc6d876aea9",
     "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/4a46b2cb955e25fd6d6f913794d35bc6d876aea9"
@@ -133,28 +123,18 @@
     "name": "krb5-libs",
     "version": "1.22.3-r0",
     "architecture": "x86_64",
-    "license": "MIT",
     "origin": "krb5",
+    "license": "MIT",
     "upstream_url": "https://web.mit.edu/kerberos/www/",
     "packaging_commit": "95ecd1043f781a308ae20a7aa08b86070806946f",
     "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/95ecd1043f781a308ae20a7aa08b86070806946f"
   },
   {
-    "name": "libapk",
-    "version": "3.0.9-r0",
-    "architecture": "x86_64",
-    "license": "GPL-2.0-only",
-    "origin": "apk-tools",
-    "upstream_url": "https://gitlab.alpinelinux.org/alpine/apk-tools",
-    "packaging_commit": "13685e8f2cf1c103cbba2fb9efcfcf19f4918df0",
-    "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/13685e8f2cf1c103cbba2fb9efcfcf19f4918df0"
-  },
-  {
     "name": "libbz2",
     "version": "1.0.8-r6",
     "architecture": "x86_64",
-    "license": "bzip2-1.0.6",
     "origin": "bzip2",
+    "license": "bzip2-1.0.6",
     "upstream_url": "https://sourceware.org/bzip2/",
     "packaging_commit": "33283848034c9885d984c8e8697c645c57324938",
     "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/33283848034c9885d984c8e8697c645c57324938"
@@ -163,38 +143,58 @@
     "name": "libcom_err",
     "version": "1.47.4-r0",
     "architecture": "x86_64",
-    "license": "GPL-2.0-or-later AND LGPL-2.0-or-later AND BSD-3-Clause AND MIT",
     "origin": "e2fsprogs",
+    "license": "GPL-2.0-or-later AND LGPL-2.0-or-later AND BSD-3-Clause AND MIT",
     "upstream_url": "https://e2fsprogs.sourceforge.net/",
     "packaging_commit": "8683a6972cb245fbbdb535dad6435a9930bb9374",
     "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/8683a6972cb245fbbdb535dad6435a9930bb9374"
   },
   {
     "name": "libcrypto3",
-    "version": "3.5.9-r1",
+    "version": "3.5.10-r0",
     "architecture": "x86_64",
-    "license": "Apache-2.0",
     "origin": "openssl",
+    "license": "Apache-2.0",
     "upstream_url": "https://www.openssl.org/",
-    "packaging_commit": "0f4c7e8d0f5f7cebbdc2156eca4391080b732bf2",
-    "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/0f4c7e8d0f5f7cebbdc2156eca4391080b732bf2"
+    "packaging_commit": "cfb6d6707229d0229667025f983ba271d3c02bec",
+    "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/cfb6d6707229d0229667025f983ba271d3c02bec"
+  },
+  {
+    "name": "libexpat",
+    "version": "2.11.0-r0",
+    "architecture": "x86_64",
+    "origin": "expat",
+    "license": "MIT",
+    "upstream_url": "https://libexpat.github.io/",
+    "packaging_commit": "e3335f476c69ffe92817447e265ce2f18323e4ae",
+    "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/e3335f476c69ffe92817447e265ce2f18323e4ae"
   },
   {
     "name": "libffi",
-    "version": "3.5.2-r1",
+    "version": "3.8.2-r0",
     "architecture": "x86_64",
-    "license": "MIT",
     "origin": "libffi",
+    "license": "MIT",
     "upstream_url": "https://sourceware.org/libffi/",
-    "packaging_commit": "2c2a7bb4a8b16066834e90402567b2c19403a790",
-    "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/2c2a7bb4a8b16066834e90402567b2c19403a790"
+    "packaging_commit": "984e08e9a209a4782964e2d926a3b76cf3b11908",
+    "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/984e08e9a209a4782964e2d926a3b76cf3b11908"
+  },
+  {
+    "name": "libgcc",
+    "version": "15.2.0-r5",
+    "architecture": "x86_64",
+    "origin": "gcc",
+    "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+    "upstream_url": "https://gcc.gnu.org",
+    "packaging_commit": "423a8ad043d07f2c7546c8ec3e2b0384cda360ae",
+    "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/423a8ad043d07f2c7546c8ec3e2b0384cda360ae"
   },
   {
     "name": "libintl",
     "version": "1.0-r0",
     "architecture": "x86_64",
-    "license": "LGPL-2.1-or-later",
     "origin": "gettext",
+    "license": "LGPL-2.1-or-later",
     "upstream_url": "https://www.gnu.org/software/gettext/gettext.html",
     "packaging_commit": "a0b12dbf67fb047e79a1b76c6dfe6f2904d0d391",
     "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/a0b12dbf67fb047e79a1b76c6dfe6f2904d0d391"
@@ -203,8 +203,8 @@
     "name": "libncursesw",
     "version": "6.6_p20260516-r0",
     "architecture": "x86_64",
-    "license": "X11",
     "origin": "ncurses",
+    "license": "X11",
     "upstream_url": "https://invisible-island.net/ncurses/",
     "packaging_commit": "2cee8a7328d061418336ad327b512d96bcd7bc5e",
     "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/2cee8a7328d061418336ad327b512d96bcd7bc5e"
@@ -213,8 +213,8 @@
     "name": "libnsl",
     "version": "2.0.1-r2",
     "architecture": "x86_64",
-    "license": "LGPL-2.0-or-later",
     "origin": "libnsl",
+    "license": "LGPL-2.0-or-later",
     "upstream_url": "https://github.com/thkukuk/libnsl",
     "packaging_commit": "a9e2a2dc46f377eb25884f7fea9834492de7f518",
     "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/a9e2a2dc46f377eb25884f7fea9834492de7f518"
@@ -223,28 +223,28 @@
     "name": "libpanelw",
     "version": "6.6_p20260516-r0",
     "architecture": "x86_64",
-    "license": "X11",
     "origin": "ncurses",
+    "license": "X11",
     "upstream_url": "https://invisible-island.net/ncurses/",
     "packaging_commit": "2cee8a7328d061418336ad327b512d96bcd7bc5e",
     "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/2cee8a7328d061418336ad327b512d96bcd7bc5e"
   },
   {
     "name": "libssl3",
-    "version": "3.5.9-r1",
+    "version": "3.5.10-r0",
     "architecture": "x86_64",
-    "license": "Apache-2.0",
     "origin": "openssl",
+    "license": "Apache-2.0",
     "upstream_url": "https://www.openssl.org/",
-    "packaging_commit": "0f4c7e8d0f5f7cebbdc2156eca4391080b732bf2",
-    "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/0f4c7e8d0f5f7cebbdc2156eca4391080b732bf2"
+    "packaging_commit": "cfb6d6707229d0229667025f983ba271d3c02bec",
+    "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/cfb6d6707229d0229667025f983ba271d3c02bec"
   },
   {
     "name": "libtirpc",
     "version": "1.3.5-r1",
     "architecture": "x86_64",
-    "license": "BSD-3-Clause",
     "origin": "libtirpc",
+    "license": "BSD-3-Clause",
     "upstream_url": "https://sourceforge.net/projects/libtirpc/",
     "packaging_commit": "4519a8c0bafdd843397d13a9146c906ff64a6c2f",
     "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/4519a8c0bafdd843397d13a9146c906ff64a6c2f"
@@ -253,8 +253,8 @@
     "name": "libtirpc-conf",
     "version": "1.3.5-r1",
     "architecture": "x86_64",
-    "license": "BSD-3-Clause",
     "origin": "libtirpc",
+    "license": "BSD-3-Clause",
     "upstream_url": "https://sourceforge.net/projects/libtirpc/",
     "packaging_commit": "4519a8c0bafdd843397d13a9146c906ff64a6c2f",
     "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/4519a8c0bafdd843397d13a9146c906ff64a6c2f"
@@ -263,8 +263,8 @@
     "name": "libuuid",
     "version": "2.42.3-r1",
     "architecture": "x86_64",
-    "license": "BSD-3-Clause",
     "origin": "util-linux",
+    "license": "BSD-3-Clause",
     "upstream_url": "https://git.kernel.org/cgit/utils/util-linux/util-linux.git",
     "packaging_commit": "d98c55af59055e6ca60fbe36e171546918709965",
     "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/d98c55af59055e6ca60fbe36e171546918709965"
@@ -273,8 +273,8 @@
     "name": "libverto",
     "version": "0.3.2-r2",
     "architecture": "x86_64",
-    "license": "MIT",
     "origin": "libverto",
+    "license": "MIT",
     "upstream_url": "https://github.com/latchset/libverto",
     "packaging_commit": "84a227baf001b6e0208e3352b294e4d7a40e93de",
     "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/84a227baf001b6e0208e3352b294e4d7a40e93de"
@@ -283,8 +283,8 @@
     "name": "musl",
     "version": "1.2.6-r3",
     "architecture": "x86_64",
-    "license": "MIT",
     "origin": "musl",
+    "license": "MIT",
     "upstream_url": "https://musl.libc.org/",
     "packaging_commit": "8f79d39391b46d6dbf1800fb68b8212a21d5ee2e",
     "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/8f79d39391b46d6dbf1800fb68b8212a21d5ee2e"
@@ -293,8 +293,8 @@
     "name": "musl-utils",
     "version": "1.2.6-r3",
     "architecture": "x86_64",
-    "license": "MIT AND BSD-2-Clause AND GPL-2.0-or-later",
     "origin": "musl",
+    "license": "MIT AND BSD-2-Clause AND GPL-2.0-or-later",
     "upstream_url": "https://musl.libc.org/",
     "packaging_commit": "8f79d39391b46d6dbf1800fb68b8212a21d5ee2e",
     "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/8f79d39391b46d6dbf1800fb68b8212a21d5ee2e"
@@ -303,8 +303,8 @@
     "name": "ncurses-terminfo-base",
     "version": "6.6_p20260516-r0",
     "architecture": "x86_64",
-    "license": "X11",
     "origin": "ncurses",
+    "license": "X11",
     "upstream_url": "https://invisible-island.net/ncurses/",
     "packaging_commit": "2cee8a7328d061418336ad327b512d96bcd7bc5e",
     "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/2cee8a7328d061418336ad327b512d96bcd7bc5e"
@@ -313,8 +313,8 @@
     "name": "readline",
     "version": "8.3.3-r1",
     "architecture": "x86_64",
-    "license": "GPL-3.0-or-later",
     "origin": "readline",
+    "license": "GPL-3.0-or-later",
     "upstream_url": "https://tiswww.cwru.edu/php/chet/readline/rltop.html",
     "packaging_commit": "a854c03acdac188901fb012f7acbee70a36e8041",
     "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/a854c03acdac188901fb012f7acbee70a36e8041"
@@ -323,38 +323,18 @@
     "name": "scanelf",
     "version": "1.3.9-r1",
     "architecture": "x86_64",
-    "license": "GPL-2.0-only",
     "origin": "pax-utils",
+    "license": "GPL-2.0-only",
     "upstream_url": "https://wiki.gentoo.org/wiki/Hardened/PaX_Utilities",
     "packaging_commit": "c61801eeacb3ffcd9c2025b09e402153bb93fb39",
     "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/c61801eeacb3ffcd9c2025b09e402153bb93fb39"
   },
   {
-    "name": "sqlite-libs",
-    "version": "3.53.4-r0",
-    "architecture": "x86_64",
-    "license": "blessing",
-    "origin": "sqlite",
-    "upstream_url": "https://www.sqlite.org/",
-    "packaging_commit": "a9c3ba8b9129ec0f294d0a9bf538c2f1632bb016",
-    "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/a9c3ba8b9129ec0f294d0a9bf538c2f1632bb016"
-  },
-  {
-    "name": "ssl_client",
-    "version": "1.37.0-r31",
-    "architecture": "x86_64",
-    "license": "GPL-2.0-only",
-    "origin": "busybox",
-    "upstream_url": "https://busybox.net/",
-    "packaging_commit": "c3ef5d10e6ef6528852c51f0564963e2f8c1be19",
-    "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/c3ef5d10e6ef6528852c51f0564963e2f8c1be19"
-  },
-  {
     "name": "tzdata",
     "version": "2026f-r0",
     "architecture": "x86_64",
-    "license": "Public-Domain",
     "origin": "tzdata",
+    "license": "Public-Domain",
     "upstream_url": "https://www.iana.org/time-zones",
     "packaging_commit": "63faba7f731ad47f4cd60d3ff34ff1aadd49c091",
     "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/63faba7f731ad47f4cd60d3ff34ff1aadd49c091"
@@ -363,20 +343,20 @@
     "name": "xz-libs",
     "version": "5.8.4-r0",
     "architecture": "x86_64",
-    "license": "GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later",
     "origin": "xz",
+    "license": "GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later",
     "upstream_url": "https://tukaani.org/xz/",
     "packaging_commit": "0c088d609f9fe69eedd6b4c7f4b99cdad847c20a",
     "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/0c088d609f9fe69eedd6b4c7f4b99cdad847c20a"
   },
   {
     "name": "zlib",
-    "version": "1.3.2-r1",
+    "version": "1.4-r0",
     "architecture": "x86_64",
-    "license": "Zlib",
     "origin": "zlib",
+    "license": "Zlib",
     "upstream_url": "https://zlib.net/",
-    "packaging_commit": "0afa2da0e8c8051c6f8f64a7a388e5a259904245",
-    "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/0afa2da0e8c8051c6f8f64a7a388e5a259904245"
+    "packaging_commit": "bdf501c870a92a05c097857401f69c48c4810384",
+    "packaging_tree": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/bdf501c870a92a05c097857401f69c48c4810384"
   }
 ]

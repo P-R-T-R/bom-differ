@@ -1,0 +1,3022 @@
+[
+  {
+    "origin": "alpine-base",
+    "version": "3.24.4-r0",
+    "packaging_commit": "105b835acd9971b9770fb61f5a1ddcc133c180dc",
+    "packages": [
+      {
+        "role": "backend",
+        "name": "alpine-release"
+      },
+      {
+        "role": "gateway",
+        "name": "alpine-release"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/alpine-base-3.24.4-r0/APKBUILD",
+        "sha256": "dd9dbeb82fe510aadd75305f9999dc7c0fc81c4b4476db0bbb73da3e167b3b05",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/105b835acd9971b9770fb61f5a1ddcc133c180dc/main/alpine-base/APKBUILD"
+      },
+      {
+        "path": "third-party/license-texts/alpine/alpine-base-3.24.4-r0/MIT-permission.txt",
+        "sha256": "bccaa8b6c09f94e81f06696e179dbe058464bbdfbc823b6d49cada1d71e84ac3",
+        "source": "https://spdx.org/licenses/MIT.txt#permission-text"
+      }
+    ],
+    "disposition": "packaging recipe and applicable license terms"
+  },
+  {
+    "origin": "alpine-baselayout",
+    "version": "3.7.2-r1",
+    "packaging_commit": "60a7585bbab2fa0f762504eb617dbca90216e31f",
+    "packages": [
+      {
+        "role": "backend",
+        "name": "alpine-baselayout"
+      },
+      {
+        "role": "backend",
+        "name": "alpine-baselayout-data"
+      },
+      {
+        "role": "gateway",
+        "name": "alpine-baselayout"
+      },
+      {
+        "role": "gateway",
+        "name": "alpine-baselayout-data"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/alpine-baselayout-3.7.2-r1/APKBUILD",
+        "sha256": "aef255516b71e39109860b92eb027a0986d90197427fb93ec91ebcd04bf59763",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/60a7585bbab2fa0f762504eb617dbca90216e31f/main/alpine-baselayout/APKBUILD"
+      },
+      {
+        "path": "third-party/license-texts/alpine/alpine-baselayout-3.7.2-r1/GPL-2.0.txt",
+        "sha256": "bbfc9843646d483c334664f651c208b9839626891d8f17604db2146962f43548",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/busybox-1.37.0.tar.bz2#/busybox-1.37.0/LICENSE"
+      }
+    ],
+    "disposition": "packaging recipe and applicable license terms"
+  },
+  {
+    "origin": "alpine-keys",
+    "version": "2.6-r0",
+    "packaging_commit": "b9f23becced4d7b3ccc0fa0f28530243ccd314a0",
+    "packages": [
+      {
+        "role": "backend",
+        "name": "alpine-keys"
+      },
+      {
+        "role": "gateway",
+        "name": "alpine-keys"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/alpine-keys-2.6-r0/APKBUILD",
+        "sha256": "cb352e13b9e481b424763bd36d3afdb81ac308e508abed15eb7175530050bd3f",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/b9f23becced4d7b3ccc0fa0f28530243ccd314a0/main/alpine-keys/APKBUILD"
+      },
+      {
+        "path": "third-party/license-texts/alpine/alpine-keys-2.6-r0/MIT-permission.txt",
+        "sha256": "bccaa8b6c09f94e81f06696e179dbe058464bbdfbc823b6d49cada1d71e84ac3",
+        "source": "https://spdx.org/licenses/MIT.txt#permission-text"
+      }
+    ],
+    "disposition": "packaging recipe and applicable license terms"
+  },
+  {
+    "origin": "aom",
+    "version": "3.14.1-r0",
+    "packaging_commit": "ca6a710df98ad5e2b596cf06b44cd82a5ceefc4e",
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "aom-libs"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/aom-3.14.1-r0/libaom-3.14.1.tar.gz/AUTHORS",
+        "sha256": "1bf4faf64255fc1ffe1428e56f58f36050eeaac47a6401e532ca15823d21e9ac",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libaom-3.14.1.tar.gz#/libaom-3.14.1/AUTHORS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/aom-3.14.1-r0/libaom-3.14.1.tar.gz/LICENSE",
+        "sha256": "4764a286d8b2faeaf42f4418e7d7a28d58fc8fd4d00a3d0a7f44b0a4099de7f2",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libaom-3.14.1.tar.gz#/libaom-3.14.1/LICENSE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/aom-3.14.1-r0/libaom-3.14.1.tar.gz/PATENTS",
+        "sha256": "661fb8e504744e95587b556b94a58343448300606a41bea8c7a9b97125696e61",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libaom-3.14.1.tar.gz#/libaom-3.14.1/PATENTS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/aom-3.14.1-r0/libaom-3.14.1.tar.gz/third_party/fastfeat/LICENSE",
+        "sha256": "499041ddee5227b6f29ca06c17803e5fe24d60f243c69635cd76b7ba08d0ddd5",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libaom-3.14.1.tar.gz#/libaom-3.14.1/third_party/fastfeat/LICENSE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/aom-3.14.1-r0/libaom-3.14.1.tar.gz/third_party/googletest/src/LICENSE",
+        "sha256": "9702de7e4117a8e2b20dafab11ffda58c198aede066406496bef670d40a22138",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libaom-3.14.1.tar.gz#/libaom-3.14.1/third_party/googletest/src/LICENSE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/aom-3.14.1-r0/libaom-3.14.1.tar.gz/third_party/highway/LICENSE-BSD3",
+        "sha256": "d25e82e26acd42ca3ccc9993622631163425b869b9e16284226d534cff6470f2",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libaom-3.14.1.tar.gz#/libaom-3.14.1/third_party/highway/LICENSE-BSD3"
+      },
+      {
+        "path": "third-party/license-texts/alpine/aom-3.14.1-r0/libaom-3.14.1.tar.gz/third_party/libwebm/AUTHORS.TXT",
+        "sha256": "3edb5f5496bfff3d6d4a62fa75fe996b814920d0d6e348c2e65c589e7ac5d177",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libaom-3.14.1.tar.gz#/libaom-3.14.1/third_party/libwebm/AUTHORS.TXT"
+      },
+      {
+        "path": "third-party/license-texts/alpine/aom-3.14.1-r0/libaom-3.14.1.tar.gz/third_party/libwebm/LICENSE.TXT",
+        "sha256": "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libaom-3.14.1.tar.gz#/libaom-3.14.1/third_party/libwebm/LICENSE.TXT"
+      },
+      {
+        "path": "third-party/license-texts/alpine/aom-3.14.1-r0/libaom-3.14.1.tar.gz/third_party/libwebm/PATENTS.TXT",
+        "sha256": "cc3273e0694ea5896145e0677699b53471b03ea43021ddc50e7923fbb9f5023c",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libaom-3.14.1.tar.gz#/libaom-3.14.1/third_party/libwebm/PATENTS.TXT"
+      },
+      {
+        "path": "third-party/license-texts/alpine/aom-3.14.1-r0/libaom-3.14.1.tar.gz/third_party/libyuv/LICENSE",
+        "sha256": "2b2cc1180c7e6988328ad2033b04b80117419db9c4c584918bbb3cfec7e9364f",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libaom-3.14.1.tar.gz#/libaom-3.14.1/third_party/libyuv/LICENSE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/aom-3.14.1-r0/libaom-3.14.1.tar.gz/third_party/vector/LICENSE",
+        "sha256": "ff6c857ce2708e87701323078aef115c1872a1f80a9649f86dc899b48083bc60",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libaom-3.14.1.tar.gz#/libaom-3.14.1/third_party/vector/LICENSE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/aom-3.14.1-r0/libaom-3.14.1.tar.gz/third_party/x86inc/LICENSE",
+        "sha256": "719d8fa235f2068e0ae6d6a7dceb0a7720d7840f0f0ebed29957989e6ded3cd8",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libaom-3.14.1.tar.gz#/libaom-3.14.1/third_party/x86inc/LICENSE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/aom-3.14.1-r0/libaom-3.14.1.tar.gz/README.md",
+        "sha256": "e55480c1d2273aa4adc3cb493e281c2fe6d68883fa7a4ea781259bef0799ac06",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libaom-3.14.1.tar.gz#/libaom-3.14.1/README.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/aom-3.14.1-r0/APKBUILD",
+        "sha256": "d8e6849aa59ed4d40cf927913e6f5c7a483a2b126851804986df0c21d8ad54b1",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/ca6a710df98ad5e2b596cf06b44cd82a5ceefc4e/main/aom/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "brotli",
+    "version": "1.2.1-r0",
+    "packaging_commit": "8313352127992a9d82e2c2024494f6c38a4dffb4",
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "brotli-libs"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/brotli-1.2.1-r0/brotli-1.2.1.tar.gz/LICENSE",
+        "sha256": "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/brotli-1.2.1.tar.gz#/brotli-1.2.1/LICENSE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/brotli-1.2.1-r0/brotli-1.2.1.tar.gz/README",
+        "sha256": "88e262e2a55630c48096335d5e7c201392fda9e4e880d9588f7e9bf5015f5781",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/brotli-1.2.1.tar.gz#/brotli-1.2.1/README"
+      },
+      {
+        "path": "third-party/license-texts/alpine/brotli-1.2.1-r0/brotli-1.2.1.tar.gz/README.md",
+        "sha256": "e45155f191dab9d8999a85060a2ccb0cda94810868fcc816a0dae46d9aa04c97",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/brotli-1.2.1.tar.gz#/brotli-1.2.1/README.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/brotli-1.2.1-r0/APKBUILD",
+        "sha256": "f9a8f0e7a72518e32c90098916a889a18469aa0148fa0c088be4e4c5d9473f29",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/8313352127992a9d82e2c2024494f6c38a4dffb4/main/brotli/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "busybox",
+    "version": "1.37.0-r32",
+    "packaging_commit": "b52cea3aa8201f39769a614bd1a3d422eafc8a1c",
+    "packages": [
+      {
+        "role": "backend",
+        "name": "busybox"
+      },
+      {
+        "role": "backend",
+        "name": "busybox-binsh"
+      },
+      {
+        "role": "gateway",
+        "name": "busybox"
+      },
+      {
+        "role": "gateway",
+        "name": "busybox-binsh"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/busybox-1.37.0-r32/busybox-1.37.0.tar.bz2/AUTHORS",
+        "sha256": "384fc3a9cfc7c435bdd9d169e5ec60a7d898d9ef9557ec859394d7f97b4b6f07",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/busybox-1.37.0.tar.bz2#/busybox-1.37.0/AUTHORS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/busybox-1.37.0-r32/busybox-1.37.0.tar.bz2/LICENSE",
+        "sha256": "bbfc9843646d483c334664f651c208b9839626891d8f17604db2146962f43548",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/busybox-1.37.0.tar.bz2#/busybox-1.37.0/LICENSE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/busybox-1.37.0-r32/busybox-1.37.0.tar.bz2/archival/libarchive/bz/LICENSE",
+        "sha256": "b5a136ed67798e51fe2e0ca0b2a21cb01b904ff0c9f7d563a6292e276607e58f",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/busybox-1.37.0.tar.bz2#/busybox-1.37.0/archival/libarchive/bz/LICENSE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/busybox-1.37.0-r32/busybox-1.37.0.tar.bz2/README",
+        "sha256": "3c63ce904e3edc8e01b1b2e6d5b079520d93b467eeacef71656b242fc1ed6cfc",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/busybox-1.37.0.tar.bz2#/busybox-1.37.0/README"
+      },
+      {
+        "path": "third-party/license-texts/alpine/busybox-1.37.0-r32/APKBUILD",
+        "sha256": "c66636bf4e352f905fac121282cf75a02d96b21e6d47242702129bdcef954e9d",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "bzip2",
+    "version": "1.0.8-r6",
+    "packaging_commit": "33283848034c9885d984c8e8697c645c57324938",
+    "packages": [
+      {
+        "role": "backend",
+        "name": "libbz2"
+      },
+      {
+        "role": "gateway",
+        "name": "libbz2"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/bzip2-1.0.8-r6/bzip2-1.0.8.tar.gz/LICENSE",
+        "sha256": "c6dbbf828498be844a89eaa3b84adbab3199e342eb5cb2ed2f0d4ba7ec0f38a3",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/bzip2-1.0.8.tar.gz#/bzip2-1.0.8/LICENSE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/bzip2-1.0.8-r6/bzip2-1.0.8.tar.gz/README",
+        "sha256": "152f0da2867a1160a8f956628296ff45e766e492ad0d7054ffb8d981f7518782",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/bzip2-1.0.8.tar.gz#/bzip2-1.0.8/README"
+      },
+      {
+        "path": "third-party/license-texts/alpine/bzip2-1.0.8-r6/bzip2-1.0.8.tar.gz/README.COMPILATION.PROBLEMS",
+        "sha256": "8d19a9e83b36016aa55d7e4014da04ef0def40b43b34f40a370f7f8ff582939e",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/bzip2-1.0.8.tar.gz#/bzip2-1.0.8/README.COMPILATION.PROBLEMS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/bzip2-1.0.8-r6/bzip2-1.0.8.tar.gz/README.XML.STUFF",
+        "sha256": "5c0bc2b3a1ed9103dcf65d0aa23d3082318ab99fb96d862eb63f5e37537e5d8d",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/bzip2-1.0.8.tar.gz#/bzip2-1.0.8/README.XML.STUFF"
+      },
+      {
+        "path": "third-party/license-texts/alpine/bzip2-1.0.8-r6/APKBUILD",
+        "sha256": "7e046e9c4b1c265af9791a790049ed864c361c0949b9cd68564a48bc0f672de2",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/33283848034c9885d984c8e8697c645c57324938/main/bzip2/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "c-ares",
+    "version": "1.34.9-r0",
+    "packaging_commit": "50f178d7a4c30ea44b54b7d4731ab58558c38b14",
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "c-ares"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/c-ares-1.34.9-r0/c-ares-1.34.9.tar.gz/LICENSE.md",
+        "sha256": "460f5e768fda3752ca2169a95df062578a10fb126bfd65f3b9b1a1bed2f84807",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/c-ares-1.34.9.tar.gz#/c-ares-1.34.9/LICENSE.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/c-ares-1.34.9-r0/c-ares-1.34.9.tar.gz/AUTHORS",
+        "sha256": "10274d04e1aa59b340e84dbef26550bfc9827fc70908f78bfa755e1a8729939b",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/c-ares-1.34.9.tar.gz#/c-ares-1.34.9/AUTHORS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/c-ares-1.34.9-r0/c-ares-1.34.9.tar.gz/README.msvc",
+        "sha256": "216a1d0bbc4ecd4856bcf8692024c9457ec3528bfa5cbfb03f6cf97d19cb83d7",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/c-ares-1.34.9.tar.gz#/c-ares-1.34.9/README.msvc"
+      },
+      {
+        "path": "third-party/license-texts/alpine/c-ares-1.34.9-r0/c-ares-1.34.9.tar.gz/README.md",
+        "sha256": "9831f6d10df83963d46ab869b620ab1864b737f2316a3fdf2391da620554d6d3",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/c-ares-1.34.9.tar.gz#/c-ares-1.34.9/README.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/c-ares-1.34.9-r0/APKBUILD",
+        "sha256": "c15c4c8efe5fad0961f612cffb05f8ab8848ce1e3c108b65af25377b86807c40",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/50f178d7a4c30ea44b54b7d4731ab58558c38b14/main/c-ares/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "ca-certificates",
+    "version": "20261020-r0",
+    "packaging_commit": "e78f5987166c6ffbe23f6472e2e8f040298fe2da",
+    "packages": [
+      {
+        "role": "backend",
+        "name": "ca-certificates"
+      },
+      {
+        "role": "backend",
+        "name": "ca-certificates-bundle"
+      },
+      {
+        "role": "gateway",
+        "name": "ca-certificates"
+      },
+      {
+        "role": "gateway",
+        "name": "ca-certificates-bundle"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/ca-certificates-20261020-r0/ca-certificates-20261020.tar.bz2/README.md",
+        "sha256": "f035dad569493e311659b9b79be908ce75a5363a958e8ada9b3c37b58707b913",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/ca-certificates-20261020.tar.bz2#/ca-certificates-20261020/README.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/ca-certificates-20261020-r0/APKBUILD",
+        "sha256": "7b35fb8e11790105578f47d57a3b22831227b0d8ad7d064e575bad146023f3da",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/e78f5987166c6ffbe23f6472e2e8f040298fe2da/main/ca-certificates/APKBUILD"
+      },
+      {
+        "path": "third-party/license-texts/alpine/ca-certificates-20261020-r0/MIT-permission.txt",
+        "sha256": "bccaa8b6c09f94e81f06696e179dbe058464bbdfbc823b6d49cada1d71e84ac3",
+        "source": "https://spdx.org/licenses/MIT.txt#permission-text"
+      },
+      {
+        "path": "third-party/license-texts/alpine/ca-certificates-20261020-r0/c_rehash.c",
+        "sha256": "a68fedc0edd976b9f35ecfdcb252d80dc12084b1bc4e945be7dc42c437d8b540",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/ca-certificates-20261020.tar.bz2#/ca-certificates-20261020/c_rehash.c"
+      },
+      {
+        "path": "third-party/license-texts/alpine/ca-certificates-20261020-r0/certdata.txt",
+        "sha256": "3ec2b4d240dc12c747eaf450061db84af757c483bbda302f9e29ceb5d70be510",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/ca-certificates-20261020.tar.bz2#/ca-certificates-20261020/certdata.txt"
+      },
+      {
+        "path": "third-party/license-texts/alpine/ca-certificates-20261020-r0/MPL-2.0.txt",
+        "sha256": "66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172",
+        "source": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/MPL-2.0.txt"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "curl",
+    "version": "8.23.0-r0",
+    "packaging_commit": "c65a7b3f6d6bc4b3c0a8a6fff759d8fd05a167ce",
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "curl"
+      },
+      {
+        "role": "gateway",
+        "name": "libcurl"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/curl-8.23.0-r0/curl-8.23.0.tar.xz/COPYING",
+        "sha256": "82f2f4427d6545ee5aaac4f0b80428da6cc8ba41c2cf5da3a03680ec327b9681",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/curl-8.23.0.tar.xz#/curl-8.23.0/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/curl-8.23.0-r0/curl-8.23.0.tar.xz/README",
+        "sha256": "4e3177f14f86cac279e34a80001da61fdf0476f68cf647c9b52f5422d7a132a0",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/curl-8.23.0.tar.xz#/curl-8.23.0/README"
+      },
+      {
+        "path": "third-party/license-texts/alpine/curl-8.23.0-r0/APKBUILD",
+        "sha256": "13e89ad8f7bcf78396b626a0dd38e307a347a0680aae3b58600009ba00d86a3f",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/c65a7b3f6d6bc4b3c0a8a6fff759d8fd05a167ce/main/curl/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "dav1d",
+    "version": "1.5.3-r0",
+    "packaging_commit": "6a13170ddff8fdf27712aa7d0e5437aa2407ff56",
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "libdav1d"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/dav1d-1.5.3-r0/dav1d-1.5.3.tar.gz/COPYING",
+        "sha256": "dd92c3c2247c5651606fc23a5e2d6a1ebc5ace9a3e49cbde0e12f05ad1cb1ee5",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/dav1d-1.5.3.tar.gz#/dav1d-1.5.3/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/dav1d-1.5.3-r0/dav1d-1.5.3.tar.gz/doc/PATENTS",
+        "sha256": "335eca574598bf4ca181b12f708d6669e5a5e78c8e1513e5b35fa1f03901484b",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/dav1d-1.5.3.tar.gz#/dav1d-1.5.3/doc/PATENTS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/dav1d-1.5.3-r0/dav1d-1.5.3.tar.gz/README.md",
+        "sha256": "f34b390c877a1d6b377ad5f931901a84ab36962d15c767c1a54b4a026b490ec0",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/dav1d-1.5.3.tar.gz#/dav1d-1.5.3/README.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/dav1d-1.5.3-r0/APKBUILD",
+        "sha256": "0ca482efbfb2b8b8a3a2b206773e1cb4a3165353b95a08df34e0db4bfd640d75",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/6a13170ddff8fdf27712aa7d0e5437aa2407ff56/main/dav1d/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "e2fsprogs",
+    "version": "1.47.4-r0",
+    "packaging_commit": "8683a6972cb245fbbdb535dad6435a9930bb9374",
+    "packages": [
+      {
+        "role": "backend",
+        "name": "libcom_err"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/e2fsprogs-1.47.4-r0/e2fsprogs-1.47.4.tar.gz/NOTICE",
+        "sha256": "5da5ef153e559c1d990d4c3eedbedd4442db892d37eae1f35fff069de8ec9020",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/e2fsprogs-1.47.4.tar.gz#/e2fsprogs-1.47.4/NOTICE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/e2fsprogs-1.47.4-r0/e2fsprogs-1.47.4.tar.gz/debian/copyright",
+        "sha256": "2041b5febdc110151ca3372d01b16b85dda1888e33f3f60fce0f59940eed7d19",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/e2fsprogs-1.47.4.tar.gz#/e2fsprogs-1.47.4/debian/copyright"
+      },
+      {
+        "path": "third-party/license-texts/alpine/e2fsprogs-1.47.4-r0/e2fsprogs-1.47.4.tar.gz/ext2ed/COPYRIGHT",
+        "sha256": "3ec9de08738ada1aedf700ce32612a020ea5b402b7d0b92ae54c542780c9b6dc",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/e2fsprogs-1.47.4.tar.gz#/e2fsprogs-1.47.4/ext2ed/COPYRIGHT"
+      },
+      {
+        "path": "third-party/license-texts/alpine/e2fsprogs-1.47.4-r0/e2fsprogs-1.47.4.tar.gz/lib/uuid/COPYING",
+        "sha256": "9b718a9460fed5952466421235bc79eb49d4e9eacc920d7a9dd6285ab8fd6c6d",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/e2fsprogs-1.47.4.tar.gz#/e2fsprogs-1.47.4/lib/uuid/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/e2fsprogs-1.47.4-r0/e2fsprogs-1.47.4.tar.gz/README",
+        "sha256": "845d851abcc614c596e27b3e60b9e7dda2f24005af658f9ca921b575aa31eee8",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/e2fsprogs-1.47.4.tar.gz#/e2fsprogs-1.47.4/README"
+      },
+      {
+        "path": "third-party/license-texts/alpine/e2fsprogs-1.47.4-r0/APKBUILD",
+        "sha256": "fdeebc52e727e071462ef6616e1d24064fb94a9ed4df88e0b16a3e77d1baa5f3",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/8683a6972cb245fbbdb535dad6435a9930bb9374/main/e2fsprogs/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "expat",
+    "version": "2.11.0-r0",
+    "packaging_commit": "e3335f476c69ffe92817447e265ce2f18323e4ae",
+    "packages": [
+      {
+        "role": "backend",
+        "name": "libexpat"
+      },
+      {
+        "role": "gateway",
+        "name": "libexpat"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/expat-2.11.0-r0/expat-2.11.0.tar.xz/COPYING",
+        "sha256": "31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/expat-2.11.0.tar.xz#/expat-2.11.0/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/expat-2.11.0-r0/expat-2.11.0.tar.xz/AUTHORS",
+        "sha256": "59f14371c6b75912cfebb46e6247ee5146766e803a0365b124e5d3011e7d0877",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/expat-2.11.0.tar.xz#/expat-2.11.0/AUTHORS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/expat-2.11.0-r0/expat-2.11.0.tar.xz/README.md",
+        "sha256": "fd436601769a87a62c20a930487cafc51eb8a69486a05eca82910068901a755c",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/expat-2.11.0.tar.xz#/expat-2.11.0/README.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/expat-2.11.0-r0/APKBUILD",
+        "sha256": "639f1221c09ac2f3598cd8b4497c78be21a9e20ce671b298becf8531473ddf57",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/e3335f476c69ffe92817447e265ce2f18323e4ae/main/expat/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "fontconfig",
+    "version": "2.17.1-r1",
+    "packaging_commit": "07061cb5a28861b108b09adc09ebd4fd962e549f",
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "fontconfig"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/fontconfig-2.17.1-r1/fontconfig-2.17.1.tar.xz/AUTHORS",
+        "sha256": "db6d73a160bb2de10268f88ef60aae91771fefdeee4992b791c76ce6592a4a4b",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/fontconfig-2.17.1.tar.xz#/fontconfig-2.17.1/AUTHORS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/fontconfig-2.17.1-r1/fontconfig-2.17.1.tar.xz/COPYING",
+        "sha256": "51a51aa9823704fd90bccc616cdd17ebabb5b2b3e9cbde886ca02c7002288067",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/fontconfig-2.17.1.tar.xz#/fontconfig-2.17.1/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/fontconfig-2.17.1-r1/fontconfig-2.17.1.tar.xz/README.md",
+        "sha256": "7bdd4277f6bd80e7b9ecb6aa2841499dbd3772bef6eadac0d2e233679936fc67",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/fontconfig-2.17.1.tar.xz#/fontconfig-2.17.1/README.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/fontconfig-2.17.1-r1/APKBUILD",
+        "sha256": "4648e5c02e92ebdd7cc0a3cdb837f8054842318cf6708ed3995c871ecb6f0d40",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/07061cb5a28861b108b09adc09ebd4fd962e549f/main/fontconfig/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "freetype",
+    "version": "2.14.3-r0",
+    "packaging_commit": "ad16b0afc1a315c4095a75ff72ebbe3cfa29b671",
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "freetype"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/freetype-2.14.3-r0/freetype-2.14.3.tar.xz/LICENSE.TXT",
+        "sha256": "bd36c8b474855fa294c2ec5c184544478ef3720aad37d65a6296a4f264fd2d3b",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/freetype-2.14.3.tar.xz#/freetype-2.14.3/LICENSE.TXT"
+      },
+      {
+        "path": "third-party/license-texts/alpine/freetype-2.14.3-r0/freetype-2.14.3.tar.xz/docs/GPLv2.TXT",
+        "sha256": "c4120c6752c910c299e3bd9cb3a46ff262c268303ca2069b61f92f10a5656c18",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/freetype-2.14.3.tar.xz#/freetype-2.14.3/docs/GPLv2.TXT"
+      },
+      {
+        "path": "third-party/license-texts/alpine/freetype-2.14.3-r0/freetype-2.14.3.tar.xz/docs/FTL.TXT",
+        "sha256": "5a5ee54c5001bbad1cdc1a57cc3dd4c42199b2da09d39c7ee41fab002d02967f",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/freetype-2.14.3.tar.xz#/freetype-2.14.3/docs/FTL.TXT"
+      },
+      {
+        "path": "third-party/license-texts/alpine/freetype-2.14.3-r0/freetype-2.14.3.tar.xz/README.git",
+        "sha256": "5363550be4248df5344a0d51b20d0c33bb6b767d15f4628b47a6f0947085c587",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/freetype-2.14.3.tar.xz#/freetype-2.14.3/README.git"
+      },
+      {
+        "path": "third-party/license-texts/alpine/freetype-2.14.3-r0/freetype-2.14.3.tar.xz/README",
+        "sha256": "f322f7906b11a8c44b8a3973c0b1b31e56b5d59ef78638a459bf134f9c145796",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/freetype-2.14.3.tar.xz#/freetype-2.14.3/README"
+      },
+      {
+        "path": "third-party/license-texts/alpine/freetype-2.14.3-r0/ft2demos-2.14.3.tar.xz/README",
+        "sha256": "a9d056207c5dd5f51f0b3f1f2e4d8602ac8131e8ad91b4f488563d780945376e",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/ft2demos-2.14.3.tar.xz#/ft2demos-2.14.3/README"
+      },
+      {
+        "path": "third-party/license-texts/alpine/freetype-2.14.3-r0/ft2demos-2.14.3.tar.xz/README.meson",
+        "sha256": "c9df90b6a4f1a4e290870ca8a95175b247be8335b49450001ceaeda084481921",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/ft2demos-2.14.3.tar.xz#/ft2demos-2.14.3/README.meson"
+      },
+      {
+        "path": "third-party/license-texts/alpine/freetype-2.14.3-r0/APKBUILD",
+        "sha256": "f3a9cd80e85de497c7811222fbdb2ce5805b8fbc4866b214171e10ee809c8609",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/ad16b0afc1a315c4095a75ff72ebbe3cfa29b671/main/freetype/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "gcc",
+    "version": "15.2.0-r5",
+    "packaging_commit": "423a8ad043d07f2c7546c8ec3e2b0384cda360ae",
+    "packages": [
+      {
+        "role": "backend",
+        "name": "libgcc"
+      },
+      {
+        "role": "gateway",
+        "name": "libgcc"
+      },
+      {
+        "role": "gateway",
+        "name": "libstdc++"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/gcc-15.2.0-r5/gcc-15.2.0.tar.xz/include/COPYING3",
+        "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gcc-15.2.0.tar.xz#/gcc-15.2.0/include/COPYING3"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gcc-15.2.0-r5/gcc-15.2.0.tar.xz/include/COPYING",
+        "sha256": "231f7edcc7352d7734a96eef0b8030f77982678c516876fcb81e25b32d68564c",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gcc-15.2.0.tar.xz#/gcc-15.2.0/include/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gcc-15.2.0-r5/gcc-15.2.0.tar.xz/libffi/LICENSE-BUILDTOOLS",
+        "sha256": "e67978cd18816c0cb7d29aaaacde7b7447402c2fb321a051698890a8eaedda94",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gcc-15.2.0.tar.xz#/gcc-15.2.0/libffi/LICENSE-BUILDTOOLS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gcc-15.2.0-r5/gcc-15.2.0.tar.xz/libffi/LICENSE",
+        "sha256": "a61d06e8f7be57928e71e800eb9273b05cb8868c484108afe41e4305bb320dde",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gcc-15.2.0.tar.xz#/gcc-15.2.0/libffi/LICENSE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gcc-15.2.0-r5/gcc-15.2.0.tar.xz/zlib/contrib/dotzlib/LICENSE_1_0.txt",
+        "sha256": "36266a8fd073568394cb81cdb2b124f7fdae2c64c1a7ed09db34b4d22efa2951",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gcc-15.2.0.tar.xz#/gcc-15.2.0/zlib/contrib/dotzlib/LICENSE_1_0.txt"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gcc-15.2.0-r5/gcc-15.2.0.tar.xz/libsanitizer/LICENSE.TXT",
+        "sha256": "74c2b24539a53c34abddb559266d89cb653b0198cd2faf9c04763d3223db7f6d",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gcc-15.2.0.tar.xz#/gcc-15.2.0/libsanitizer/LICENSE.TXT"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gcc-15.2.0-r5/gcc-15.2.0.tar.xz/COPYING.RUNTIME",
+        "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gcc-15.2.0.tar.xz#/gcc-15.2.0/COPYING.RUNTIME"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gcc-15.2.0-r5/gcc-15.2.0.tar.xz/libphobos/libdruntime/LICENSE.txt",
+        "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gcc-15.2.0.tar.xz#/gcc-15.2.0/libphobos/libdruntime/LICENSE.txt"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gcc-15.2.0-r5/gcc-15.2.0.tar.xz/libphobos/src/LICENSE_1_0.txt",
+        "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gcc-15.2.0.tar.xz#/gcc-15.2.0/libphobos/src/LICENSE_1_0.txt"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gcc-15.2.0-r5/gcc-15.2.0.tar.xz/COPYING3",
+        "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gcc-15.2.0.tar.xz#/gcc-15.2.0/COPYING3"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gcc-15.2.0-r5/gcc-15.2.0.tar.xz/libgo/LICENSE",
+        "sha256": "2d36597f7117c38b006835ae7f537487207d8ec407aa9d9980794b2030cbc067",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gcc-15.2.0.tar.xz#/gcc-15.2.0/libgo/LICENSE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gcc-15.2.0-r5/gcc-15.2.0.tar.xz/libgo/PATENTS",
+        "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gcc-15.2.0.tar.xz#/gcc-15.2.0/libgo/PATENTS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gcc-15.2.0-r5/gcc-15.2.0.tar.xz/gcc/COPYING3",
+        "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gcc-15.2.0.tar.xz#/gcc-15.2.0/gcc/COPYING3"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gcc-15.2.0-r5/gcc-15.2.0.tar.xz/gcc/COPYING.LIB",
+        "sha256": "32434afcc8666ba060e111d715bfdb6c2d5dd8a35fa4d3ab8ad67d8f850d2f2b",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gcc-15.2.0.tar.xz#/gcc-15.2.0/gcc/COPYING.LIB"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gcc-15.2.0-r5/gcc-15.2.0.tar.xz/gcc/COPYING3.LIB",
+        "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gcc-15.2.0.tar.xz#/gcc-15.2.0/gcc/COPYING3.LIB"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gcc-15.2.0-r5/gcc-15.2.0.tar.xz/gcc/m2/COPYING.RUNTIME",
+        "sha256": "86c57afef00e0462173a19ab20387dec082f10b6dc59b7eda74d3da76b3142c2",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gcc-15.2.0.tar.xz#/gcc-15.2.0/gcc/m2/COPYING.RUNTIME"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gcc-15.2.0-r5/gcc-15.2.0.tar.xz/gcc/m2/COPYING3",
+        "sha256": "0ae0485a5bd37a63e63603596417e4eb0e653334fa6c7f932ca3a0e85d4af227",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gcc-15.2.0.tar.xz#/gcc-15.2.0/gcc/m2/COPYING3"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gcc-15.2.0-r5/gcc-15.2.0.tar.xz/gcc/m2/COPYING3.LIB",
+        "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gcc-15.2.0.tar.xz#/gcc-15.2.0/gcc/m2/COPYING3.LIB"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gcc-15.2.0-r5/gcc-15.2.0.tar.xz/gcc/m2/COPYING.FDL",
+        "sha256": "2ef8d66a88441327f071f98bc92ec1c7aec02e983c19fb49f6fb21d624fcaaf2",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gcc-15.2.0.tar.xz#/gcc-15.2.0/gcc/m2/COPYING.FDL"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gcc-15.2.0-r5/gcc-15.2.0.tar.xz/gcc/m2/images/LICENSE.IMG",
+        "sha256": "abf1864372fc6dd8331f40970442e6578c7956d0a95103fc054c986e45279a8b",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gcc-15.2.0.tar.xz#/gcc-15.2.0/gcc/m2/images/LICENSE.IMG"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gcc-15.2.0-r5/gcc-15.2.0.tar.xz/gcc/go/gofrontend/LICENSE",
+        "sha256": "2d36597f7117c38b006835ae7f537487207d8ec407aa9d9980794b2030cbc067",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gcc-15.2.0.tar.xz#/gcc-15.2.0/gcc/go/gofrontend/LICENSE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gcc-15.2.0-r5/gcc-15.2.0.tar.xz/gcc/go/gofrontend/PATENTS",
+        "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gcc-15.2.0.tar.xz#/gcc-15.2.0/gcc/go/gofrontend/PATENTS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gcc-15.2.0-r5/gcc-15.2.0.tar.xz/gcc/COPYING",
+        "sha256": "231f7edcc7352d7734a96eef0b8030f77982678c516876fcb81e25b32d68564c",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gcc-15.2.0.tar.xz#/gcc-15.2.0/gcc/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gcc-15.2.0-r5/gcc-15.2.0.tar.xz/COPYING.LIB",
+        "sha256": "a9bdde5616ecdd1e980b44f360600ee8783b1f99b8cc83a2beb163a0a390e861",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gcc-15.2.0.tar.xz#/gcc-15.2.0/COPYING.LIB"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gcc-15.2.0-r5/gcc-15.2.0.tar.xz/libgcobol/LICENSE",
+        "sha256": "e928a2c9b73e5548dddb9e74f83dc5bb58e8856fc6e8c21b7107f9b5098bcff7",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gcc-15.2.0.tar.xz#/gcc-15.2.0/libgcobol/LICENSE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gcc-15.2.0-r5/gcc-15.2.0.tar.xz/COPYING3.LIB",
+        "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gcc-15.2.0.tar.xz#/gcc-15.2.0/COPYING3.LIB"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gcc-15.2.0-r5/gcc-15.2.0.tar.xz/libstdc++-v3/include/pstl/LICENSE.txt",
+        "sha256": "0ca8cbe9219a841f9bc8fbb1f8ecdf5e39b1b0e23ee10fb6b0c090d8987dd1eb",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gcc-15.2.0.tar.xz#/gcc-15.2.0/libstdc++-v3/include/pstl/LICENSE.txt"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gcc-15.2.0-r5/gcc-15.2.0.tar.xz/libstdc++-v3/doc/xml/authors.xml",
+        "sha256": "5300074c44853ce8f728eef46916a8d428edf8147a48f4903a97e43f69d6c2d3",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gcc-15.2.0.tar.xz#/gcc-15.2.0/libstdc++-v3/doc/xml/authors.xml"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gcc-15.2.0-r5/gcc-15.2.0.tar.xz/libiberty/copying-lib.texi",
+        "sha256": "6b1a482626fb7e7a839732f48d9e5f4a38a67bb579dbeb06d783528ec553c8b9",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gcc-15.2.0.tar.xz#/gcc-15.2.0/libiberty/copying-lib.texi"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gcc-15.2.0-r5/gcc-15.2.0.tar.xz/libiberty/COPYING.LIB",
+        "sha256": "32434afcc8666ba060e111d715bfdb6c2d5dd8a35fa4d3ab8ad67d8f850d2f2b",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gcc-15.2.0.tar.xz#/gcc-15.2.0/libiberty/COPYING.LIB"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gcc-15.2.0-r5/gcc-15.2.0.tar.xz/libquadmath/COPYING.LIB",
+        "sha256": "32434afcc8666ba060e111d715bfdb6c2d5dd8a35fa4d3ab8ad67d8f850d2f2b",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gcc-15.2.0.tar.xz#/gcc-15.2.0/libquadmath/COPYING.LIB"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gcc-15.2.0-r5/gcc-15.2.0.tar.xz/libcody/LICENSE",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gcc-15.2.0.tar.xz#/gcc-15.2.0/libcody/LICENSE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gcc-15.2.0-r5/gcc-15.2.0.tar.xz/COPYING",
+        "sha256": "231f7edcc7352d7734a96eef0b8030f77982678c516876fcb81e25b32d68564c",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gcc-15.2.0.tar.xz#/gcc-15.2.0/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gcc-15.2.0-r5/gcc-15.2.0.tar.xz/README",
+        "sha256": "49306c701a64d02dc25de7c89eac5643a3e73c159b4aa9438b47f6b9d86ba0df",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gcc-15.2.0.tar.xz#/gcc-15.2.0/README"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gcc-15.2.0-r5/APKBUILD",
+        "sha256": "71d831dbef88c2b0ff7b36b7422e878a07751419583a44b06cda2e561cdb82d4",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "gd",
+    "version": "2.3.3-r10",
+    "packaging_commit": "bf4ebac970366eda6cc26aa61c8dddae0d6916ee",
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "libgd"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/gd-2.3.3-r10/libgd-2.3.3.tar.xz/COPYING",
+        "sha256": "005f4b6b0141d1bd11d371bbf7d4f67947f85a4906b7f5465f942204cf918ba3",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libgd-2.3.3.tar.xz#/libgd-2.3.3/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gd-2.3.3-r10/libgd-2.3.3.tar.xz/README.md",
+        "sha256": "b5f29cc332e90e1855f7b772c27bc76bf1ec31cedac30d2bf5e9ddf5c83249d7",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libgd-2.3.3.tar.xz#/libgd-2.3.3/README.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gd-2.3.3-r10/APKBUILD",
+        "sha256": "df5658524b7459d2a649bd8d365943bdff6b0bc5f9c4c3f164ccf2b1940ff3fb",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/bf4ebac970366eda6cc26aa61c8dddae0d6916ee/main/gd/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "gdbm",
+    "version": "1.26-r0",
+    "packaging_commit": "1ea03990396db618edfcc8a9a0bc6b72662bac8f",
+    "packages": [
+      {
+        "role": "backend",
+        "name": "gdbm"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/gdbm-1.26-r0/gdbm-1.26.tar.gz/AUTHORS",
+        "sha256": "8cde0336b91402a25f82602d618612565ee171ecb7e7528f60a00782eba5511b",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gdbm-1.26.tar.gz#/gdbm-1.26/AUTHORS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gdbm-1.26-r0/gdbm-1.26.tar.gz/COPYING",
+        "sha256": "690d762f2e8e149ab1e2d6a409a3853b6151a2533b2382fae549a176d6bedecf",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gdbm-1.26.tar.gz#/gdbm-1.26/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gdbm-1.26-r0/gdbm-1.26.tar.gz/README",
+        "sha256": "31226f38e61b71c36248451edee926e3347f3952431a24c97dc498183bb10b39",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gdbm-1.26.tar.gz#/gdbm-1.26/README"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gdbm-1.26-r0/APKBUILD",
+        "sha256": "862f63ae6868bb40b80a3da3c97d6e603af549e05c3051ceadcfa4ad7b135f1b",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/1ea03990396db618edfcc8a9a0bc6b72662bac8f/main/gdbm/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "geoip",
+    "version": "1.6.12-r6",
+    "packaging_commit": "6db81e6559d66572861f28962c24459c4a583da1",
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "geoip"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/geoip-1.6.12-r6/GeoIP-1.6.12.tar.gz/AUTHORS",
+        "sha256": "0cfa2de95ab4f61488224f7ff086b12fd848e13ce7b8f5a3ce37949cdf76df09",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/GeoIP-1.6.12.tar.gz#/GeoIP-1.6.12/AUTHORS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/geoip-1.6.12-r6/GeoIP-1.6.12.tar.gz/COPYING",
+        "sha256": "36b6d3fa47916943fd5fec313c584784946047ec1337a78b440e5992cb595f89",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/GeoIP-1.6.12.tar.gz#/GeoIP-1.6.12/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/geoip-1.6.12-r6/GeoIP-1.6.12.tar.gz/LICENSE",
+        "sha256": "d0c01186cb63bcbfded70b18b8271864cfcab29618d4bf35918380d49ce1af3d",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/GeoIP-1.6.12.tar.gz#/GeoIP-1.6.12/LICENSE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/geoip-1.6.12-r6/GeoIP-1.6.12.tar.gz/README.OSX",
+        "sha256": "98ec39251e2038077fdbb83b12be4f4a0b43817e0229e846542c0b265a8757fb",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/GeoIP-1.6.12.tar.gz#/GeoIP-1.6.12/README.OSX"
+      },
+      {
+        "path": "third-party/license-texts/alpine/geoip-1.6.12-r6/GeoIP-1.6.12.tar.gz/README.md",
+        "sha256": "73c2cfb7d5ecd950dc6a4500c363640fed7b37fd6df9a19458d797782890041e",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/GeoIP-1.6.12.tar.gz#/GeoIP-1.6.12/README.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/geoip-1.6.12-r6/APKBUILD",
+        "sha256": "8f9e47a0405fbc2ba289cd690f98c9caeb3098a1b9853c90e098763cd573c370",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/6db81e6559d66572861f28962c24459c4a583da1/main/geoip/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "gettext",
+    "version": "1.0-r0",
+    "packaging_commit": "a0b12dbf67fb047e79a1b76c6dfe6f2904d0d391",
+    "packages": [
+      {
+        "role": "backend",
+        "name": "libintl"
+      },
+      {
+        "role": "gateway",
+        "name": "gettext-envsubst"
+      },
+      {
+        "role": "gateway",
+        "name": "libintl"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/gettext-1.0-r0/gettext-1.0.tar.xz/AUTHORS",
+        "sha256": "167b04ed012e59c2d2cfc87d420d8c8a8f5c528ef1fd068598b36d57f39db203",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gettext-1.0.tar.xz#/gettext-1.0/AUTHORS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gettext-1.0-r0/gettext-1.0.tar.xz/gettext-runtime/AUTHORS",
+        "sha256": "136ea88816ec1990c2fc060970013b9e94c875ba8b387f9bb3d62e77c90bc9b4",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gettext-1.0.tar.xz#/gettext-1.0/gettext-runtime/AUTHORS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gettext-1.0-r0/gettext-1.0.tar.xz/gettext-runtime/intl/AUTHORS",
+        "sha256": "4bd9e2cd15ab6d68b30965512b63a1d4aae95f4c1dd040657a4d1300252a695f",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gettext-1.0.tar.xz#/gettext-1.0/gettext-runtime/intl/AUTHORS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gettext-1.0-r0/gettext-1.0.tar.xz/gettext-runtime/libasprintf/AUTHORS",
+        "sha256": "590f1c4aa72c2c14dd52b0e230bf652e2109d00099fc7bb272e4594b800913d0",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gettext-1.0.tar.xz#/gettext-1.0/gettext-runtime/libasprintf/AUTHORS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gettext-1.0-r0/gettext-1.0.tar.xz/gettext-tools/AUTHORS",
+        "sha256": "4027705b723299dd8e6153939ab73395e22685503994cc8de92fa2ebaa432a49",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gettext-1.0.tar.xz#/gettext-1.0/gettext-tools/AUTHORS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gettext-1.0-r0/gettext-1.0.tar.xz/libtextstyle/AUTHORS",
+        "sha256": "71c0580cb05d28848b341e5a4da2761d4a8eb482592358d646dab104648a8303",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gettext-1.0.tar.xz#/gettext-1.0/libtextstyle/AUTHORS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gettext-1.0-r0/gettext-1.0.tar.xz/COPYING",
+        "sha256": "e79e9c8a0c85d735ff98185918ec94ed7d175efc377012787aebcf3b80f0d90b",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gettext-1.0.tar.xz#/gettext-1.0/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gettext-1.0-r0/gettext-1.0.tar.xz/gettext-runtime/COPYING",
+        "sha256": "7ef2cdfe58e0c0460657b6598b49af29d4e03c1e41cbaf0e1da1eb8ad74b95d0",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gettext-1.0.tar.xz#/gettext-1.0/gettext-runtime/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gettext-1.0-r0/gettext-1.0.tar.xz/gettext-runtime/libasprintf/COPYING",
+        "sha256": "03133addae5b99a6148c538300e6d97074453089be1423b741bd081f18e2b298",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gettext-1.0.tar.xz#/gettext-1.0/gettext-runtime/libasprintf/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gettext-1.0-r0/gettext-1.0.tar.xz/gettext-tools/COPYING",
+        "sha256": "5d4cff30d5038f82a0edc79798456049b61e1752fdb7e9ab1f4bfb9fae3a7303",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gettext-1.0.tar.xz#/gettext-1.0/gettext-tools/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gettext-1.0-r0/gettext-1.0.tar.xz/gettext-tools/gnulib-lib/libxml/COPYING",
+        "sha256": "c5c63674f8a83c4d2e385d96d1c670a03cb871ba2927755467017317878574bd",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gettext-1.0.tar.xz#/gettext-1.0/gettext-tools/gnulib-lib/libxml/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gettext-1.0-r0/gettext-1.0.tar.xz/gnulib-local/lib/libxml/COPYING",
+        "sha256": "c5c63674f8a83c4d2e385d96d1c670a03cb871ba2927755467017317878574bd",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gettext-1.0.tar.xz#/gettext-1.0/gnulib-local/lib/libxml/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gettext-1.0-r0/gettext-1.0.tar.xz/libtextstyle/COPYING",
+        "sha256": "e79e9c8a0c85d735ff98185918ec94ed7d175efc377012787aebcf3b80f0d90b",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gettext-1.0.tar.xz#/gettext-1.0/libtextstyle/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gettext-1.0-r0/gettext-1.0.tar.xz/libtextstyle/lib/libxml/COPYING",
+        "sha256": "c5c63674f8a83c4d2e385d96d1c670a03cb871ba2927755467017317878574bd",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gettext-1.0.tar.xz#/gettext-1.0/libtextstyle/lib/libxml/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gettext-1.0-r0/gettext-1.0.tar.xz/gettext-runtime/intl/COPYING.LIB",
+        "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gettext-1.0.tar.xz#/gettext-1.0/gettext-runtime/intl/COPYING.LIB"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gettext-1.0-r0/gettext-1.0.tar.xz/gettext-runtime/libasprintf/COPYING.LIB",
+        "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gettext-1.0.tar.xz#/gettext-1.0/gettext-runtime/libasprintf/COPYING.LIB"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gettext-1.0-r0/gettext-1.0.tar.xz/gettext-tools/tree-sitter-0.23.2/LICENSE",
+        "sha256": "5f9cf9fb6acb1972b35ae29119ce563bb60ec097656bc4b69b9bac2d04c7a147",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gettext-1.0.tar.xz#/gettext-1.0/gettext-tools/tree-sitter-0.23.2/LICENSE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gettext-1.0-r0/gettext-1.0.tar.xz/gettext-tools/tree-sitter-d-0.8.2/LICENSE",
+        "sha256": "ecf206b1a27e8e4ea07f1e1529cb111b4be5ce8420bd27b8269981d9c0c389f8",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gettext-1.0.tar.xz#/gettext-1.0/gettext-tools/tree-sitter-d-0.8.2/LICENSE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gettext-1.0-r0/gettext-1.0.tar.xz/gettext-tools/tree-sitter-go-0.23.4/LICENSE",
+        "sha256": "2e0110e07abef7c2548b26ec9d6969775617ca539a0dc8dbeeb14d6452c711d1",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gettext-1.0.tar.xz#/gettext-1.0/gettext-tools/tree-sitter-go-0.23.4/LICENSE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gettext-1.0-r0/gettext-1.0.tar.xz/gettext-tools/tree-sitter-ocaml-0.23.2/LICENSE",
+        "sha256": "f977a20805dd6e275f14bc090a5f8e638401dad4df366841c1060f12c75b74ae",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gettext-1.0.tar.xz#/gettext-1.0/gettext-tools/tree-sitter-ocaml-0.23.2/LICENSE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gettext-1.0-r0/gettext-1.0.tar.xz/gettext-tools/tree-sitter-rust-0.23.2/LICENSE",
+        "sha256": "31d5b6f4243d5c7c6e1c4ebbbb9f6407bd1457a08bcc4f706521710341acba36",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gettext-1.0.tar.xz#/gettext-1.0/gettext-tools/tree-sitter-rust-0.23.2/LICENSE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gettext-1.0-r0/gettext-1.0.tar.xz/gettext-tools/tree-sitter-typescript-0.23.2/LICENSE",
+        "sha256": "49bf33cf78ef5897e4e161ce1517df7de1ae5042a65b6bcfd44401e0fc606559",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gettext-1.0.tar.xz#/gettext-1.0/gettext-tools/tree-sitter-typescript-0.23.2/LICENSE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gettext-1.0-r0/gettext-1.0.tar.xz/README",
+        "sha256": "120ef5af6074554ec79a1aa93804412e55d549c513c56f6521e6b3f36f359517",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/gettext-1.0.tar.xz#/gettext-1.0/README"
+      },
+      {
+        "path": "third-party/license-texts/alpine/gettext-1.0-r0/APKBUILD",
+        "sha256": "e22f0eecaf4e5f1f5febe725f47ee019481ded75cdcf76d3c9dd5e7a9e590d13",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/a0b12dbf67fb047e79a1b76c6dfe6f2904d0d391/main/gettext/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "keyutils",
+    "version": "1.6.3-r4",
+    "packaging_commit": "8bac74716d06c84627ab02d101fd9d2bafd0a34c",
+    "packages": [
+      {
+        "role": "backend",
+        "name": "keyutils-libs"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/keyutils-1.6.3-r4/keyutils-1.6.3.tar.gz/LICENCE.GPL",
+        "sha256": "f46409d4822b2457b39bbd0e7881eecb396130eb8320b7748fa7e9488970aa6d",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/keyutils-1.6.3.tar.gz#/keyutils-1.6.3/LICENCE.GPL"
+      },
+      {
+        "path": "third-party/license-texts/alpine/keyutils-1.6.3-r4/keyutils-1.6.3.tar.gz/LICENCE.LGPL",
+        "sha256": "0d15593e3a8ad90917f8509b5ac1e4b5e5d196434a68029aa9dc0858a4a4c521",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/keyutils-1.6.3.tar.gz#/keyutils-1.6.3/LICENCE.LGPL"
+      },
+      {
+        "path": "third-party/license-texts/alpine/keyutils-1.6.3-r4/keyutils-1.6.3.tar.gz/README",
+        "sha256": "f128299d9fa838f3bd786510636cfe4673289a6cc99b7f5bffb752de03d4ec84",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/keyutils-1.6.3.tar.gz#/keyutils-1.6.3/README"
+      },
+      {
+        "path": "third-party/license-texts/alpine/keyutils-1.6.3-r4/APKBUILD",
+        "sha256": "6b0c294e67f58f31ced1ed2b9f849a855395d6f8ae5942669b5fbb3f529daa7b",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/8bac74716d06c84627ab02d101fd9d2bafd0a34c/main/keyutils/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "krb5",
+    "version": "1.22.3-r0",
+    "packaging_commit": "95ecd1043f781a308ae20a7aa08b86070806946f",
+    "packages": [
+      {
+        "role": "backend",
+        "name": "krb5-libs"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/krb5-1.22.3-r0/krb5-1.22.3.tar.gz/doc/copyright.rst",
+        "sha256": "5f0bdbe8d98be3b73752e48b0f1deb57e0573926c6d7d55a44de2b4ac2c181c8",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/krb5-1.22.3.tar.gz#/krb5-1.22.3/doc/copyright.rst"
+      },
+      {
+        "path": "third-party/license-texts/alpine/krb5-1.22.3-r0/krb5-1.22.3.tar.gz/doc/notice.rst",
+        "sha256": "8174f89fd792b92bb75d3d9c1bdddbb1689f8f6b8709c21dc1d08952e24d49e6",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/krb5-1.22.3.tar.gz#/krb5-1.22.3/doc/notice.rst"
+      },
+      {
+        "path": "third-party/license-texts/alpine/krb5-1.22.3-r0/krb5-1.22.3.tar.gz/doc/html/_sources/copyright.rst.txt",
+        "sha256": "5f0bdbe8d98be3b73752e48b0f1deb57e0573926c6d7d55a44de2b4ac2c181c8",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/krb5-1.22.3.tar.gz#/krb5-1.22.3/doc/html/_sources/copyright.rst.txt"
+      },
+      {
+        "path": "third-party/license-texts/alpine/krb5-1.22.3-r0/krb5-1.22.3.tar.gz/doc/html/copyright.html",
+        "sha256": "7ecf323e9d25811f248e0e61a677716a3cc78b42eb2de56549131bb9d624bcb1",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/krb5-1.22.3.tar.gz#/krb5-1.22.3/doc/html/copyright.html"
+      },
+      {
+        "path": "third-party/license-texts/alpine/krb5-1.22.3-r0/krb5-1.22.3.tar.gz/NOTICE",
+        "sha256": "a11085f3471c71bead67a61038d45cb60b306434ccaaaeef2f59ffb4b474077e",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/krb5-1.22.3.tar.gz#/krb5-1.22.3/NOTICE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/krb5-1.22.3-r0/krb5-1.22.3.tar.gz/src/lib/gssapi/LICENSE",
+        "sha256": "c4ab82b506f53b97e7bf7ee2b71152da792e0d5578da4089ed17b4dd8798aedf",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/krb5-1.22.3.tar.gz#/krb5-1.22.3/src/lib/gssapi/LICENSE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/krb5-1.22.3-r0/krb5-1.22.3.tar.gz/src/util/ss/copyright.h",
+        "sha256": "52c4f7b5ec0814e6ccae67034de2e547daa16a1a33d18a0d44c41fd955897c71",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/krb5-1.22.3.tar.gz#/krb5-1.22.3/src/util/ss/copyright.h"
+      },
+      {
+        "path": "third-party/license-texts/alpine/krb5-1.22.3-r0/krb5-1.22.3.tar.gz/src/include/copyright.h",
+        "sha256": "435ef19645770fbb3e9cdd2bead820307768ce1981e5d164622f6faca5333f2d",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/krb5-1.22.3.tar.gz#/krb5-1.22.3/src/include/copyright.h"
+      },
+      {
+        "path": "third-party/license-texts/alpine/krb5-1.22.3-r0/krb5-1.22.3.tar.gz/README",
+        "sha256": "3f4031fe195ba1c50fb14f74f43ae5cc79c2b916115a92268e587a0532e1e2e5",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/krb5-1.22.3.tar.gz#/krb5-1.22.3/README"
+      },
+      {
+        "path": "third-party/license-texts/alpine/krb5-1.22.3-r0/APKBUILD",
+        "sha256": "17b23785f7a2f545419b6ff0898090b3559c5742f1a5463f09dc4673dfeb7d96",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/95ecd1043f781a308ae20a7aa08b86070806946f/main/krb5/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "krb5-conf",
+    "version": "1.0-r2",
+    "packaging_commit": "4a46b2cb955e25fd6d6f913794d35bc6d876aea9",
+    "packages": [
+      {
+        "role": "backend",
+        "name": "krb5-conf"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/krb5-conf-1.0-r2/APKBUILD",
+        "sha256": "7962206597c478b726f46b0392a73bec21bfa70afa56c62ccb043d1ade3d6286",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/4a46b2cb955e25fd6d6f913794d35bc6d876aea9/main/krb5-conf/APKBUILD"
+      },
+      {
+        "path": "third-party/license-texts/alpine/krb5-conf-1.0-r2/MIT-permission.txt",
+        "sha256": "bccaa8b6c09f94e81f06696e179dbe058464bbdfbc823b6d49cada1d71e84ac3",
+        "source": "https://spdx.org/licenses/MIT.txt#permission-text"
+      }
+    ],
+    "disposition": "packaging recipe and applicable license terms"
+  },
+  {
+    "origin": "libavif",
+    "version": "1.4.1-r0",
+    "packaging_commit": "7c091e42619c47958002c5de53dd7f02dd4c83ac",
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "libavif"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/libavif-1.4.1-r0/libavif-v1.4.1.tar.gz/LICENSE",
+        "sha256": "165abf92cc04b39e80d29cadea7a6a7e8fddf59407d4ad2616507a7ebe8216f9",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libavif-v1.4.1.tar.gz#/libavif-1.4.1/LICENSE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libavif-1.4.1-r0/libavif-v1.4.1.tar.gz/third_party/libyuv/AUTHORS",
+        "sha256": "406e9dee7651ff7a415ef126fe6f649b29312ea3f2b28f11bb7f0bf458edb3bd",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libavif-v1.4.1.tar.gz#/libavif-1.4.1/third_party/libyuv/AUTHORS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libavif-1.4.1-r0/libavif-libargparse-ee74d1b53bd680748af14e737378de57e2a0a954.tar.gz/LICENSE.md",
+        "sha256": "8a31ece065fe8c44b777e017da52e64bd0d803b1e5a7e38f66ecb043b7200333",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libavif-libargparse-ee74d1b53bd680748af14e737378de57e2a0a954.tar.gz#/libargparse-ee74d1b53bd680748af14e737378de57e2a0a954/LICENSE.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libavif-1.4.1-r0/libavif-v1.4.1.tar.gz/README.md",
+        "sha256": "024793c8d8ff345aa9717cda2c8ff1852a37dfceda8784a72c4372b58865fa0e",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libavif-v1.4.1.tar.gz#/libavif-1.4.1/README.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libavif-1.4.1-r0/libavif-libargparse-ee74d1b53bd680748af14e737378de57e2a0a954.tar.gz/README.md",
+        "sha256": "ab0346aebecd54b03ac5c716115e6f1ebeae150b348f293dda51159a935ddd75",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libavif-libargparse-ee74d1b53bd680748af14e737378de57e2a0a954.tar.gz#/libargparse-ee74d1b53bd680748af14e737378de57e2a0a954/README.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libavif-1.4.1-r0/APKBUILD",
+        "sha256": "aaea4dbac842846447a5231e49da67c7a5a8e7acfdfcc38158cb7fcd3b1e3bda",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/7c091e42619c47958002c5de53dd7f02dd4c83ac/main/libavif/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "libbsd",
+    "version": "0.12.2-r0",
+    "packaging_commit": "02365e78d654a7beb23fd35d7d69f4a649009ede",
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "libbsd"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/libbsd-0.12.2-r0/libbsd-0.12.2.tar.xz/COPYING",
+        "sha256": "978426553ab7b9cfb4503d98e578a77b8c3142c099100aa9791fd21be5a95f97",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libbsd-0.12.2.tar.xz#/libbsd-0.12.2/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libbsd-0.12.2-r0/libbsd-0.12.2.tar.xz/README",
+        "sha256": "a09e19251ce4c69d3fd4b5887aeaa46ee4723c43d7e99c54843891f9ab0832e3",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libbsd-0.12.2.tar.xz#/libbsd-0.12.2/README"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libbsd-0.12.2-r0/APKBUILD",
+        "sha256": "db881fac5ce6d33e7b09a30abf01ab56643e51ed267ca7402677b00592830fbb",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/02365e78d654a7beb23fd35d7d69f4a649009ede/main/libbsd/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "libedit",
+    "version": "20260508.3.1-r1",
+    "packaging_commit": "7c805161e588c028cdee3f19f500849fb2c75d42",
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "libedit"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/libedit-20260508.3.1-r1/libedit-20260508-3.1.tar.gz/COPYING",
+        "sha256": "9da6c9c74987a36c84302982799d17d2f748ba1c1c0c471425716173c1d07649",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libedit-20260508-3.1.tar.gz#/libedit-20260508-3.1/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libedit-20260508.3.1-r1/APKBUILD",
+        "sha256": "66ddaa5408a8b129aa985e388100cdc6a700c23a2422fd1b120fb1b85ac6bf16",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/7c805161e588c028cdee3f19f500849fb2c75d42/main/libedit/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "libffi",
+    "version": "3.8.2-r0",
+    "packaging_commit": "984e08e9a209a4782964e2d926a3b76cf3b11908",
+    "packages": [
+      {
+        "role": "backend",
+        "name": "libffi"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/libffi-3.8.2-r0/libffi-3.8.2.tar.gz/LICENSE-BUILDTOOLS",
+        "sha256": "e67978cd18816c0cb7d29aaaacde7b7447402c2fb321a051698890a8eaedda94",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libffi-3.8.2.tar.gz#/libffi-3.8.2/LICENSE-BUILDTOOLS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libffi-3.8.2-r0/libffi-3.8.2.tar.gz/LICENSE",
+        "sha256": "17b64dc60f3b6897a60f971e288b973f655c2edcdf08b25f3c3dd5549857881c",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libffi-3.8.2.tar.gz#/libffi-3.8.2/LICENSE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libffi-3.8.2-r0/libffi-3.8.2.tar.gz/README.md",
+        "sha256": "e05a6edebeb071611cc0cb78a4de9fbc753acc8abad752a7f1ef11328b631aaa",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libffi-3.8.2.tar.gz#/libffi-3.8.2/README.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libffi-3.8.2-r0/APKBUILD",
+        "sha256": "f845fd3228f505814858bf320e7fd9ba72cae35dbddf9ee52cb29bb9ca8b7825",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/984e08e9a209a4782964e2d926a3b76cf3b11908/main/libffi/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "libice",
+    "version": "1.1.2-r0",
+    "packaging_commit": "d4941e833167c30aa1172e6d8420d084698254ab",
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "libice"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/libice-1.1.2-r0/libICE-1.1.2.tar.xz/AUTHORS",
+        "sha256": "20c8034cbb5400cc747423afb4789ff88a6bfa0f32449abdc515c040f2a7425b",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libICE-1.1.2.tar.xz#/libICE-1.1.2/AUTHORS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libice-1.1.2-r0/libICE-1.1.2.tar.xz/COPYING",
+        "sha256": "60105b7ea93cb07a67fee8443b092b727e3db7f0dff4fbe05bc6cd7747fb53c8",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libICE-1.1.2.tar.xz#/libICE-1.1.2/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libice-1.1.2-r0/libICE-1.1.2.tar.xz/README.md",
+        "sha256": "90faccc55a0543cadf14f73f0237239c4e2748f2755c87673a0ea05c25822ade",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libICE-1.1.2.tar.xz#/libICE-1.1.2/README.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libice-1.1.2-r0/APKBUILD",
+        "sha256": "c20d0dddc17219ea918c6e1626d238b29a219352ec887c3b5094d8f00339407c",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/d4941e833167c30aa1172e6d8420d084698254ab/main/libice/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "libidn2",
+    "version": "2.3.8-r0",
+    "packaging_commit": "8240e09aa2fdd8f9979b2016be082273965aff0c",
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "libidn2"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/libidn2-2.3.8-r0/libidn2-2.3.8.tar.gz/AUTHORS",
+        "sha256": "7719304df806ca5cd68c1f1c7e0139e0c11ed14fede560ae192d3c4d1989e839",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libidn2-2.3.8.tar.gz#/libidn2-2.3.8/AUTHORS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libidn2-2.3.8-r0/libidn2-2.3.8.tar.gz/COPYING",
+        "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libidn2-2.3.8.tar.gz#/libidn2-2.3.8/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libidn2-2.3.8-r0/libidn2-2.3.8.tar.gz/COPYING.LESSERv3",
+        "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libidn2-2.3.8.tar.gz#/libidn2-2.3.8/COPYING.LESSERv3"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libidn2-2.3.8-r0/libidn2-2.3.8.tar.gz/COPYING.unicode",
+        "sha256": "01d621eef165cf4d3d3dbb737aa0699178d94c6f18cf87e9dde6db3ca7790f46",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libidn2-2.3.8.tar.gz#/libidn2-2.3.8/COPYING.unicode"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libidn2-2.3.8-r0/libidn2-2.3.8.tar.gz/COPYINGv2",
+        "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libidn2-2.3.8.tar.gz#/libidn2-2.3.8/COPYINGv2"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libidn2-2.3.8-r0/libidn2-2.3.8.tar.gz/README",
+        "sha256": "fd8b5fd38cb6e5599ff412bf7411108e83c830aea75a47bcc96c86f05b8ff607",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libidn2-2.3.8.tar.gz#/libidn2-2.3.8/README"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libidn2-2.3.8-r0/libidn2-2.3.8.tar.gz/README.md",
+        "sha256": "fd8b5fd38cb6e5599ff412bf7411108e83c830aea75a47bcc96c86f05b8ff607",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libidn2-2.3.8.tar.gz#/libidn2-2.3.8/README.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libidn2-2.3.8-r0/APKBUILD",
+        "sha256": "b10c820249ffdf9eea4864bee27618a56163a297f06708362203d553de54a34a",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/8240e09aa2fdd8f9979b2016be082273965aff0c/main/libidn2/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "libjpeg-turbo",
+    "version": "3.1.3-r0",
+    "packaging_commit": "5fe6bebf850fc964a8525c81548397c39cb6f7cd",
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "libjpeg-turbo"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/libjpeg-turbo-3.1.3-r0/libjpeg-turbo-3.1.3.tar.gz/LICENSE.md",
+        "sha256": "2189dc45a8fe96204069f8124caa53a148dfdc193f50f584c6ca7849a6072872",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libjpeg-turbo-3.1.3.tar.gz#/libjpeg-turbo-3.1.3/LICENSE.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libjpeg-turbo-3.1.3-r0/libjpeg-turbo-3.1.3.tar.gz/java/doc/legal/LICENSE",
+        "sha256": "4b9abebc4338048a7c2dc184e9f800deb349366bdf28eb23c2677a77b4c87726",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libjpeg-turbo-3.1.3.tar.gz#/libjpeg-turbo-3.1.3/java/doc/legal/LICENSE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libjpeg-turbo-3.1.3-r0/libjpeg-turbo-3.1.3.tar.gz/release/License.rtf",
+        "sha256": "d26120ab237f87dea10aa4fa7fd4243cadffd26e54eb2f3903d5fb0f8ed336b2",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libjpeg-turbo-3.1.3.tar.gz#/libjpeg-turbo-3.1.3/release/License.rtf"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libjpeg-turbo-3.1.3-r0/libjpeg-turbo-3.1.3.tar.gz/README.ijg",
+        "sha256": "75815e3bf6484201a3c3d17a1bbf10f2e8e3237f84df10a2357ea896db2a81d6",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libjpeg-turbo-3.1.3.tar.gz#/libjpeg-turbo-3.1.3/README.ijg"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libjpeg-turbo-3.1.3-r0/libjpeg-turbo-3.1.3.tar.gz/README.md",
+        "sha256": "c553459fc4ea1f69526f0edf0c8ff6c4002fda5b76094abefabdc3de1ee62c10",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libjpeg-turbo-3.1.3.tar.gz#/libjpeg-turbo-3.1.3/README.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libjpeg-turbo-3.1.3-r0/APKBUILD",
+        "sha256": "1218c9432f4de37d43ed320d4ddb78989f0e9f8660f00c67df8505240821de61",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/5fe6bebf850fc964a8525c81548397c39cb6f7cd/main/libjpeg-turbo/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "libmd",
+    "version": "1.2.0-r0",
+    "packaging_commit": "87b78bc6890645c317d3167bdbb0187502d0cda9",
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "libmd"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/libmd-1.2.0-r0/libmd-1.2.0.tar.xz/COPYING",
+        "sha256": "4971a2b7065117a01cb04430b53ba37c4c6181d4aa8a3a983a3f7042d1625f19",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libmd-1.2.0.tar.xz#/libmd-1.2.0/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libmd-1.2.0-r0/libmd-1.2.0.tar.xz/README",
+        "sha256": "75afc1981f89ef8a1ff2bed71c67b31128a0147c782ac0b07c8fa19759815c38",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libmd-1.2.0.tar.xz#/libmd-1.2.0/README"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libmd-1.2.0-r0/APKBUILD",
+        "sha256": "666cbb883c1723674806743c02246f75b391fab030f066481b927dc53bd15716",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/87b78bc6890645c317d3167bdbb0187502d0cda9/main/libmd/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "libnsl",
+    "version": "2.0.1-r2",
+    "packaging_commit": "a9e2a2dc46f377eb25884f7fea9834492de7f518",
+    "packages": [
+      {
+        "role": "backend",
+        "name": "libnsl"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/libnsl-2.0.1-r2/libnsl-2.0.1.tar.xz/COPYING",
+        "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libnsl-2.0.1.tar.xz#/libnsl-2.0.1/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libnsl-2.0.1-r2/libnsl-2.0.1.tar.xz/README",
+        "sha256": "c1931aaa5222b274fe1b6920a7df3728287b91999a1cf1686d7f113cfbe85694",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libnsl-2.0.1.tar.xz#/libnsl-2.0.1/README"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libnsl-2.0.1-r2/APKBUILD",
+        "sha256": "08617ed63fa2fcbd890f5437b8b61a3adad2e4b3a5600c0ba4853c8ea1c94f86",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/a9e2a2dc46f377eb25884f7fea9834492de7f518/community/libnsl/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "libpng",
+    "version": "1.6.59-r0",
+    "packaging_commit": "8f222b50cd6e31c83f7dd69ab7c00e7471e11d4b",
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "libpng"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/libpng-1.6.59-r0/libpng-1.6.59.tar.gz/AUTHORS",
+        "sha256": "b55efa9a0bb709187cfb609860e926535b462a28bbf61b4294bc2e724747cb8e",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libpng-1.6.59.tar.gz#/libpng-1.6.59/AUTHORS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libpng-1.6.59-r0/libpng-1.6.59.tar.gz/LICENSE",
+        "sha256": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libpng-1.6.59.tar.gz#/libpng-1.6.59/LICENSE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libpng-1.6.59-r0/libpng-1.6.59.tar.gz/contrib/gregbook/COPYING",
+        "sha256": "d6cb0e9e560f51085556949a84af12b79a00f10ab8b66c752537faf7cd665572",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libpng-1.6.59.tar.gz#/libpng-1.6.59/contrib/gregbook/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libpng-1.6.59-r0/libpng-1.6.59.tar.gz/contrib/gregbook/LICENSE",
+        "sha256": "b6a03c1803eb58ffb1f1278d5c7d4096c4c116e66dce8a7553e8c77d163c3438",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libpng-1.6.59.tar.gz#/libpng-1.6.59/contrib/gregbook/LICENSE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libpng-1.6.59-r0/libpng-1.6.59.tar.gz/contrib/pngexif/LICENSE_MIT.txt",
+        "sha256": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libpng-1.6.59.tar.gz#/libpng-1.6.59/contrib/pngexif/LICENSE_MIT.txt"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libpng-1.6.59-r0/libpng-1.6.59.tar.gz/contrib/pngminus/LICENSE.txt",
+        "sha256": "1806f1f10d393e9e377b3a8d1b968452b54f1a90378f14eeef45426946ace330",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libpng-1.6.59.tar.gz#/libpng-1.6.59/contrib/pngminus/LICENSE.txt"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libpng-1.6.59-r0/libpng-1.6.59.tar.gz/scripts/cmake/AUTHORS.md",
+        "sha256": "041eb1a61714e564f39735695377093c4e8eace8f7b460be2d4ce8876e4a6466",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libpng-1.6.59.tar.gz#/libpng-1.6.59/scripts/cmake/AUTHORS.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libpng-1.6.59-r0/libpng-1.6.59.tar.gz/README",
+        "sha256": "b74a298f460282116bc83d8e13afc38b50105d89016f4f7f64fca54c221c2606",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libpng-1.6.59.tar.gz#/libpng-1.6.59/README"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libpng-1.6.59-r0/APKBUILD",
+        "sha256": "1de1354d00b75a9acec130edbcc5c3eeceb8d65a37b73737c6e716fe2dc176b2",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/8f222b50cd6e31c83f7dd69ab7c00e7471e11d4b/main/libpng/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "libpsl",
+    "version": "0.21.5-r3",
+    "packaging_commit": "6bd45b53fb316dc01bda59f5feaf1e127eb64f22",
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "libpsl"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/libpsl-0.21.5-r3/libpsl-0.21.5.tar.gz/src/LICENSE.chromium",
+        "sha256": "1d7f52747a9169751cdf2641a8299c0098e9ecdf9429296ffd55bdb14c9ed5b3",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libpsl-0.21.5.tar.gz#/libpsl-0.21.5/src/LICENSE.chromium"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libpsl-0.21.5-r3/libpsl-0.21.5.tar.gz/COPYING",
+        "sha256": "322392e6001b2b3b0fca705dc9f11f26e12441188ecde50eb1d22909980b2925",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libpsl-0.21.5.tar.gz#/libpsl-0.21.5/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libpsl-0.21.5-r3/libpsl-0.21.5.tar.gz/AUTHORS",
+        "sha256": "f8583862f775c397643c7eac9c6645abfdd3f6d2918311e35f0fba719f8fa818",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libpsl-0.21.5.tar.gz#/libpsl-0.21.5/AUTHORS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libpsl-0.21.5-r3/libpsl-0.21.5.tar.gz/LICENSE",
+        "sha256": "322392e6001b2b3b0fca705dc9f11f26e12441188ecde50eb1d22909980b2925",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libpsl-0.21.5.tar.gz#/libpsl-0.21.5/LICENSE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libpsl-0.21.5-r3/APKBUILD",
+        "sha256": "b68a1b2d744a902cf296a641631f013d172a3dee2ec78c324e9ec73031a7d2ad",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/6bd45b53fb316dc01bda59f5feaf1e127eb64f22/main/libpsl/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "libsm",
+    "version": "1.2.6-r0",
+    "packaging_commit": "4eaa957537767ad0344894ad0e609068b26bf85d",
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "libsm"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/libsm-1.2.6-r0/libSM-1.2.6.tar.xz/AUTHORS",
+        "sha256": "9d678c3c325ab473374ff8abb945505bd9b757dad14e3838b9d6b3832e5b9edb",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libSM-1.2.6.tar.xz#/libSM-1.2.6/AUTHORS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libsm-1.2.6-r0/libSM-1.2.6.tar.xz/COPYING",
+        "sha256": "136fb258a67a2810302c6cd99525b068e6f875b8f1031a93b34edad3ffc740a5",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libSM-1.2.6.tar.xz#/libSM-1.2.6/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libsm-1.2.6-r0/libSM-1.2.6.tar.xz/README.md",
+        "sha256": "5dc1db741119ee9865c1669fc7aceb88477add6d1b634c01aeeffb0be0beecf4",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libSM-1.2.6.tar.xz#/libSM-1.2.6/README.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libsm-1.2.6-r0/APKBUILD",
+        "sha256": "9e651738f9f00af5323eebe66bf0800af11d4fa4697283a721aefa8ecd0df8a2",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/4eaa957537767ad0344894ad0e609068b26bf85d/main/libsm/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "libtirpc",
+    "version": "1.3.5-r1",
+    "packaging_commit": "4519a8c0bafdd843397d13a9146c906ff64a6c2f",
+    "packages": [
+      {
+        "role": "backend",
+        "name": "libtirpc"
+      },
+      {
+        "role": "backend",
+        "name": "libtirpc-conf"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/libtirpc-1.3.5-r1/libtirpc-1.3.5.tar.bz2/AUTHORS",
+        "sha256": "78d69a6438e771a3154785d7764e1805680cc4d2717d4b05655aa63aaad0d140",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libtirpc-1.3.5.tar.bz2#/libtirpc-1.3.5/AUTHORS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libtirpc-1.3.5-r1/libtirpc-1.3.5.tar.bz2/COPYING",
+        "sha256": "17cf6098f95bdbb269f0bbc68e76c88fe20487ca7ec53f454923ab4256ecd2e7",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libtirpc-1.3.5.tar.bz2#/libtirpc-1.3.5/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libtirpc-1.3.5-r1/libtirpc-1.3.5.tar.bz2/README",
+        "sha256": "44f0c29061cd7bc5c2047ee2fcf45e92247477e8bf37e19988300e7f670a1cbf",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libtirpc-1.3.5.tar.bz2#/libtirpc-1.3.5/README"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libtirpc-1.3.5-r1/APKBUILD",
+        "sha256": "bdb4912bbcb40e5f4c5226d38b39e246722015225938832d094e215714dccef6",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/4519a8c0bafdd843397d13a9146c906ff64a6c2f/main/libtirpc/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "libunistring",
+    "version": "1.4.2-r0",
+    "packaging_commit": "30d9f19340385b2cd16eaf1cc6a9a8b30c4afe1c",
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "libunistring"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/libunistring-1.4.2-r0/libunistring-1.4.2.tar.xz/COPYING.LIB",
+        "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libunistring-1.4.2.tar.xz#/libunistring-1.4.2/COPYING.LIB"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libunistring-1.4.2-r0/libunistring-1.4.2.tar.xz/AUTHORS",
+        "sha256": "9877ee5d24b5fa059fcc3ff2f4af36918f7c5676de000b9cb5ec11efa6aac149",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libunistring-1.4.2.tar.xz#/libunistring-1.4.2/AUTHORS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libunistring-1.4.2-r0/libunistring-1.4.2.tar.xz/COPYING",
+        "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libunistring-1.4.2.tar.xz#/libunistring-1.4.2/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libunistring-1.4.2-r0/libunistring-1.4.2.tar.xz/README",
+        "sha256": "10fd3440be369dfd4cff4ebc3da4e45c87014091a57cc279ab3ed9fbfe5fac6f",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libunistring-1.4.2.tar.xz#/libunistring-1.4.2/README"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libunistring-1.4.2-r0/APKBUILD",
+        "sha256": "897e2505f928b37f16ebae9fa0b31d0ef67a8523f3dd5c4dcebc825c13d2fcfa",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/30d9f19340385b2cd16eaf1cc6a9a8b30c4afe1c/main/libunistring/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "libverto",
+    "version": "0.3.2-r2",
+    "packaging_commit": "84a227baf001b6e0208e3352b294e4d7a40e93de",
+    "packages": [
+      {
+        "role": "backend",
+        "name": "libverto"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/libverto-0.3.2-r2/libverto-0.3.2.tar.gz/AUTHORS",
+        "sha256": "e46acf55a1322d6be21f86eea9e87d7dda3bd3bef9490469b68d4e337adb6465",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libverto-0.3.2.tar.gz#/libverto-0.3.2/AUTHORS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libverto-0.3.2-r2/libverto-0.3.2.tar.gz/COPYING",
+        "sha256": "ee2f49235ed5947ace182dcb3aba92655aeafab4f3a33c98a9c6d75a6a238480",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libverto-0.3.2.tar.gz#/libverto-0.3.2/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libverto-0.3.2-r2/libverto-0.3.2.tar.gz/README",
+        "sha256": "c0db21271a5c3d7def47b26661d87d4e154e919ad191db124fba7ffbb3f28ddd",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libverto-0.3.2.tar.gz#/libverto-0.3.2/README"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libverto-0.3.2-r2/APKBUILD",
+        "sha256": "92c2e109154768bb5f3080d776949f0e3225082367a33c7aa7db674e88bae9f9",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/84a227baf001b6e0208e3352b294e4d7a40e93de/main/libverto/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "libwebp",
+    "version": "1.6.0-r0",
+    "packaging_commit": "af8b48fabd19b69b00f5efe192f461896a38cf74",
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "libsharpyuv"
+      },
+      {
+        "role": "gateway",
+        "name": "libwebp"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/libwebp-1.6.0-r0/libwebp-1.6.0.tar.gz/PATENTS",
+        "sha256": "cc3273e0694ea5896145e0677699b53471b03ea43021ddc50e7923fbb9f5023c",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libwebp-1.6.0.tar.gz#/libwebp-1.6.0/PATENTS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libwebp-1.6.0-r0/libwebp-1.6.0.tar.gz/COPYING",
+        "sha256": "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libwebp-1.6.0.tar.gz#/libwebp-1.6.0/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libwebp-1.6.0-r0/libwebp-1.6.0.tar.gz/AUTHORS",
+        "sha256": "f251be89fd442bd9d701360730aea163cc8e2076ff03528f59267dc2c4f8b60a",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libwebp-1.6.0.tar.gz#/libwebp-1.6.0/AUTHORS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libwebp-1.6.0-r0/libwebp-1.6.0.tar.gz/README.md",
+        "sha256": "0d50b504f133d1c65199521cafbfdb4024585809265884b99c00145ae64f644e",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libwebp-1.6.0.tar.gz#/libwebp-1.6.0/README.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libwebp-1.6.0-r0/APKBUILD",
+        "sha256": "fa01d83adb827d69372ef67b622ad667f4e39f94b4a85aeabef733e88d9f3d8a",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/af8b48fabd19b69b00f5efe192f461896a38cf74/main/libwebp/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "libx11",
+    "version": "1.8.14-r0",
+    "packaging_commit": "e129d974905f6cf078e41390b58241a73519f572",
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "libx11"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/libx11-1.8.14-r0/libX11-1.8.14.tar.xz/COPYING",
+        "sha256": "eda0c2ed1cae0280c7fe79762eaad8ad31c044afc64e71e92ef2c6f3cd7bc395",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libX11-1.8.14.tar.xz#/libX11-1.8.14/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libx11-1.8.14-r0/libX11-1.8.14.tar.xz/AUTHORS",
+        "sha256": "cb356a611127b9e2267be82c79db15b6ad87a6038f91f55cf5ae2b585fb879f2",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libX11-1.8.14.tar.xz#/libX11-1.8.14/AUTHORS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libx11-1.8.14-r0/libX11-1.8.14.tar.xz/src/xlibi18n/lcUniConv/COPYRIGHT",
+        "sha256": "b7492b0e0cb9117d13dc928130ca8303185008f7231bc91a9a2071b381f5f490",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libX11-1.8.14.tar.xz#/libX11-1.8.14/src/xlibi18n/lcUniConv/COPYRIGHT"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libx11-1.8.14-r0/libX11-1.8.14.tar.xz/README.md",
+        "sha256": "1a033918201949412d235b4a357e5ef0a47a11d77447ddbaea29cf213286dfbd",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libX11-1.8.14.tar.xz#/libX11-1.8.14/README.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libx11-1.8.14-r0/APKBUILD",
+        "sha256": "c159d58e883895ef75e4bcd635857b4a08f4122d7688d7515f45c363cda100df",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/e129d974905f6cf078e41390b58241a73519f572/main/libx11/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "libxau",
+    "version": "1.0.12-r0",
+    "packaging_commit": "6bd45b53fb316dc01bda59f5feaf1e127eb64f22",
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "libxau"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/libxau-1.0.12-r0/libXau-1.0.12.tar.xz/AUTHORS",
+        "sha256": "151282e906d23afcd2e40762782124616083d81de5205be74f668714b9bf168b",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libXau-1.0.12.tar.xz#/libXau-1.0.12/AUTHORS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libxau-1.0.12-r0/libXau-1.0.12.tar.xz/COPYING",
+        "sha256": "56abe29bb1d9806a9e04fa9f80fed2c0f18027594df3f098148d814aef6bddfa",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libXau-1.0.12.tar.xz#/libXau-1.0.12/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libxau-1.0.12-r0/libXau-1.0.12.tar.xz/README",
+        "sha256": "677be55d8ca6b1e9cc801716c29d8d5742cc30f1dc50d6f42c06a5add32396b8",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libXau-1.0.12.tar.xz#/libXau-1.0.12/README"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libxau-1.0.12-r0/APKBUILD",
+        "sha256": "fb79c8b54af8d1700d7ac25ebda40c50d9d6acb2543aa36edbd6179fc2562d64",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/6bd45b53fb316dc01bda59f5feaf1e127eb64f22/main/libxau/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "libxcb",
+    "version": "1.17.0-r2",
+    "packaging_commit": "5e1b822309fb17cc2ebd46d6fbacb1763acbcdd1",
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "libxcb"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/libxcb-1.17.0-r2/libxcb-1.17.0.tar.xz/COPYING",
+        "sha256": "c5ffbfeaa501071ceeb97b7de2c0d703fdaa35de01c0fb6cbac1c28453a3e9fd",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libxcb-1.17.0.tar.xz#/libxcb-1.17.0/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libxcb-1.17.0-r2/libxcb-1.17.0.tar.xz/README.md",
+        "sha256": "ced03c1aeac34fd7f49df2ec387aaa4e468be04165189d8e4570ca00c00b8684",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libxcb-1.17.0.tar.xz#/libxcb-1.17.0/README.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libxcb-1.17.0-r2/APKBUILD",
+        "sha256": "8bac16e286e2e6284340ff21443b02a35c399f8c6283e803a7ab268114d10db9",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/5e1b822309fb17cc2ebd46d6fbacb1763acbcdd1/main/libxcb/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "libxdmcp",
+    "version": "1.1.5-r1",
+    "packaging_commit": "614e9166706cec427fc3d907b8d981390a42e088",
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "libxdmcp"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/libxdmcp-1.1.5-r1/libXdmcp-1.1.5.tar.xz/COPYING",
+        "sha256": "8a3c3f35b0dbcb60a4e242b9e4394a352a65bb27deb2938ea1e2e62a626e16e9",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libXdmcp-1.1.5.tar.xz#/libXdmcp-1.1.5/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libxdmcp-1.1.5-r1/libXdmcp-1.1.5.tar.xz/AUTHORS",
+        "sha256": "81b60a90982e139aaa3e71beaefdf00a5b7d6dbd3efe3d9724eac5d0992cc68f",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libXdmcp-1.1.5.tar.xz#/libXdmcp-1.1.5/AUTHORS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libxdmcp-1.1.5-r1/libXdmcp-1.1.5.tar.xz/README.md",
+        "sha256": "67de49faea5145c94f00bf37e0f926c4fd263c7143062a510a3c25ccf5c64cd3",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libXdmcp-1.1.5.tar.xz#/libXdmcp-1.1.5/README.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libxdmcp-1.1.5-r1/APKBUILD",
+        "sha256": "f47cf4f70e4553c3a7996f24466556b49d42b4eb51b7be4b863509b06b13ae44",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/614e9166706cec427fc3d907b8d981390a42e088/main/libxdmcp/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "libxext",
+    "version": "1.3.7-r0",
+    "packaging_commit": "4ec252fa3e6e8edf16d0d6da3fe6dd39e2263942",
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "libxext"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/libxext-1.3.7-r0/libXext-1.3.7.tar.xz/AUTHORS",
+        "sha256": "0fec8da1b5c74ba9919d8f57ba27035f0dfbbd441b2994fbc537c631d3cda608",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libXext-1.3.7.tar.xz#/libXext-1.3.7/AUTHORS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libxext-1.3.7-r0/libXext-1.3.7.tar.xz/COPYING",
+        "sha256": "fd62910be4b13829d94e76c1447cf840953f0e225c4dc6c79349c84dd0557f22",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libXext-1.3.7.tar.xz#/libXext-1.3.7/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libxext-1.3.7-r0/libXext-1.3.7.tar.xz/README.md",
+        "sha256": "d3172a98780ad914592ca44e078d01999746941d8ec97f5134664f267a4df783",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libXext-1.3.7.tar.xz#/libXext-1.3.7/README.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libxext-1.3.7-r0/APKBUILD",
+        "sha256": "40f385d173a94ac0e8e7725936554f6c5b71e918c21bbdcfdb69adcdc8853561",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/4ec252fa3e6e8edf16d0d6da3fe6dd39e2263942/main/libxext/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "libxml2",
+    "version": "2.13.9-r5",
+    "packaging_commit": "ec25eb188b4f924b346a39bbb40c15c5d384459f",
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "libxml2"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/libxml2-2.13.9-r5/libxml2-2.13.9.tar.xz/Copyright",
+        "sha256": "c99aae1afe013e50b8b3701e089222b351258043c3025b64053a233fd25b4be7",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libxml2-2.13.9.tar.xz#/libxml2-2.13.9/Copyright"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libxml2-2.13.9-r5/libxml2-2.13.9.tar.xz/README.md",
+        "sha256": "9482103ad0d3a7276051fb9c83b51311aaf5b72fbe3d100fe0cdf31154b6954b",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libxml2-2.13.9.tar.xz#/libxml2-2.13.9/README.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libxml2-2.13.9-r5/libxml2-2.13.9.tar.xz/README.zOS",
+        "sha256": "3b3865814d99b520121a5b3fe167038acc36509a8502489eb85dbb119cb4eb44",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libxml2-2.13.9.tar.xz#/libxml2-2.13.9/README.zOS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libxml2-2.13.9-r5/APKBUILD",
+        "sha256": "afc956ad199bb90e1ab509c9a7b0a3211b7790394e29286a1e84ba256f768612",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/ec25eb188b4f924b346a39bbb40c15c5d384459f/main/libxml2/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "libxpm",
+    "version": "3.5.20-r0",
+    "packaging_commit": "f5d3a71d8949514ce4a8057ae2002180a6f42321",
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "libxpm"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/libxpm-3.5.20-r0/libXpm-3.5.20.tar.xz/COPYING",
+        "sha256": "a80d706759624a04aa90fd62bc644a360fc3d72e08dcbfb129f167c11ca285de",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libXpm-3.5.20.tar.xz#/libXpm-3.5.20/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libxpm-3.5.20-r0/libXpm-3.5.20.tar.xz/AUTHORS",
+        "sha256": "7f514bb4972fc89eade8a4fec8502054add8fd3f0ff68d5d1fcf6834f5a18356",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libXpm-3.5.20.tar.xz#/libXpm-3.5.20/AUTHORS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libxpm-3.5.20-r0/libXpm-3.5.20.tar.xz/COPYRIGHT",
+        "sha256": "cbe4ced0abc8a32bea471204ae01038c202758ce4e772d3d329a341ffa761e71",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libXpm-3.5.20.tar.xz#/libXpm-3.5.20/COPYRIGHT"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libxpm-3.5.20-r0/libXpm-3.5.20.tar.xz/README.md",
+        "sha256": "21f7d33e26c4ec443578b59a7528c1bcd30794d60d53e1b3631e73e63b5d1c95",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libXpm-3.5.20.tar.xz#/libXpm-3.5.20/README.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libxpm-3.5.20-r0/APKBUILD",
+        "sha256": "87234ad44088d25aa5cf5e8f5d966facec77103b6df14bb355322f4fef0b6cda",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/f5d3a71d8949514ce4a8057ae2002180a6f42321/main/libxpm/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "libxslt",
+    "version": "1.1.43-r4",
+    "packaging_commit": "e85ecba78539486bd0a685963ca5da3e1652fbd0",
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "libxslt"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/libxslt-1.1.43-r4/libxslt-1.1.43.tar.xz/AUTHORS",
+        "sha256": "05bd0eb6e913e96da423efd14013c562e1d77c345c447aea8b67910469d9910d",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libxslt-1.1.43.tar.xz#/libxslt-1.1.43/AUTHORS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libxslt-1.1.43-r4/libxslt-1.1.43.tar.xz/Copyright",
+        "sha256": "7e48e290b6bfccc2ec1b297023a1d77f2fd87417f71fbb9f50aabef40a851819",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libxslt-1.1.43.tar.xz#/libxslt-1.1.43/Copyright"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libxslt-1.1.43-r4/libxslt-1.1.43.tar.xz/tests/docbook/doc/copyright.html",
+        "sha256": "2603fdfb55d284663aa262c04ec740d1f00ef7f4fec565170e18d78e8992e8a6",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libxslt-1.1.43.tar.xz#/libxslt-1.1.43/tests/docbook/doc/copyright.html"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libxslt-1.1.43-r4/libxslt-1.1.43.tar.xz/README.md",
+        "sha256": "de18a9fe2ee1ee9c564b8bc6b89506df447eb464501f84a9a72003659078a322",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libxslt-1.1.43.tar.xz#/libxslt-1.1.43/README.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libxslt-1.1.43-r4/APKBUILD",
+        "sha256": "b8b665ac4db34f7aaef152ba5fed01e931a98d60d2c15a7ce89381611bb70707",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/e85ecba78539486bd0a685963ca5da3e1652fbd0/main/libxslt/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "libxt",
+    "version": "1.3.1-r0",
+    "packaging_commit": "60222ebeadec75e483e49194130c6963d0fcbf75",
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "libxt"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/libxt-1.3.1-r0/libXt-1.3.1.tar.xz/COPYING",
+        "sha256": "75c5574ca04731d739b1420f55f2b7b47f30df895817f1b03d0d7f5c1fbee534",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libXt-1.3.1.tar.xz#/libXt-1.3.1/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libxt-1.3.1-r0/libXt-1.3.1.tar.xz/README.md",
+        "sha256": "6d4bc81c165b235f8e9218d4dc92897aca605b6ec22732753fd8b09126c40f0b",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/libXt-1.3.1.tar.xz#/libXt-1.3.1/README.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libxt-1.3.1-r0/APKBUILD",
+        "sha256": "76e6c124a48b28e1f6b0d6631b0b9e895d1f5771bd983d62ef3077bf8ca0703f",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/60222ebeadec75e483e49194130c6963d0fcbf75/main/libxt/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "libyuv",
+    "version": "0.0.1928-r0",
+    "packaging_commit": "6d055fa770a2fbbd807ee496c4dc8c69d00fbee4",
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "libyuv"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/libyuv-0.0.1928-r0/APKBUILD",
+        "sha256": "f1ee165c6c826e2666d043347ccea96a882677d1140e10ebbcb360415a202dc6",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/6d055fa770a2fbbd807ee496c4dc8c69d00fbee4/main/libyuv/APKBUILD"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libyuv-0.0.1928-r0/LICENSE",
+        "sha256": "2b2cc1180c7e6988328ad2033b04b80117419db9c4c584918bbb3cfec7e9364f",
+        "source": "https://chromium.googlesource.com/libyuv/libyuv/+archive/94644361b4fc21befdadbf425a5d256b17f20565.tar.gz#/LICENSE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libyuv-0.0.1928-r0/PATENTS",
+        "sha256": "4da84211f947c6f9f7dd8fbce513e1522e01833407ae732b8c9a2bbb75fed495",
+        "source": "https://chromium.googlesource.com/libyuv/libyuv/+archive/94644361b4fc21befdadbf425a5d256b17f20565.tar.gz#/PATENTS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/libyuv-0.0.1928-r0/README.md",
+        "sha256": "ccd0f3d82758275915166959498c2bfeccebe7e0f729aea0f03cc30133c9b085",
+        "source": "https://chromium.googlesource.com/libyuv/libyuv/+archive/94644361b4fc21befdadbf425a5d256b17f20565.tar.gz#/README.md"
+      }
+    ],
+    "disposition": "upstream file content checksum verified against recipe; license and patents included"
+  },
+  {
+    "origin": "musl",
+    "version": "1.2.6-r3",
+    "packaging_commit": "8f79d39391b46d6dbf1800fb68b8212a21d5ee2e",
+    "packages": [
+      {
+        "role": "backend",
+        "name": "musl"
+      },
+      {
+        "role": "backend",
+        "name": "musl-utils"
+      },
+      {
+        "role": "gateway",
+        "name": "musl"
+      },
+      {
+        "role": "gateway",
+        "name": "musl-utils"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/musl-1.2.6-r3/musl-1.2.6.tar.gz/COPYRIGHT",
+        "sha256": "b870108ec5e7790e9f9919064f1b9421d62d5f9b0e6c230c6adf7ea2da62e97b",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/musl-1.2.6.tar.gz#/musl-1.2.6/COPYRIGHT"
+      },
+      {
+        "path": "third-party/license-texts/alpine/musl-1.2.6-r3/musl-1.2.6.tar.gz/README",
+        "sha256": "99be6432b41de50d702dbee423149c8abcd52d06e29dc1715013c25865a2eda8",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/musl-1.2.6.tar.gz#/musl-1.2.6/README"
+      },
+      {
+        "path": "third-party/license-texts/alpine/musl-1.2.6-r3/APKBUILD",
+        "sha256": "22c5adb3f3b68ab84e5ff7d20df68447063d1ecb5c7b39afd5a04a1dfd444a35",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/8f79d39391b46d6dbf1800fb68b8212a21d5ee2e/main/musl/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "ncurses",
+    "version": "6.6_p20260516-r0",
+    "packaging_commit": "2cee8a7328d061418336ad327b512d96bcd7bc5e",
+    "packages": [
+      {
+        "role": "backend",
+        "name": "libncursesw"
+      },
+      {
+        "role": "backend",
+        "name": "libpanelw"
+      },
+      {
+        "role": "backend",
+        "name": "ncurses-terminfo-base"
+      },
+      {
+        "role": "gateway",
+        "name": "libncursesw"
+      },
+      {
+        "role": "gateway",
+        "name": "ncurses-terminfo-base"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/ncurses-6.6_p20260516-r0/ncurses-6.6-20260516.tgz/Ada95/package/debian/copyright",
+        "sha256": "84c16ad7e959cf47be61cbe541736a0d99f8c2b6f16cf0e301b75ce7059cbd4c",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/ncurses-6.6-20260516.tgz#/ncurses-6.6-20260516/Ada95/package/debian/copyright"
+      },
+      {
+        "path": "third-party/license-texts/alpine/ncurses-6.6_p20260516-r0/ncurses-6.6-20260516.tgz/package/debian-mingw64/copyright",
+        "sha256": "06ec2240345d458b57ccac0a9a608f3decb0764f4e4eae63156a3b95ba73c813",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/ncurses-6.6-20260516.tgz#/ncurses-6.6-20260516/package/debian-mingw64/copyright"
+      },
+      {
+        "path": "third-party/license-texts/alpine/ncurses-6.6_p20260516-r0/ncurses-6.6-20260516.tgz/package/debian-mingw/copyright",
+        "sha256": "06ec2240345d458b57ccac0a9a608f3decb0764f4e4eae63156a3b95ba73c813",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/ncurses-6.6-20260516.tgz#/ncurses-6.6-20260516/package/debian-mingw/copyright"
+      },
+      {
+        "path": "third-party/license-texts/alpine/ncurses-6.6_p20260516-r0/ncurses-6.6-20260516.tgz/package/debian/copyright",
+        "sha256": "06ec2240345d458b57ccac0a9a608f3decb0764f4e4eae63156a3b95ba73c813",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/ncurses-6.6-20260516.tgz#/ncurses-6.6-20260516/package/debian/copyright"
+      },
+      {
+        "path": "third-party/license-texts/alpine/ncurses-6.6_p20260516-r0/ncurses-6.6-20260516.tgz/AUTHORS",
+        "sha256": "94ee3c58154b9fe6c800e4d3801d95cde5f8fa409241f4ed661afffe4a892b11",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/ncurses-6.6-20260516.tgz#/ncurses-6.6-20260516/AUTHORS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/ncurses-6.6_p20260516-r0/ncurses-6.6-20260516.tgz/test/package/debian-mingw64/copyright",
+        "sha256": "b541099ff7201d84f42a7bce043b186080d3029c4161a4690d27b28ab61dabdb",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/ncurses-6.6-20260516.tgz#/ncurses-6.6-20260516/test/package/debian-mingw64/copyright"
+      },
+      {
+        "path": "third-party/license-texts/alpine/ncurses-6.6_p20260516-r0/ncurses-6.6-20260516.tgz/test/package/debian-mingw/copyright",
+        "sha256": "b541099ff7201d84f42a7bce043b186080d3029c4161a4690d27b28ab61dabdb",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/ncurses-6.6-20260516.tgz#/ncurses-6.6-20260516/test/package/debian-mingw/copyright"
+      },
+      {
+        "path": "third-party/license-texts/alpine/ncurses-6.6_p20260516-r0/ncurses-6.6-20260516.tgz/test/package/debian/copyright",
+        "sha256": "b541099ff7201d84f42a7bce043b186080d3029c4161a4690d27b28ab61dabdb",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/ncurses-6.6-20260516.tgz#/ncurses-6.6-20260516/test/package/debian/copyright"
+      },
+      {
+        "path": "third-party/license-texts/alpine/ncurses-6.6_p20260516-r0/ncurses-6.6-20260516.tgz/COPYING",
+        "sha256": "a85ca5bef8ce71f013bc5f4306c681881b248450f3b63722589891f0b69ea52d",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/ncurses-6.6-20260516.tgz#/ncurses-6.6-20260516/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/ncurses-6.6_p20260516-r0/ncurses-6.6-20260516.tgz/README.MinGW",
+        "sha256": "6300332d42467d5b449ed4bd8befac446c8c600f90faa088e1a708b4d6be6453",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/ncurses-6.6-20260516.tgz#/ncurses-6.6-20260516/README.MinGW"
+      },
+      {
+        "path": "third-party/license-texts/alpine/ncurses-6.6_p20260516-r0/ncurses-6.6-20260516.tgz/README.emx",
+        "sha256": "cabdbd3bb3284d80dd31c135983ebba11717a51fd2fafbf15bd65c93e7c072b0",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/ncurses-6.6-20260516.tgz#/ncurses-6.6-20260516/README.emx"
+      },
+      {
+        "path": "third-party/license-texts/alpine/ncurses-6.6_p20260516-r0/ncurses-6.6-20260516.tgz/README",
+        "sha256": "fee5a8239fa49140343b5408f891bfc008e3af45e41eeb8e79f397cb52ef42ed",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/ncurses-6.6-20260516.tgz#/ncurses-6.6-20260516/README"
+      },
+      {
+        "path": "third-party/license-texts/alpine/ncurses-6.6_p20260516-r0/APKBUILD",
+        "sha256": "9801a0e262437b470ddfd6c35e55c231a79b6903262fe68df8a547845d095d6a",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/2cee8a7328d061418336ad327b512d96bcd7bc5e/main/ncurses/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "nghttp2",
+    "version": "1.70.0-r0",
+    "packaging_commit": "d5a34efc88bbe8d18737fda28125071c4aef8517",
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "nghttp2-libs"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/nghttp2-1.70.0-r0/nghttp2-1.70.0.tar.xz/tests/munit/COPYING",
+        "sha256": "551a04ab9278e48e3d4ef8b0381ad54e54e84fac1a225c50247fa3669dfdef75",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/nghttp2-1.70.0.tar.xz#/nghttp2-1.70.0/tests/munit/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/nghttp2-1.70.0-r0/nghttp2-1.70.0.tar.xz/COPYING",
+        "sha256": "6b94f3abc1aabd0c72a7c7d92a77f79dda7c8a0cb3df839a97890b4116a2de2a",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/nghttp2-1.70.0.tar.xz#/nghttp2-1.70.0/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/nghttp2-1.70.0-r0/nghttp2-1.70.0.tar.xz/doc/_exts/rubydomain/LICENSE.rubydomain",
+        "sha256": "2dee6027d254030e382dd8e9f0f1b4ac2c186bd409c85ca2bef80d38b4da283c",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/nghttp2-1.70.0.tar.xz#/nghttp2-1.70.0/doc/_exts/rubydomain/LICENSE.rubydomain"
+      },
+      {
+        "path": "third-party/license-texts/alpine/nghttp2-1.70.0-r0/nghttp2-1.70.0.tar.xz/third-party/mruby/LICENSE",
+        "sha256": "07dc3c033f3f0ee600f76ac52211a04cbb67e722f8da44767687e86151586170",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/nghttp2-1.70.0.tar.xz#/nghttp2-1.70.0/third-party/mruby/LICENSE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/nghttp2-1.70.0-r0/nghttp2-1.70.0.tar.xz/third-party/mruby/AUTHORS",
+        "sha256": "491fa84d35e6a7757e557c16833de8a94b48c1b93fecbdfe36302257aeb82529",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/nghttp2-1.70.0.tar.xz#/nghttp2-1.70.0/third-party/mruby/AUTHORS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/nghttp2-1.70.0-r0/nghttp2-1.70.0.tar.xz/AUTHORS",
+        "sha256": "f626fcc7413bc00c930ec8e4e62dcd9fe2485be141f503f7ce03ddc0ef4d341c",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/nghttp2-1.70.0.tar.xz#/nghttp2-1.70.0/AUTHORS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/nghttp2-1.70.0-r0/nghttp2-1.70.0.tar.xz/README.rst",
+        "sha256": "ac0488044876b83417f25083b2f5ec29fe5f1b37f6e919f983f7437deae5af43",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/nghttp2-1.70.0.tar.xz#/nghttp2-1.70.0/README.rst"
+      },
+      {
+        "path": "third-party/license-texts/alpine/nghttp2-1.70.0-r0/nghttp2-1.70.0.tar.xz/README",
+        "sha256": "f3c22082da5ff8b5313d36e2b8a1a83d28ff1d379a9dfd3f18582ce933b9159c",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/nghttp2-1.70.0.tar.xz#/nghttp2-1.70.0/README"
+      },
+      {
+        "path": "third-party/license-texts/alpine/nghttp2-1.70.0-r0/APKBUILD",
+        "sha256": "a4428f82a616800eaaae34b7d8c1020199fc38d672ac639b452f21274c22c7dd",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/d5a34efc88bbe8d18737fda28125071c4aef8517/main/nghttp2/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "openssl",
+    "version": "3.5.10-r0",
+    "packaging_commit": "cfb6d6707229d0229667025f983ba271d3c02bec",
+    "packages": [
+      {
+        "role": "backend",
+        "name": "libcrypto3"
+      },
+      {
+        "role": "backend",
+        "name": "libssl3"
+      },
+      {
+        "role": "gateway",
+        "name": "libcrypto3"
+      },
+      {
+        "role": "gateway",
+        "name": "libssl3"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/openssl-3.5.10-r0/openssl-3.5.10.tar.gz/AUTHORS.md",
+        "sha256": "b9f638dfc06b59c2d3b808186c3b30f713805a5db390f5b77b1703ac58acb83e",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/openssl-3.5.10.tar.gz#/openssl-3.5.10/AUTHORS.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/openssl-3.5.10-r0/openssl-3.5.10.tar.gz/LICENSE.txt",
+        "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/openssl-3.5.10.tar.gz#/openssl-3.5.10/LICENSE.txt"
+      },
+      {
+        "path": "third-party/license-texts/alpine/openssl-3.5.10-r0/openssl-3.5.10.tar.gz/external/perl/Text-Template-1.56/LICENSE",
+        "sha256": "9837f05336ef3cbacb6a96e1672a0426d81ad01191f214b8d48e22ca62338181",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/openssl-3.5.10.tar.gz#/openssl-3.5.10/external/perl/Text-Template-1.56/LICENSE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/openssl-3.5.10-r0/openssl-3.5.10.tar.gz/util/perl/OpenSSL/copyright.pm",
+        "sha256": "04213b69dbebc8ba0dd8a6216af1d9422f9b63619c1cf2f1d8aa107b83bbb608",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/openssl-3.5.10.tar.gz#/openssl-3.5.10/util/perl/OpenSSL/copyright.pm"
+      },
+      {
+        "path": "third-party/license-texts/alpine/openssl-3.5.10-r0/openssl-3.5.10.tar.gz/README-ENGINES.md",
+        "sha256": "eae32e6d68f0240919327fc8d19d15b79d01628ec4a6c7fcdd206c2db98db799",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/openssl-3.5.10.tar.gz#/openssl-3.5.10/README-ENGINES.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/openssl-3.5.10-r0/openssl-3.5.10.tar.gz/README-FIPS.md",
+        "sha256": "d75952a6ec066ba4cb19708384cd362df240208ee68b348a459d3e3260ef9332",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/openssl-3.5.10.tar.gz#/openssl-3.5.10/README-FIPS.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/openssl-3.5.10-r0/openssl-3.5.10.tar.gz/README-PROVIDERS.md",
+        "sha256": "ab5a37529ca4e0737b8b705d25485b879442e2e05bc47866dbc6a64ce4e790b1",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/openssl-3.5.10.tar.gz#/openssl-3.5.10/README-PROVIDERS.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/openssl-3.5.10-r0/openssl-3.5.10.tar.gz/README-QUIC.md",
+        "sha256": "81d3ab20740bedf3cfc24aa402474b58378ee28b68fcf144cd595f4ef252cf8b",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/openssl-3.5.10.tar.gz#/openssl-3.5.10/README-QUIC.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/openssl-3.5.10-r0/openssl-3.5.10.tar.gz/README.md",
+        "sha256": "0b00f369d1c60bd8931456ecc58c92cb0bc4ae7b4f7ae07885ded530aa248a37",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/openssl-3.5.10.tar.gz#/openssl-3.5.10/README.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/openssl-3.5.10-r0/APKBUILD",
+        "sha256": "1d8a6a569287a2b528721af4efcd1f7fb692cf445a8c35c7562e14774adb3b19",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/cfb6d6707229d0229667025f983ba271d3c02bec/main/openssl/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "pax-utils",
+    "version": "1.3.9-r1",
+    "packaging_commit": "c61801eeacb3ffcd9c2025b09e402153bb93fb39",
+    "packages": [
+      {
+        "role": "backend",
+        "name": "scanelf"
+      },
+      {
+        "role": "gateway",
+        "name": "scanelf"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/pax-utils-1.3.9-r1/pax-utils-1.3.9.tar.xz/COPYING",
+        "sha256": "e6d6a009505e345fe949e1310334fcb0747f28dae2856759de102ab66b722cb4",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/pax-utils-1.3.9.tar.xz#/pax-utils-1.3.9/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/pax-utils-1.3.9-r1/pax-utils-1.3.9.tar.xz/README.md",
+        "sha256": "375388792c9ac895efecf9415073d52f56393868c22aac93d48032d704da420a",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/pax-utils-1.3.9.tar.xz#/pax-utils-1.3.9/README.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/pax-utils-1.3.9-r1/APKBUILD",
+        "sha256": "f33df75f467601dcd73038b4e15029de60338a5f3f7d9a37574475a723b07c20",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/c61801eeacb3ffcd9c2025b09e402153bb93fb39/main/pax-utils/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "pcre2",
+    "version": "10.49-r0",
+    "packaging_commit": "3d497cbb3217749c4fb85f90f3b6f7908b0c1f95",
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "pcre2"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/pcre2-10.49-r0/pcre2-10.49.tar.bz2/AUTHORS.md",
+        "sha256": "412ace3355a4d6a4d835c350a7df172903811eafda7b13500dacf58429ee757e",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/pcre2-10.49.tar.bz2#/pcre2-10.49/AUTHORS.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/pcre2-10.49-r0/pcre2-10.49.tar.bz2/COPYING",
+        "sha256": "99272c55f3dcfa07a8a7e15a5c1a33096e4727de74241d65fa049fccfdd59507",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/pcre2-10.49.tar.bz2#/pcre2-10.49/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/pcre2-10.49-r0/pcre2-10.49.tar.bz2/deps/sljit/LICENSE",
+        "sha256": "5f216505c0f6ea3273caec89e766eef93cdeb7bbb0c429f9360116d7c938feeb",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/pcre2-10.49.tar.bz2#/pcre2-10.49/deps/sljit/LICENSE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/pcre2-10.49-r0/pcre2-10.49.tar.bz2/cmake/COPYING-CMAKE-SCRIPTS",
+        "sha256": "c666ec2313dba24523ccad88f4c04ea4b24fad6545263a35b1d4ab2b08efe50a",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/pcre2-10.49.tar.bz2#/pcre2-10.49/cmake/COPYING-CMAKE-SCRIPTS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/pcre2-10.49-r0/pcre2-10.49.tar.bz2/LICENCE.md",
+        "sha256": "197d8a73ffee0d6b09adba2f9c677b5f5aede24edf89258a68e48248d010d811",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/pcre2-10.49.tar.bz2#/pcre2-10.49/LICENCE.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/pcre2-10.49-r0/pcre2-10.49.tar.bz2/README",
+        "sha256": "47319985a9919d7d6030373a33233ce0449b6459a9bce23537afadb2305e2fc2",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/pcre2-10.49.tar.bz2#/pcre2-10.49/README"
+      },
+      {
+        "path": "third-party/license-texts/alpine/pcre2-10.49-r0/APKBUILD",
+        "sha256": "49a612c42929ff12532525282be2e7bb2146b40321e170ca8c03ec6824de25be",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/3d497cbb3217749c4fb85f90f3b6f7908b0c1f95/main/pcre2/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "readline",
+    "version": "8.3.3-r1",
+    "packaging_commit": "a854c03acdac188901fb012f7acbee70a36e8041",
+    "packages": [
+      {
+        "role": "backend",
+        "name": "readline"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/readline-8.3.3-r1/readline-8.3.tar.gz/COPYING",
+        "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/readline-8.3.tar.gz#/readline-8.3/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/readline-8.3.3-r1/readline-8.3.tar.gz/README",
+        "sha256": "c66390595e51c1ab99aeac37ee9cd5f7cd652e1ee5da86dea7682f769205e57c",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/readline-8.3.tar.gz#/readline-8.3/README"
+      },
+      {
+        "path": "third-party/license-texts/alpine/readline-8.3.3-r1/APKBUILD",
+        "sha256": "d6ea7771ae1475b0f0843ed543664beba1beea893a99000dbb34ef20878cf4e9",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/a854c03acdac188901fb012f7acbee70a36e8041/main/readline/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "tiff",
+    "version": "4.7.2-r0",
+    "packaging_commit": "bbcfbafeadf5dac4744d065ac69338c1b58fc0d1",
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "tiff"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/tiff-4.7.2-r0/tiff-4.7.2.tar.gz/doc/html-prebuilt/project/license.html",
+        "sha256": "6c9436f8e9f58a79e044949e360291b9c910715fad31cdaed66bc61b0dcf33e6",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/tiff-4.7.2.tar.gz#/tiff-4.7.2/doc/html-prebuilt/project/license.html"
+      },
+      {
+        "path": "third-party/license-texts/alpine/tiff-4.7.2-r0/tiff-4.7.2.tar.gz/doc/project/license.rst",
+        "sha256": "02e86af3b805e0f2075ebb5ac512831f6ab2a97ddeb186de076c418956418ba1",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/tiff-4.7.2.tar.gz#/tiff-4.7.2/doc/project/license.rst"
+      },
+      {
+        "path": "third-party/license-texts/alpine/tiff-4.7.2-r0/tiff-4.7.2.tar.gz/LICENSE.md",
+        "sha256": "0e27c2382d7b8147972bbb746e04059a1152c8d0fda9d03ef1399d1a433c4ade",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/tiff-4.7.2.tar.gz#/tiff-4.7.2/LICENSE.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/tiff-4.7.2-r0/tiff-4.7.2.tar.gz/README.md",
+        "sha256": "13ae2e117af780a9232ab80f1f7427107417a2d877e5d1b37a248ea49a08ea8b",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/tiff-4.7.2.tar.gz#/tiff-4.7.2/README.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/tiff-4.7.2-r0/APKBUILD",
+        "sha256": "8b7e2998b389cb5ece3c8951a59935675fdef3052847dcf35bf875b34a4a3b7a",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/bbcfbafeadf5dac4744d065ac69338c1b58fc0d1/main/tiff/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "tzdata",
+    "version": "2026f-r0",
+    "packaging_commit": "63faba7f731ad47f4cd60d3ff34ff1aadd49c091",
+    "packages": [
+      {
+        "role": "backend",
+        "name": "tzdata"
+      },
+      {
+        "role": "gateway",
+        "name": "tzdata"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/tzdata-2026f-r0/APKBUILD",
+        "sha256": "870a4f9a463ca5f4ac848784d358007656ca8ca80e8ec8b623556c17ec5e83cf",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/63faba7f731ad47f4cd60d3ff34ff1aadd49c091/main/tzdata/APKBUILD"
+      },
+      {
+        "path": "third-party/license-texts/alpine/tzdata-2026f-r0/contents-tzcode2026f.tar.gz/LICENSE",
+        "sha256": "0613408568889f5739e5ae252b722a2659c02002839ad970a63dc5e9174b27cf",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/tzcode2026f.tar.gz#/LICENSE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/tzdata-2026f-r0/contents-tzcode2026f.tar.gz/README",
+        "sha256": "38b3f33eaddff624727c5bb238542bf448b1b5f446a31085c1ce34942819d328",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/tzcode2026f.tar.gz#/README"
+      },
+      {
+        "path": "third-party/license-texts/alpine/tzdata-2026f-r0/contents-tzdata2026f.tar.gz/LICENSE",
+        "sha256": "0613408568889f5739e5ae252b722a2659c02002839ad970a63dc5e9174b27cf",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/tzdata2026f.tar.gz#/LICENSE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/tzdata-2026f-r0/contents-tzdata2026f.tar.gz/README",
+        "sha256": "38b3f33eaddff624727c5bb238542bf448b1b5f446a31085c1ce34942819d328",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/tzdata2026f.tar.gz#/README"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "util-linux",
+    "version": "2.42.3-r1",
+    "packaging_commit": "d98c55af59055e6ca60fbe36e171546918709965",
+    "packages": [
+      {
+        "role": "backend",
+        "name": "libuuid"
+      },
+      {
+        "role": "gateway",
+        "name": "libuuid"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/util-linux-2.42.3-r1/util-linux-2.42.3.tar.xz/Documentation/licenses/COPYING.BSD-2-Clause",
+        "sha256": "527f738966ca396cd5a68c1509390de2a780c6b614d9ee57f7544a6161938ed1",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/util-linux-2.42.3.tar.xz#/util-linux-2.42.3/Documentation/licenses/COPYING.BSD-2-Clause"
+      },
+      {
+        "path": "third-party/license-texts/alpine/util-linux-2.42.3-r1/util-linux-2.42.3.tar.xz/Documentation/licenses/COPYING.BSD-3-Clause",
+        "sha256": "9b718a9460fed5952466421235bc79eb49d4e9eacc920d7a9dd6285ab8fd6c6d",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/util-linux-2.42.3.tar.xz#/util-linux-2.42.3/Documentation/licenses/COPYING.BSD-3-Clause"
+      },
+      {
+        "path": "third-party/license-texts/alpine/util-linux-2.42.3-r1/util-linux-2.42.3.tar.xz/Documentation/licenses/COPYING.BSD-4-Clause-UC",
+        "sha256": "ba7640f00d93e72e92b94b9d71f25ec53bac2f1682f5c4adcccb0018359f60f8",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/util-linux-2.42.3.tar.xz#/util-linux-2.42.3/Documentation/licenses/COPYING.BSD-4-Clause-UC"
+      },
+      {
+        "path": "third-party/license-texts/alpine/util-linux-2.42.3-r1/util-linux-2.42.3.tar.xz/Documentation/licenses/COPYING.EUPL-1.2",
+        "sha256": "6fc9e709ccbfe0d77fbffa2427a983282be2eb88e47b1cdb49f21a83b4d1e665",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/util-linux-2.42.3.tar.xz#/util-linux-2.42.3/Documentation/licenses/COPYING.EUPL-1.2"
+      },
+      {
+        "path": "third-party/license-texts/alpine/util-linux-2.42.3-r1/util-linux-2.42.3.tar.xz/Documentation/licenses/COPYING.GPL-2.0-only",
+        "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/util-linux-2.42.3.tar.xz#/util-linux-2.42.3/Documentation/licenses/COPYING.GPL-2.0-only"
+      },
+      {
+        "path": "third-party/license-texts/alpine/util-linux-2.42.3-r1/util-linux-2.42.3.tar.xz/Documentation/licenses/COPYING.GPL-2.0-or-later",
+        "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/util-linux-2.42.3.tar.xz#/util-linux-2.42.3/Documentation/licenses/COPYING.GPL-2.0-or-later"
+      },
+      {
+        "path": "third-party/license-texts/alpine/util-linux-2.42.3-r1/util-linux-2.42.3.tar.xz/Documentation/licenses/COPYING.GPL-3.0-or-later",
+        "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/util-linux-2.42.3.tar.xz#/util-linux-2.42.3/Documentation/licenses/COPYING.GPL-3.0-or-later"
+      },
+      {
+        "path": "third-party/license-texts/alpine/util-linux-2.42.3-r1/util-linux-2.42.3.tar.xz/Documentation/licenses/COPYING.ISC",
+        "sha256": "e53348ce276358e9997014071c5294b36a18c4b34f32f00ee57b9acce0aafd63",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/util-linux-2.42.3.tar.xz#/util-linux-2.42.3/Documentation/licenses/COPYING.ISC"
+      },
+      {
+        "path": "third-party/license-texts/alpine/util-linux-2.42.3-r1/util-linux-2.42.3.tar.xz/Documentation/licenses/COPYING.LGPL-2.1-or-later",
+        "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/util-linux-2.42.3.tar.xz#/util-linux-2.42.3/Documentation/licenses/COPYING.LGPL-2.1-or-later"
+      },
+      {
+        "path": "third-party/license-texts/alpine/util-linux-2.42.3-r1/util-linux-2.42.3.tar.xz/Documentation/licenses/COPYING.MIT",
+        "sha256": "8555341619542abb48c102afd954e42d4478e5be16ad3d5af7b0ff71009e7348",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/util-linux-2.42.3.tar.xz#/util-linux-2.42.3/Documentation/licenses/COPYING.MIT"
+      },
+      {
+        "path": "third-party/license-texts/alpine/util-linux-2.42.3-r1/util-linux-2.42.3.tar.xz/libblkid/COPYING",
+        "sha256": "f03b01c1251bc3bfee959aea99ed7906a0b08a2ff132d55a1ece18ee573a52a1",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/util-linux-2.42.3.tar.xz#/util-linux-2.42.3/libblkid/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/util-linux-2.42.3-r1/util-linux-2.42.3.tar.xz/libfdisk/COPYING",
+        "sha256": "f03b01c1251bc3bfee959aea99ed7906a0b08a2ff132d55a1ece18ee573a52a1",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/util-linux-2.42.3.tar.xz#/util-linux-2.42.3/libfdisk/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/util-linux-2.42.3-r1/util-linux-2.42.3.tar.xz/liblastlog2/COPYING",
+        "sha256": "d0a359f02d74adc85263c88a1f2e9911e96619fef67067e832ef7936b0606863",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/util-linux-2.42.3.tar.xz#/util-linux-2.42.3/liblastlog2/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/util-linux-2.42.3-r1/util-linux-2.42.3.tar.xz/libmount/COPYING",
+        "sha256": "5f12c2408a84be40fbff8ad7e281aa4e884fb92ee3f9a61aedf886a9503d3500",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/util-linux-2.42.3.tar.xz#/util-linux-2.42.3/libmount/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/util-linux-2.42.3-r1/util-linux-2.42.3.tar.xz/libsmartcols/COPYING",
+        "sha256": "f03b01c1251bc3bfee959aea99ed7906a0b08a2ff132d55a1ece18ee573a52a1",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/util-linux-2.42.3.tar.xz#/util-linux-2.42.3/libsmartcols/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/util-linux-2.42.3-r1/util-linux-2.42.3.tar.xz/libuuid/COPYING",
+        "sha256": "5068749ee9c2f2c545af4a4de9fde3c39dc8d90af47cc0b3a42700116f9b7e71",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/util-linux-2.42.3.tar.xz#/util-linux-2.42.3/libuuid/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/util-linux-2.42.3-r1/util-linux-2.42.3.tar.xz/pam_lastlog2/COPYING",
+        "sha256": "d0a359f02d74adc85263c88a1f2e9911e96619fef67067e832ef7936b0606863",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/util-linux-2.42.3.tar.xz#/util-linux-2.42.3/pam_lastlog2/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/util-linux-2.42.3-r1/util-linux-2.42.3.tar.xz/AUTHORS",
+        "sha256": "00543cc35375cdca7546340d5d078f319c026c50a0ffcce25b7801971522c3e2",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/util-linux-2.42.3.tar.xz#/util-linux-2.42.3/AUTHORS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/util-linux-2.42.3-r1/util-linux-2.42.3.tar.xz/COPYING",
+        "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/util-linux-2.42.3.tar.xz#/util-linux-2.42.3/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/util-linux-2.42.3-r1/util-linux-2.42.3.tar.xz/README",
+        "sha256": "c79f1c65037a983486006f06fe1f6a4869d01b46b160d8efd447c49a64826749",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/util-linux-2.42.3.tar.xz#/util-linux-2.42.3/README"
+      },
+      {
+        "path": "third-party/license-texts/alpine/util-linux-2.42.3-r1/util-linux-2.42.3.tar.xz/README.licensing",
+        "sha256": "4c2db318192bda62f3f8fcf71488bb5e602ae4385eba281d711b46cc13a40bb3",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/util-linux-2.42.3.tar.xz#/util-linux-2.42.3/README.licensing"
+      },
+      {
+        "path": "third-party/license-texts/alpine/util-linux-2.42.3-r1/APKBUILD",
+        "sha256": "5347f9d386c8684e7f5cc160ae8595c5c3d3cfedcfdc758f5e022a46e560b944",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/d98c55af59055e6ca60fbe36e171546918709965/main/util-linux/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "xz",
+    "version": "5.8.4-r0",
+    "packaging_commit": "0c088d609f9fe69eedd6b4c7f4b99cdad847c20a",
+    "packages": [
+      {
+        "role": "backend",
+        "name": "xz-libs"
+      },
+      {
+        "role": "gateway",
+        "name": "xz-libs"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/xz-5.8.4-r0/xz-5.8.4.tar.gz/AUTHORS",
+        "sha256": "01e6df90d71d591f4307db3f397a5a4fac93b18533f5a3862156f1a0a7dc8610",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/xz-5.8.4.tar.gz#/xz-5.8.4/AUTHORS"
+      },
+      {
+        "path": "third-party/license-texts/alpine/xz-5.8.4-r0/xz-5.8.4.tar.gz/COPYING",
+        "sha256": "616a3ad264ce29b8f1cb97e53037b139d406899ca8d1f799651e17bfa09830b8",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/xz-5.8.4.tar.gz#/xz-5.8.4/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/xz-5.8.4-r0/xz-5.8.4.tar.gz/COPYING.0BSD",
+        "sha256": "0b01625d853911cd0e2e088dcfb743261034a091bb379246cb25a14cc4c74bf1",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/xz-5.8.4.tar.gz#/xz-5.8.4/COPYING.0BSD"
+      },
+      {
+        "path": "third-party/license-texts/alpine/xz-5.8.4-r0/xz-5.8.4.tar.gz/COPYING.GPLv2",
+        "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/xz-5.8.4.tar.gz#/xz-5.8.4/COPYING.GPLv2"
+      },
+      {
+        "path": "third-party/license-texts/alpine/xz-5.8.4-r0/xz-5.8.4.tar.gz/COPYING.GPLv3",
+        "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/xz-5.8.4.tar.gz#/xz-5.8.4/COPYING.GPLv3"
+      },
+      {
+        "path": "third-party/license-texts/alpine/xz-5.8.4-r0/xz-5.8.4.tar.gz/COPYING.LGPLv2.1",
+        "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/xz-5.8.4.tar.gz#/xz-5.8.4/COPYING.LGPLv2.1"
+      },
+      {
+        "path": "third-party/license-texts/alpine/xz-5.8.4-r0/xz-5.8.4.tar.gz/build-aux/license-check.sh",
+        "sha256": "2b3fa1d23cb2ab084f3d919908159473cc0e1eed059d106e2a2857c0ec8af98a",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/xz-5.8.4.tar.gz#/xz-5.8.4/build-aux/license-check.sh"
+      },
+      {
+        "path": "third-party/license-texts/alpine/xz-5.8.4-r0/xz-5.8.4.tar.gz/README",
+        "sha256": "63835489293d61f417043b97bad206447c390e007605ddff97fc70a31e9d6d55",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/xz-5.8.4.tar.gz#/xz-5.8.4/README"
+      },
+      {
+        "path": "third-party/license-texts/alpine/xz-5.8.4-r0/APKBUILD",
+        "sha256": "e66901db8f5fe99356c3ccda131290c2639a940238c998fec2ce30d7c06982c3",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/0c088d609f9fe69eedd6b4c7f4b99cdad847c20a/main/xz/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "zlib",
+    "version": "1.4-r0",
+    "packaging_commit": "bdf501c870a92a05c097857401f69c48c4810384",
+    "packages": [
+      {
+        "role": "backend",
+        "name": "zlib"
+      },
+      {
+        "role": "gateway",
+        "name": "zlib"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/zlib-1.4-r0/zlib-1.4.tar.gz/LICENSE",
+        "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/zlib-1.4.tar.gz#/zlib-1.4/LICENSE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/zlib-1.4-r0/zlib-1.4.tar.gz/contrib/dotzlib/LICENSE_1_0.txt",
+        "sha256": "36266a8fd073568394cb81cdb2b124f7fdae2c64c1a7ed09db34b4d22efa2951",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/zlib-1.4.tar.gz#/zlib-1.4/contrib/dotzlib/LICENSE_1_0.txt"
+      },
+      {
+        "path": "third-party/license-texts/alpine/zlib-1.4-r0/zlib-1.4.tar.gz/contrib/minizip/LICENSE.Info-Zip",
+        "sha256": "fc686023047ce5ce3a18a9b8a777156f0e475929d3de06bac279f3c025d2b2ca",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/zlib-1.4.tar.gz#/zlib-1.4/contrib/minizip/LICENSE.Info-Zip"
+      },
+      {
+        "path": "third-party/license-texts/alpine/zlib-1.4-r0/zlib-1.4.tar.gz/README-cmake.md",
+        "sha256": "6e4e924671d6553baa9f4029cb3aaa2e25c54aa07465413adba39abfc3fd9a42",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/zlib-1.4.tar.gz#/zlib-1.4/README-cmake.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/zlib-1.4-r0/zlib-1.4.tar.gz/README",
+        "sha256": "5ba0fa00469b780503932c2967d34b857a15ba2354f4f86d6c747bc6646acb65",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/zlib-1.4.tar.gz#/zlib-1.4/README"
+      },
+      {
+        "path": "third-party/license-texts/alpine/zlib-1.4-r0/APKBUILD",
+        "sha256": "f03e134596ecd53717a25715fd7b7616a0ad42a151246ee9c2a06242370ec51b",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/bdf501c870a92a05c097857401f69c48c4810384/main/zlib/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "zstd",
+    "version": "1.6.0-r1",
+    "packaging_commit": "8875de0237da8c118a74218f07ab60adf722e419",
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "zstd-libs"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/zstd-1.6.0-r1/zstd-1.6.0.tar.gz/COPYING",
+        "sha256": "f9c375a1be4a41f7b70301dd83c91cb89e41567478859b77eef375a52d782505",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/zstd-1.6.0.tar.gz#/zstd-1.6.0/COPYING"
+      },
+      {
+        "path": "third-party/license-texts/alpine/zstd-1.6.0-r1/zstd-1.6.0.tar.gz/LICENSE",
+        "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/zstd-1.6.0.tar.gz#/zstd-1.6.0/LICENSE"
+      },
+      {
+        "path": "third-party/license-texts/alpine/zstd-1.6.0-r1/zstd-1.6.0.tar.gz/README.md",
+        "sha256": "a93d4d36c00b44462639fdb9e38d7b1ae2a1f60bb0ba236123d93488e0ed4f76",
+        "source": "https://distfiles.alpinelinux.org/distfiles/v3.24/zstd-1.6.0.tar.gz#/zstd-1.6.0/README.md"
+      },
+      {
+        "path": "third-party/license-texts/alpine/zstd-1.6.0-r1/APKBUILD",
+        "sha256": "418873670324cb2f912852991888a3b834d2cd3717050d9a861b1ce3ec9e28b4",
+        "source": "https://raw.githubusercontent.com/alpinelinux/aports/8875de0237da8c118a74218f07ab60adf722e419/main/zstd/APKBUILD"
+      }
+    ],
+    "disposition": "version-matched upstream source and packaging license materials"
+  },
+  {
+    "origin": "nginx",
+    "version": "1.30.8-r1",
+    "packaging_commit": null,
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "nginx"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/nginx-1.30.8-r1/COPYRIGHT",
+        "sha256": "4f72e2bccf0bcd839dd447ab6f359336f428caa1987a9afec2bc9ade5711658a",
+        "source": "oci:sha256:b7cac3443782740315bed6e2696a4fc4c50a6100a9b2137c063bbd31f4366888#/usr/share/licenses/nginx/COPYRIGHT"
+      }
+    ],
+    "disposition": "vendor-provided copyright and license in image"
+  },
+  {
+    "origin": "nginx-module-acme",
+    "version": "1.30.8.0.4.2-r1",
+    "packaging_commit": null,
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "nginx-module-acme"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/nginx-module-acme-1.30.8.0.4.2-r1/COPYRIGHT",
+        "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+        "source": "oci:sha256:b7cac3443782740315bed6e2696a4fc4c50a6100a9b2137c063bbd31f4366888#/usr/share/licenses/nginx-module-acme/COPYRIGHT"
+      }
+    ],
+    "disposition": "vendor-provided copyright and license in image"
+  },
+  {
+    "origin": "nginx-module-geoip",
+    "version": "1.30.8-r1",
+    "packaging_commit": null,
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "nginx-module-geoip"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/nginx-module-geoip-1.30.8-r1/COPYRIGHT",
+        "sha256": "4f72e2bccf0bcd839dd447ab6f359336f428caa1987a9afec2bc9ade5711658a",
+        "source": "oci:sha256:b7cac3443782740315bed6e2696a4fc4c50a6100a9b2137c063bbd31f4366888#/usr/share/licenses/nginx-module-geoip/COPYRIGHT"
+      }
+    ],
+    "disposition": "vendor-provided copyright and license in image"
+  },
+  {
+    "origin": "nginx-module-image-filter",
+    "version": "1.30.8-r1",
+    "packaging_commit": null,
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "nginx-module-image-filter"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/nginx-module-image-filter-1.30.8-r1/COPYRIGHT",
+        "sha256": "4f72e2bccf0bcd839dd447ab6f359336f428caa1987a9afec2bc9ade5711658a",
+        "source": "oci:sha256:b7cac3443782740315bed6e2696a4fc4c50a6100a9b2137c063bbd31f4366888#/usr/share/licenses/nginx-module-image-filter/COPYRIGHT"
+      }
+    ],
+    "disposition": "vendor-provided copyright and license in image"
+  },
+  {
+    "origin": "nginx-module-njs",
+    "version": "1.30.8.1.0.2-r1",
+    "packaging_commit": null,
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "nginx-module-njs"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/nginx-module-njs-1.30.8.1.0.2-r1/COPYRIGHT",
+        "sha256": "bf0746e75035cc2b9c3346feb08fd7aa414c088719c00e76734c6d7fe9c0647d",
+        "source": "oci:sha256:b7cac3443782740315bed6e2696a4fc4c50a6100a9b2137c063bbd31f4366888#/usr/share/licenses/nginx-module-njs/COPYRIGHT"
+      }
+    ],
+    "disposition": "vendor-provided copyright and license in image"
+  },
+  {
+    "origin": "nginx-module-xslt",
+    "version": "1.30.8-r1",
+    "packaging_commit": null,
+    "packages": [
+      {
+        "role": "gateway",
+        "name": "nginx-module-xslt"
+      }
+    ],
+    "notices": [
+      {
+        "path": "third-party/license-texts/alpine/nginx-module-xslt-1.30.8-r1/COPYRIGHT",
+        "sha256": "4f72e2bccf0bcd839dd447ab6f359336f428caa1987a9afec2bc9ade5711658a",
+        "source": "oci:sha256:b7cac3443782740315bed6e2696a4fc4c50a6100a9b2137c063bbd31f4366888#/usr/share/licenses/nginx-module-xslt/COPYRIGHT"
+      }
+    ],
+    "disposition": "vendor-provided copyright and license in image"
+  },
+  {
+    "origin": null,
+    "version": "1",
+    "packaging_commit": null,
+    "packages": [
+      {
+        "role": "backend",
+        "name": ".bom-python-rundeps"
+      }
+    ],
+    "notices": [],
+    "disposition": "virtual dependency metadata; no component files"
+  }
+]
