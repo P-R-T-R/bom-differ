@@ -21,6 +21,20 @@ jobs:
         run: python3 tools/check_distribution.py --compose --history
       - name: Exercise ZIP publication integrity controls
         run: python3 -B tools/test_zip_release.py -v
+      - name: Verify the release tag ruleset with the read-only job token
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: tools
+        run: |
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          import publish_release as publication
+          import zip_release as z
+
+          receipt = json.loads((Path("..") / z.PREFIX / "release-qualification.json").read_bytes())
+          publication.assert_tag_protection("v" + z.VERSION, receipt["tagProtection"])
+          PY
       - name: Lint workflows and scan Git history
         shell: bash
         run: |
