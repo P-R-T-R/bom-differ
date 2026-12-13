@@ -19,6 +19,8 @@ jobs:
           persist-credentials: false
       - name: Validate distribution files, history, scripts and Compose
         run: python3 tools/check_distribution.py --compose --history
+      - name: Exercise ZIP publication integrity controls
+        run: python3 -B tools/test_zip_release.py -v
       - name: Lint workflows and scan Git history
         shell: bash
         run: |

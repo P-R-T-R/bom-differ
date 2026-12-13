@@ -58,7 +58,7 @@ jobs:
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
         with:
           subject-path: ${{ runner.temp }}/publish/SHA256SUMS
-          predicate-type: https://github.com/P-R-T-R/bom-differ/release-authorization/v1
+          predicate-type: https://github.com/P-R-T-R/bom-differ/release-authorization/v2
           predicate-path: ${{ runner.temp }}/publish/predicate.json
       - name: Verify proof and publish the exact GitHub release
         env:
@@ -103,31 +103,11 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends skopeo
           for role in backend gateway; do
-            expected=$(jq --exit-status -r --arg role "$role" '.images[$role].manifestDigest' MANIFEST.json)
+            expected=$(jq --exit-status -r --arg role "$role" '.images[$role].manifestDigest' "$RUNNER_TEMP/customer-download/MANIFEST.json")
             skopeo copy --preserve-digests --src-no-creds --dest-oci-accept-uncompressed-layers \
               --digestfile "$RUNNER_TEMP/$role.digest" \
               "docker://ghcr.io/p-r-t-r/bom-differ-$role@$expected" "oci:$RUNNER_TEMP/oci-$role:verified"
             test "$(cat "$RUNNER_TEMP/$role.digest")" = "$expected"
           done
-      - name: Install, authenticate, compare BOMs, restart and remove
-        shell: bash
-        run: |
-          set -euo pipefail
-          cd "$RUNNER_TEMP/customer-download"
-          label="bom-differ-$RELEASE_VERSION-linux-amd64"
-          tar --extract --gzip --no-same-owner --file "$label.tar.gz"
-          cd "$label"
-          export BOM_DIFF_CUSTOMER_PROJECT=bom-public-acceptance
-          export BOM_DIFF_CUSTOMER_STATE_DIR="$RUNNER_TEMP/customer-operator"
-          ./verify.sh
-          ./init-auth.sh
-          trap './uninstall.sh' EXIT
-          ./install.sh
-          ./smoke.sh
-          docker restart "$BOM_DIFF_CUSTOMER_PROJECT-backend-1" "$BOM_DIFF_CUSTOMER_PROJECT-gateway-1" >/dev/null
-          ./install.sh
-          ./smoke.sh
-          ./uninstall.sh
-          trap - EXIT
-          test -z "$(docker ps -aq --filter "label=com.docker.compose.project=$BOM_DIFF_CUSTOMER_PROJECT")"
-          test -z "$(docker network ls -q --filter "label=com.docker.compose.project=$BOM_DIFF_CUSTOMER_PROJECT")"
+      - name: Install the public ZIP and compare BOMs from a separate network client
+        run: bash tools/accept_zip.sh "$RUNNER_TEMP/customer-download"

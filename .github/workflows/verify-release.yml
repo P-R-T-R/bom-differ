@@ -56,6 +56,10 @@ jobs:
           gh attestation trusted-root > "$RUNNER_TEMP/independent-trusted-root.jsonl"
           python3 -B tools/verify_offline.py --directory "$RUNNER_TEMP/customer-download" \
             --trusted-root "$RUNNER_TEMP/independent-trusted-root.jsonl" --workflow-commit "$(git rev-parse HEAD)"
+          if [[ "$RELEASE_VERSION" == 0.2.0 ]]; then
+            bash tools/accept_zip.sh "$RUNNER_TEMP/customer-download"
+            exit 0
+          fi
           cd "$RUNNER_TEMP/customer-download"
           label="bom-differ-$RELEASE_VERSION-linux-amd64"
           tar --no-same-owner -xzf "$label.tar.gz"

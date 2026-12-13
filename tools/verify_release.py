@@ -7,6 +7,8 @@ import re
 import sys
 import urllib.parse
 import urllib.request
+
+import zip_release as z
 from pathlib import Path
 
 from check_distribution import (
@@ -21,20 +23,18 @@ def request(url, headers=None):
     return urllib.request.urlopen(urllib.request.Request(url, headers=headers or {}), timeout=60)
 
 
-def published_release(manifest, sums, tag, output=None):
-    archive = f"bom-differ-{manifest['version']}-linux-amd64.tar.gz"
-    require(manifest["distributionStatus"] == APPROVED and manifest["version"] != FROZEN_VERSION
-            and sums[archive] != FROZEN_ARCHIVE,
-            "The reviewed catalog must identify an archive approved for external distribution")
-    expected = {
-        archive: sums[archive],
-        f"{archive}.sha256": digest(f"{sums[archive]}  {archive}\n".encode()),
-        "MANIFEST.json": sums["MANIFEST.json"],
-        "SHA256SUMS": digest(
-            (f"{sums[archive]}  {archive}\n"
-             f"{sums['MANIFEST.json']}  MANIFEST.json\n").encode()
-        ),
-    }
+def published_release(manifest, sums, tag, output=None, records=None):
+    if records:
+        archive = z.ZIP
+        expected = {**sums, "SHA256SUMS": digest(records["SHA256SUMS"]),
+                    z.SOURCE + ".sha256": digest(f"{sums[z.SOURCE]}  {z.SOURCE}\n".encode())}
+    else:
+        archive = f"bom-differ-{manifest['version']}-linux-amd64.tar.gz"
+        require(manifest["distributionStatus"] == APPROVED and manifest["version"] != FROZEN_VERSION
+                and sums[archive] != FROZEN_ARCHIVE, "Catalog is ineligible for public distribution")
+        expected = {**sums, "SHA256SUMS": digest(
+            (f"{sums[archive]}  {archive}\n{sums['MANIFEST.json']}  MANIFEST.json\n").encode())}
+    expected[archive + ".sha256"] = digest(f"{sums[archive]}  {archive}\n".encode())
     verification_files = {"release.sigstore.jsonl", "trusted-root.jsonl", "release-qualification.json"}
     api = f"https://api.github.com/repos/{REPOSITORY}"
     with request(f"{api}/releases/tags/{tag}", {"Accept": "application/vnd.github+json"}) as reply:
@@ -51,7 +51,8 @@ def published_release(manifest, sums, tag, output=None):
             require(asset["size"] <= 4 * 1024**2
                     and re.fullmatch(r"sha256:[0-9a-f]{64}", asset["digest"]),
                     f"Unexpected verification material: {name}")
-            expected[name] = asset["digest"].removeprefix("sha256:")
+            expected[name] = (digest(records[name]) if records and name in records
+                              else asset["digest"].removeprefix("sha256:"))
         url = f"https://github.com/{REPOSITORY}/releases/download/{tag}/{name}"
         require(asset["state"] == "uploaded" and asset["browser_download_url"] == url
                 and asset["digest"] == "sha256:" + expected[name], f"Unexpected metadata for {name}")
@@ -95,11 +96,18 @@ def main():
         require(len(set(packages.values())) == 2 and
                 all(re.fullmatch(r"p-r-t-r/[a-z0-9][a-z0-9._-]{0,127}", package)
                     for package in packages.values()), "Expected distinct packages in the public GHCR namespace")
-        manifest, sums = validate_catalog(read_index(Path(__file__).resolve().parents[1]))
+        files = read_index(Path(__file__).resolve().parents[1])
+        records = None
+        if args.version == z.VERSION:
+            records = {name: files[z.PREFIX + name] for name in z.RECORDS}
+            manifest, _, sums = z.catalog(records)
+            require(packages == {r: f"p-r-t-r/bom-differ-{r}" for r in z.ROLES}, "Invalid public package names")
+        else:
+            manifest, sums = validate_catalog(files)
         require(args.version == manifest["version"], "Dispatch version must match the reviewed catalog exactly")
         if args.output:
             args.output.mkdir(mode=0o700)
-        published_release(manifest, sums, f"v{args.version}", args.output)
+        published_release(manifest, sums, f"v{args.version}", args.output, records)
         for role, package in packages.items():
             registry_manifest(package, args.version, manifest["images"][role])
     except (ValueError, KeyError, TypeError, OSError) as error:

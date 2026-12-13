@@ -69,7 +69,30 @@ def verify(directory, trusted_root, workflow_commit):
     require(trusted_root.is_file() and not trusted_root.is_symlink()
             and trusted_root.resolve() != (directory / "trusted-root.jsonl").resolve(),
             "Supply the trusted root obtained independently of the release")
-    manifest, sums, images, archive = expected_inputs(directory)
+    pred_type = PREDICATE_TYPE
+    if json.loads((directory / "MANIFEST.json").read_bytes()).get("schemaVersion") == 2:
+        import zip_release as z
+
+        records = {name: (directory / name).read_bytes() for name in z.RECORDS}
+        _, _, sums = z.catalog(records)
+        for name, value in sums.items():
+            path = directory / name
+            require(path.is_file() and not path.is_symlink() and sha(path) == value, f"Checksum mismatch: {name}")
+        for name in (z.ZIP, z.SOURCE):
+            require((directory / (name + ".sha256")).read_bytes() == f"{sums[name]}  {name}\n".encode(),
+                    f"Detached checksum differs for {name}")
+        expected = z.predicate(records, workflow_commit)
+        pred_type = PREDICATE_TYPE.removesuffix("/v1") + "/v2"
+    else:
+        manifest, sums, images, archive = expected_inputs(directory)
+        expected = {
+            "schemaVersion": 1, "version": manifest["version"],
+            "repository": REPOSITORY, "repositoryId": 1480315618,
+            "publishCommit": workflow_commit, "runtimeRevision": manifest["sourceRevision"],
+            "archiveSha256": sums[archive], "manifestSha256": sums["MANIFEST.json"],
+            "qualificationSha256": sha(directory / "release-qualification.json"),
+            "images": images, "approval": {"trigger": "workflow_dispatch", "actorId": 73823083},
+        }
     command = [
         "gh", "attestation", "verify", str(directory / "SHA256SUMS"),
         "--repo", REPOSITORY,
@@ -81,7 +104,7 @@ def verify(directory, trusted_root, workflow_commit):
         "--source-digest", workflow_commit,
         "--source-ref", "refs/heads/main",
         "--deny-self-hosted-runners",
-        "--predicate-type", PREDICATE_TYPE,
+        "--predicate-type", pred_type,
         "--format", "json",
     ]
     result = subprocess.run(command, capture_output=True, check=True, timeout=120)
@@ -92,15 +115,7 @@ def verify(directory, trusted_root, workflow_commit):
     statement = evidence["statement"]
     require(certificate["sourceRepositoryIdentifier"] == REPOSITORY_ID,
             "Signing certificate has an unexpected repository ID")
-    require(statement["predicateType"] == PREDICATE_TYPE, "Unexpected predicate type")
-    expected = {
-        "schemaVersion": 1, "version": manifest["version"],
-        "repository": REPOSITORY, "repositoryId": 1480315618,
-        "publishCommit": workflow_commit, "runtimeRevision": manifest["sourceRevision"],
-        "archiveSha256": sums[archive], "manifestSha256": sums["MANIFEST.json"],
-        "qualificationSha256": sha(directory / "release-qualification.json"),
-        "images": images, "approval": {"trigger": "workflow_dispatch", "actorId": 73823083},
-    }
+    require(statement["predicateType"] == pred_type, "Unexpected predicate type")
     require(statement["predicate"] == expected, "The attested release decision does not match these files")
     print("Verified the release attestation, repository ID, workflow, archive, manifest, and image identities.")
 

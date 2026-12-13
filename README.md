@@ -1,4 +1,10 @@
-# bom differ 0.1.0
+# bom differ
+
+## v0.2.0 trusted-LAN distribution
+
+The v0.2.0 package format is a lightweight Linux/amd64 ZIP. Extract it and run `docker compose up -d` from its root on the customer server. Open `http://<server-ip>:8080/` from the trusted LAN. Compose pulls the backend and gateway from public GHCR by digest. The gateway serves the trusted local network without an application password. Follow the ZIP's README for port and bind settings, updates, rollback, and removal. Access outside that trusted network requires customer-managed controls. [Version-specific integrity checks](RELEASE-VERIFICATION.md#v020-trusted-lan-zip)
+
+## v0.1.0 offline distribution
 
 Compare two bills of materials by item name and copy the result into a spreadsheet. Each workbook can be XLSX, XLS, CSV or TSV and up to 10 MiB. The result shows added and removed items, old and new quantities, and the difference.
 

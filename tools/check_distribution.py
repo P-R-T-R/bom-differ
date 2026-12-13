@@ -8,6 +8,8 @@ import re
 import subprocess
 import sys
 import tempfile
+
+import zip_release
 from pathlib import Path
 
 CATALOG = {
@@ -26,7 +28,8 @@ REPOSITORY_FILES = {
     ".github/CODEOWNERS",
     ".github/workflows/distribution.yml", ".github/workflows/verify-release.yml",
     ".github/workflows/publish.yml", "tools/publish_release.py", "tools/verify_offline.py",
-    "release-qualification.json", "RELEASE-VERIFICATION.md",
+    "release-qualification.json", "RELEASE-VERIFICATION.md", "tools/zip_release.py",
+    "tools/accept_browser.mjs", "tools/accept_zip.sh", "tools/test_zip_release.py",
     "tools/check_distribution.py", "tools/verify_release.py", "tools/license-files.sha256",
 }
 ALLOWED = CATALOG | REPOSITORY_FILES | SCRIPTS
@@ -114,7 +117,7 @@ def vendor_inventory(root, entries):
 
 def read_files(root, entries, cache):
     inventory = vendor_inventory(root, entries)
-    allowed = ALLOWED | inventory.keys()
+    allowed = ALLOWED | inventory.keys() | {zip_release.PREFIX + name for name in zip_release.RECORDS}
     require(inventory.keys() <= entries.keys(), "Third-party material inventory is incomplete")
     files = {}
     for path, (mode, oid) in entries.items():
@@ -124,6 +127,10 @@ def read_files(root, entries, cache):
         files[path] = cache[oid]
         if path in inventory:
             require(digest(files[path]) == inventory[path], f"Third-party checksum mismatch for {path}")
+    records = {k.removeprefix(zip_release.PREFIX): v for k, v in files.items() if k.startswith(zip_release.PREFIX)}
+    if records:
+        require(records.keys() == zip_release.RECORDS, "ZIP qualification catalog is incomplete")
+        zip_release.catalog(records)
     return files
 
 
