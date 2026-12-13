@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "version": "0.2.0",
+  "platform": "linux/amd64",
+  "images": {
+    "backend": {
+      "reference": "ghcr.io/p-r-t-r/bom-differ-backend@sha256:1161f82ff500c61f4230388e64394dcaab4063ead68d5b3d6a9b29311fd217e3",
+      "manifestDigest": "sha256:1161f82ff500c61f4230388e64394dcaab4063ead68d5b3d6a9b29311fd217e3",
+      "imageId": "sha256:f6743849948c952be3caed284ff6a34e5964393519e1c9610926bf7e92dc99e8"
+    },
+    "gateway": {
+      "reference": "ghcr.io/p-r-t-r/bom-differ-gateway@sha256:cd50ed50cfeeb7dc757eaa786c29c506943f8964304b28c6bfc527da357c8992",
+      "manifestDigest": "sha256:cd50ed50cfeeb7dc757eaa786c29c506943f8964304b28c6bfc527da357c8992",
+      "imageId": "sha256:c81b4c312927def1678c11852b1f2852ad9c4eacf19697a20ecc84e17dfd85a7"
+    }
+  },
+  "correspondingSource": {
+    "name": "bom-differ-0.2.0-linux-amd64-corresponding-source.tar.gz",
+    "sha256": "cf7bce5b52239e905f06f3eaa5f1b23f7857eee1523243c8f25ebff6df2dc46b"
+  }
+}
