@@ -11,15 +11,17 @@ import sys
 import tarfile
 import tempfile
 import urllib.error
-from pathlib import Path, PurePosixPath
 
-from check_distribution import APPROVED, digest, read_index, require, validate_catalog
+import zip_release as z
+from pathlib import Path
+
+from check_distribution import digest, read_index, require
 from verify_release import OCI_MANIFEST, REPOSITORY, registry_manifest
 
 REPOSITORY_ID = 1480315618
 OWNER_ID = 73823083
 PACKAGE_PREFIX = "p-r-t-r/bom-differ-"
-PREDICATE = f"https://github.com/{REPOSITORY}/release-authorization/v1"
+PREDICATE = f"https://github.com/{REPOSITORY}/release-authorization/v2"
 OCI_CONFIG = "application/vnd.oci.image.config.v1+json"
 OCI_INDEX = "application/vnd.oci.image.index.v1+json"
 ROOT = Path(__file__).resolve().parents[1]
@@ -96,6 +98,11 @@ def assert_current_main(revision):
             "Protected main changed. Restage and dispatch its reviewed release.")
 
 
+def assert_tag_protection(tag, pin):
+    rule = api_json(f"/rulesets/{pin['id']}")
+    z.check_rule(rule, tag, reviewed=pin)
+
+
 def assert_tag(tag, revision, *, create=False):
     refs = api_json(f"/git/matching-refs/tags/{tag}")
     exact = [ref for ref in refs if ref["ref"] == f"refs/tags/{tag}"]
@@ -103,43 +110,28 @@ def assert_tag(tag, revision, *, create=False):
         return False
     if not exact:
         assert_current_main(revision)
-        created = api_json("/git/refs", "--method", "POST", "-f", f"ref=refs/tags/{tag}", "-f", f"sha={revision}")
+        obj = api_json("/git/tags", "--method", "POST", "-f", f"tag={tag}", "-f", f"message=bom differ {tag}",
+                       "-f", f"object={revision}", "-f", "type=commit")
+        require(obj["tag"] == tag and obj["object"]["sha"] == revision, "Annotated tag creation failed")
+        created = api_json("/git/refs", "--method", "POST", "-f", f"ref=refs/tags/{tag}", "-f", f"sha={obj['sha']}")
         exact = [created]
-    require(len(exact) == 1 and exact[0]["ref"] == f"refs/tags/{tag}"
-            and exact[0]["object"]["type"] == "commit" and exact[0]["object"]["sha"] == revision,
-            "Existing version tag differs from the approved commit")
+    require(len(exact) == 1 and exact[0]["object"]["type"] == "tag", "Expected an annotated version tag")
+    tagged = api_json("/git/tags/" + exact[0]["object"]["sha"])
+    require(tagged["tag"] == tag and tagged["object"]["type"] == "commit" and tagged["object"]["sha"] == revision,
+            "Annotated version tag differs from the accepted commit")
     return True
 
 
 def load_catalog():
     files = read_index(ROOT)
-    manifest, sums = validate_catalog(files)
-    version = manifest["version"]
-    require(re.fullmatch(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)", version)
-            and manifest["distributionStatus"] == APPROVED, "Catalog is ineligible for stable publication")
-    archive = f"bom-differ-{version}-linux-amd64.tar.gz"
-    expected = {
-        archive: sums[archive],
-        "MANIFEST.json": sums["MANIFEST.json"],
-        archive + ".sha256": digest(f"{sums[archive]}  {archive}\n".encode()),
-        "SHA256SUMS": digest(files["SHA256SUMS"]),
-        QUALIFICATION_FILE: digest(files[QUALIFICATION_FILE]),
-    }
-    qualification = json.loads(files[QUALIFICATION_FILE])
-    require(
-        qualification["schemaVersion"] == 1
-        and qualification["status"] == "QUALIFIED_FOR_OWNER_DISPATCH"
-        and qualification["version"] == version
-        and qualification["sourceRevision"] == manifest["sourceRevision"]
-        and qualification["archiveSha256"] == expected[archive]
-        and qualification["manifestSha256"] == expected["MANIFEST.json"]
-        and qualification["images"] == {role: image["manifestDigest"] for role, image in manifest["images"].items()},
-        "Qualification record differs from the protected catalog",
-    )
-    require(all(SHA256.fullmatch(qualification[field]) for field in
-                ("qualificationEvidenceSha256", "sealedAcceptanceEvidenceSha256", "materialDecisionSha256"))
-            and bool(qualification["securityDisposition"]), "Qualification evidence is incomplete")
-    return files, manifest, archive, expected
+    records = {name: files[z.PREFIX + name] for name in z.RECORDS}
+    manifest, qualification, sums = z.catalog(records)
+    expected = dict(sums)
+    for name in (z.ZIP, z.SOURCE):
+        expected[name + ".sha256"] = digest(f"{sums[name]}  {name}\n".encode())
+    for name in ("SHA256SUMS", QUALIFICATION_FILE):
+        expected[name] = digest(records[name])
+    return records, manifest, qualification, expected
 
 
 def metadata(version, revision, expected):
@@ -150,7 +142,7 @@ def metadata(version, revision, expected):
     release = matches[0]
     require(
         type(release["id"]) is int and release["id"] > 0 and release["name"] == f"bom differ {version}"
-        and release["prerelease"] is False and release["target_commitish"] == revision and type(release["draft"]) is bool,
+        and release["prerelease"] is False and release.get("body") == z.NOTES and release["target_commitish"] == revision and type(release["draft"]) is bool,
         "Release metadata differs from the reviewed version or commit",
     )
     assets = {}
@@ -158,13 +150,13 @@ def metadata(version, revision, expected):
         name = asset["name"]
         require(name not in assets and name in (expected.keys() | PROOF_NAMES) and asset["state"] == "uploaded"
                 and type(asset["id"]) is int and asset["id"] > 0 and type(asset["size"]) is int
-                and 0 < asset["size"] <= (2 * 1024**3 if name.endswith(".tar.gz") else 2 * 1024**2)
+                and 0 < asset["size"] <= (2 * 1024**3 if name.endswith(".tar.gz") else z.MAX_ZIP if name == z.ZIP else 2 * 1024**2)
                 and re.fullmatch(r"sha256:[0-9a-f]{64}", asset["digest"] or ""),
                 "Unexpected, incomplete or oversized release asset")
         if name in expected:
             require(asset["digest"] == "sha256:" + expected[name], f"Metadata digest differs for {name}")
         assets[name] = asset
-    require((expected.keys() - PROOF_NAMES) <= assets.keys(), "The three sealed inputs must exist")
+    require((expected.keys() - PROOF_NAMES) <= assets.keys(), "The sealed ZIP, manifest, detached checksum and corresponding sources must exist")
     if not release["draft"]:
         require(PROOF_NAMES <= assets.keys() and assert_tag(tag, revision), "Public version lacks its evidence or tag")
     return release, assets
@@ -180,24 +172,20 @@ def download_assets(assets, work, names):
                 f"Downloaded bytes differ for {name}")
 
 
-def unpack_images(source, label, work):
-    work.mkdir()
-    wanted = {"MANIFEST.json", "images/backend.tar", "images/gateway.tar"}
-    seen = set()
-    with tarfile.open(source, "r|gz") as archive:
-        for member in archive:
-            name = PurePosixPath(member.name)
-            require(member.isfile() and len(name.parts) > 1 and name.parts[0] == label
-                    and ".." not in name.parts and "\\" not in member.name, "Invalid release archive path or type")
-            relative = "/".join(name.parts[1:])
-            require(relative not in seen, "Duplicate release archive member")
-            seen.add(relative)
-            if relative in wanted:
-                target = work / relative
-                target.parent.mkdir(exist_ok=True)
-                with archive.extractfile(member) as data, target.open("xb") as output:
-                    shutil.copyfileobj(data, output)
-    require(wanted <= seen, "The sealed package lacks its image archives or manifest")
+def transport_assets(revision, qualification):
+    pages = api_json("/releases?per_page=100", "--paginate", "--slurp")
+    matches = [r for page in pages for r in page if r["tag_name"] == "oci-inputs-v" + z.VERSION]
+    require(len(matches) == 1 and matches[0]["draft"] is True and matches[0]["target_commitish"] == revision,
+            "Missing unpublished OCI transport draft for the accepted commit")
+    release = matches[0]
+    assets = {a["name"]: a for a in release["assets"]}
+    require(len(release["assets"]) == 2 and set(assets) == {r + ".tar" for r in z.ROLES}, "Unexpected transport inventory")
+    for role in z.ROLES:
+        a = assets[role + ".tar"]
+        require(a["state"] == "uploaded" and type(a["id"]) is int and a["id"] > 0
+                and 0 < a["size"] < 2 * 1024**3 and a["digest"] == "sha256:" + qualification["imageArchiveSha256"][role],
+                "Incomplete or unqualified OCI transport")
+    return assets
 
 
 def copy_blob(archive, target, descriptor, media=None):
@@ -270,7 +258,7 @@ def assert_public_images(manifest):
             + ". Complete package visibility setup and rerun publication.")
 
 
-def seed(work, manifest, revision, version, publish):
+def seed(work, manifest, revision, version, publish, pin):
     if publish:
         assert_public_images(manifest)
         return
@@ -287,6 +275,7 @@ def seed(work, manifest, revision, version, publish):
             state = registry_state(auth, target)
             require(state in {None, expected}, f"GHCR version collision for {role}")
             if state is None:
+                assert_tag_protection("v" + version, pin)
                 command("skopeo", "copy", "--preserve-digests", "--dest-authfile", str(auth),
                         f"oci:{work / role}:approved", target)
             require(registry_state(auth, target) == expected, f"Remote OCI digest differs for {role}")
@@ -294,26 +283,6 @@ def seed(work, manifest, revision, version, publish):
     finally:
         auth.unlink(missing_ok=True)
     assert_public_images(manifest)
-
-
-def predicate(manifest, archive, expected, revision):
-    return {
-        "schemaVersion": 1,
-        "version": manifest["version"],
-        "repository": REPOSITORY,
-        "repositoryId": REPOSITORY_ID,
-        "publishCommit": revision,
-        "runtimeRevision": manifest["sourceRevision"],
-        "archiveSha256": expected[archive],
-        "manifestSha256": expected["MANIFEST.json"],
-        "qualificationSha256": expected[QUALIFICATION_FILE],
-        "images": {
-            role: {"name": f"ghcr.io/{PACKAGE_PREFIX}{role}", "manifestDigest": image["manifestDigest"],
-                   "configDigest": image["imageId"]}
-            for role, image in manifest["images"].items()
-        },
-        "approval": {"trigger": "workflow_dispatch", "actorId": OWNER_ID},
-    }
 
 
 def verify_bundle(work, revision, expected_predicate, trusted_root):
@@ -348,28 +317,33 @@ def main():
     parser.add_argument("--bundle", type=Path)
     args = parser.parse_args()
     revision = validate_run()
-    files, manifest, archive, expected = load_catalog()
+    files, manifest, qualification, expected = load_catalog()
     version = manifest["version"]
     tag = f"v{version}"
+    assert_tag_protection(tag, qualification["tagProtection"])
     release, assets = metadata(version, revision, expected)
     assert_tag(tag, revision)
     work = args.work
-    attestation = predicate(manifest, archive, expected, revision)
+    attestation = z.predicate(files, revision)
     if args.phase == "seed":
         work.mkdir(mode=0o700)
         if release["draft"]:
             download_assets(assets, work, set(assets) - PROOF_NAMES)
-            unpack_images(work / archive, archive.removesuffix(".tar.gz"), work / "unpacked")
-            require((work / "unpacked" / "MANIFEST.json").read_bytes() == files["MANIFEST.json"],
-                    "Sealed manifest differs from the protected catalog")
+            z.check_zip(work / z.ZIP, files["MANIFEST.json"], work / "customer")
+            z.check_sbom_subjects(work / z.ZIP, manifest, qualification["imageArchiveSha256"])
+            z.check_compose(work / "customer", manifest)
+            transports = transport_assets(revision, qualification)
+            download_assets(transports, work, transports)
             for role, image in manifest["images"].items():
-                stage_image(work / "unpacked" / image["archive"], work / role, image,
-                            manifest["sourceRevision"], version)
-        seed(work, manifest, revision, version, not release["draft"])
+                approved = {**image, "archiveSha256": qualification["imageArchiveSha256"][role]}
+                stage_image(work / (role + ".tar"), work / role, approved, qualification["sourceRevision"], version)
+        seed(work, manifest, revision, version, not release["draft"], qualification["tagProtection"])
         return
     if args.phase == "prepare":
         work.mkdir(mode=0o700)
         download_assets(assets, work, set(assets))
+        z.check_zip(work / z.ZIP, files["MANIFEST.json"])
+        z.check_sbom_subjects(work / z.ZIP, manifest, qualification["imageArchiveSha256"])
         for name in ("SHA256SUMS", QUALIFICATION_FILE):
             if not (work / name).exists():
                 (work / name).write_bytes(files[name])
@@ -399,6 +373,7 @@ def main():
     assert_current_main(revision)
     release, assets = metadata(version, revision, expected)
     if release["draft"]:
+        assert_tag_protection(tag, qualification["tagProtection"])
         assert_tag(tag, revision, create=True)
         for name in sorted(PROOF_NAMES - assets.keys()):
             assert_current_main(revision)
@@ -410,7 +385,10 @@ def main():
         assert_current_main(revision)
         require(assert_tag(tag, revision), "The release tag is missing")
         assert_public_images(manifest)
-        command("gh", "release", "edit", tag, "--repo", REPOSITORY, "--verify-tag", "--draft=false")
+        assert_tag_protection(tag, qualification["tagProtection"])
+        notes = work / "public-notes.md"
+        notes.write_bytes(z.NOTES.encode())
+        command("gh", "release", "edit", tag, "--repo", REPOSITORY, "--verify-tag", "--draft=false", "--notes-file", str(notes))
         public, _ = metadata(version, revision, expected)
         require(public["id"] == release["id"] and not public["draft"], "The exact draft did not become public")
     print(f"https://github.com/{REPOSITORY}/releases/tag/{tag}", flush=True)

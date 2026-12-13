@@ -1,4 +1,12 @@
-# bom differ for Linux
+# Install bom differ on Linux/amd64
+
+## v0.2.0 trusted-LAN ZIP
+
+Verify the ZIP, corresponding-source supplement and signed ledger using the release-specific verifier. Extract the ZIP into a new directory. Its root contains the production Compose file. Optionally adjust the listening port or bind address in a copy of `.env.example` named `.env`. Docker Engine and Compose must be installed, and first use requires access to the two public GHCR images. [Verification](RELEASE-VERIFICATION.md#v020-trusted-lan-zip)
+
+Run `docker compose up -d` from the extracted directory. From a browser on the same trusted network, open `http://<server-ip>:8080/` using the server address and chosen port. The application opens without credentials. Use `docker compose down` in the same project to remove the containers and network. Keep the prior version's directory and settings for rollback. The ZIP README covers version-specific upgrade and rollback steps.
+
+## v0.1.0 offline package
 
 The offline bundle runs `bom differ` on one Linux amd64 Docker host. It opens two BOM tables, compares quantities by item name, and copies the result for use in a spreadsheet.
 

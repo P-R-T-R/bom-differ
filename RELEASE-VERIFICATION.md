@@ -27,3 +27,24 @@ python3 tools/verify_offline.py --directory ./download \
 The verifier requires a GitHub-hosted run of `P-R-T-R/bom-differ/.github/workflows/publish.yml` at that exact public main commit. It verifies the Sigstore signature and transparency evidence using the supplied roots, checks the numeric GitHub repository identifier, and matches the attested decision to the archive, manifest, and both image identities. It stops on missing or inconsistent data.
 
 After verification succeeds, transfer or retain the archive on the offline Docker host and follow [installation and rollback instructions](INSTALL.md). Refresh the independently obtained roots when importing newly signed material. An offline root cannot report revocations that occur after the root was obtained. [GitHub offline attestation verification](https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/verify-attestations-offline)
+
+## v0.2.0 trusted-LAN ZIP
+
+Download all nine assets from release v0.2.0 into a clean directory: the Linux/amd64 ZIP, the separate corresponding-source tarball, their two `.sha256` files, `MANIFEST.json`, `SHA256SUMS`, `release-qualification.json`, `release.sigstore.jsonl`, and `trusted-root.jsonl`. The external signed ledger covers the ZIP, corresponding sources and manifest. Inside the ZIP a second checksum ledger covers the extracted customer files, including both SBOMs.
+
+On a trusted connected machine fetch the public annotated tag, peel it to its commit, and obtain an independent Sigstore trust root. Transfer both verifier modules, that commit ID, the independently obtained roots, and the nine release files to the verifying machine. Run the same command with the received paths and trusted commit. Python 3.11+ and GitHub CLI with offline attestation verification are required.
+
+```sh
+set -eu
+git init -q verifier
+git -C verifier fetch --depth=1 https://github.com/P-R-T-R/bom-differ.git refs/tags/v0.2.0
+commit=$(git -C verifier rev-parse 'FETCH_HEAD^{commit}')
+mkdir -p tools
+for module in verify_offline zip_release; do
+  git -C verifier show "$commit:tools/$module.py" > "tools/$module.py"
+done
+gh attestation trusted-root > independent-root.jsonl
+python3 tools/verify_offline.py --directory ./download --trusted-root ./independent-root.jsonl --workflow-commit "$commit"
+```
+
+The version-2 attestation binds the approved ZIP and separate corresponding sources to both OCI manifests, configuration IDs, the public workflow commit and its private qualification evidence digests. First installation of the lightweight ZIP needs public registry access. The customer README inside the ZIP describes ordinary Compose startup.
