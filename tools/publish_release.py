@@ -100,6 +100,7 @@ def assert_current_main(revision):
 
 def assert_tag_protection(tag, pin):
     rule = api_json(f"/rulesets/{pin['id']}")
+    print(f"Ruleset {pin['id']} updated_at={rule.get('updated_at')!r}, reviewed={pin['updatedAt']!r}", flush=True)
     z.check_rule(rule, tag, reviewed=pin)
 
 

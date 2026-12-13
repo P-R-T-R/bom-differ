@@ -170,20 +170,37 @@ class ZipReleaseTests(unittest.TestCase):
                 pub.metadata(z.VERSION,"a"*40,expected)
 
     def test_exact_tag_protection(self):
-        rule = {"id":7, "updated_at":"2026-12-13T10:00:00Z", "target":"tag", "enforcement":"active",
+        rule = {"id":7, "updated_at":"2026-12-13T16:31:12.765+03:00", "target":"tag", "enforcement":"active",
                 "source_type":"Repository","source":"P-R-T-R/bom-differ","bypass_actors":[],
                 "conditions":{"ref_name":{"include":["refs/tags/v"+z.VERSION],"exclude":[]}},
                 "rules":[{"type":"update"},{"type":"deletion"}]}
         tag = "v" + z.VERSION
         pin = z.check_rule(rule, tag)
         public = {k:v for k,v in rule.items() if k != "bypass_actors"}
+        public["updated_at"] = "2026-12-13T13:31:12.765Z"
         with patch.object(pub,"api_json",return_value=public):
             pub.assert_tag_protection(tag, pin)
         with self.assertRaises(ValueError):
             z.check_rule(public, tag)
-        for change in ({"bypass_actors":[{"actor_id":1}]}, {"updated_at":"2026-12-13T10:45:00Z"}):
-            with patch.object(pub,"api_json",return_value={**public,**change}), self.assertRaises(ValueError):
+        for change in ({"bypass_actors":[{"actor_id":1}]}, {"id":8}, {"enforcement":"disabled"},
+                       {"target":"branch"}, {"source":"other/repository"}, {"rules":[{"type":"update"}]},
+                       {"conditions":{"ref_name":{"include":["refs/tags/*"],"exclude":[]}}},
+                       {"conditions":{"ref_name":{"include":["refs/tags/" + tag],"exclude":["refs/tags/" + tag]}}},
+                       {"updated_at":"2026-12-13T13:31:12.766Z"}, {"updated_at":"2026-12-13T13:31:12Z"},
+                       {"updated_at":"2026-12-13T13:31:12.76Z"}, {"updated_at":"2026-12-13T13:31:12.765"},
+                       {"updated_at":"2026-12-13T13:31:12.765+01:00"}, {"updated_at":"2026-12-13T13:31:12.765-00:00"}):
+            with self.subTest(change=change), patch.object(pub,"api_json",return_value={**public,**change}), self.assertRaises(ValueError):
                 pub.assert_tag_protection(tag, pin)
+
+        nano = {**pin, "updatedAt":"2026-12-13T16:31:12.765000001+03:00"}
+        with self.assertRaises(ValueError):
+            z.check_rule({**public,"updated_at":"2026-12-13T13:31:12.765000002Z"}, tag, nano)
+        z.check_rule({**public,"updated_at":"2026-12-13T13:31:12.765000001Z"}, tag, nano)
+        z.check_rule({**public,"updated_at":"2026-12-13T13:31:12.765000Z"}, tag, pin)
+        midnight = {**pin, "updatedAt":"2026-12-14T01:00:00.000+03:00"}
+        z.check_rule({**public,"updated_at":"2026-12-13T22:00:00Z"}, tag, midnight)
+        with self.assertRaises(ValueError):
+            z.check_rule(public, tag, {**pin, "bypassActors":[42]})
 
 
 if __name__ == "__main__":

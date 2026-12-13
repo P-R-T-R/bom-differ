@@ -7,6 +7,7 @@ import subprocess
 import re
 import stat
 import zipfile
+from datetime import datetime
 from pathlib import Path, PurePosixPath
 
 VERSION = "0.2.0"
@@ -47,19 +48,31 @@ def pins(manifest, role):
     return {f"{name}@{image['manifestDigest']}", f"{name}:{VERSION}@{image['manifestDigest']}"}
 
 
+def revision_time(value):
+    """Keep the offset-aware second and the exact decimal fraction without rounding."""
+    match = re.fullmatch(r"([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2})"
+                         r"(?:\.([0-9]+))?(Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])",
+                         value if isinstance(value, str) else "")
+    require(match and match[3] != "-00:00", "Invalid ruleset revision time or unknown UTC offset")
+    return datetime.fromisoformat(match[1] + match[3].replace("Z", "+00:00")), (match[2] or "").rstrip("0")
+
+
 def check_rule(rule, tag, reviewed=None):
     """The trusted staging identity sees bypass actors. A job token may only see the public revision."""
     require(rule["source_type"] == "Repository" and rule["source"] == "P-R-T-R/bom-differ"
             and rule["target"] == "tag" and rule["enforcement"] == "active"
-            and rule["conditions"].get("ref_name") == {"include": ["refs/tags/" + tag], "exclude": []}
+            and rule["conditions"] == {"ref_name": {"include": ["refs/tags/" + tag], "exclude": []}}
             and {"update", "deletion"} <= {r["type"] for r in rule["rules"]}, "Wrong release tag protection")
     pin = {"id": rule["id"], "updatedAt": rule["updated_at"], "bypassActors": []}
-    require(type(pin["id"]) is int and pin["id"] > 0 and re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]{8}(?:\.[0-9]+)?(?:Z|[+-][0-9]{2}:[0-9]{2})", pin["updatedAt"]),
-            "Missing ruleset revision")
+    require(type(pin["id"]) is int and pin["id"] > 0, "Missing ruleset revision")
+    observed_time = revision_time(pin["updatedAt"])
     if reviewed is None or "bypass_actors" in rule:
         require(rule.get("bypass_actors") == [], "Unverified or non-empty release ruleset bypass list")
     if reviewed is not None:
-        require(pin == reviewed, "Tag ruleset differs from its administrator-verified revision")
+        require(reviewed.keys() == pin.keys() and type(reviewed["id"]) is int
+                and pin["id"] == reviewed["id"] and reviewed["bypassActors"] == []
+                and observed_time == revision_time(reviewed["updatedAt"]),
+                "Tag ruleset differs from its administrator-verified revision")
     return pin
 
 
@@ -105,8 +118,9 @@ def catalog(records):
             and all(HASH.fullmatch(q[k]) for k in ("qualificationEvidenceSha256", "sealedAcceptanceEvidenceSha256",
                                                     "materialDecisionSha256")), "Missing qualification evidence")
     pin = q["tagProtection"]
-    require(type(pin["id"]) is int and pin["id"] > 0 and re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]{8}(?:\.[0-9]+)?(?:Z|[+-][0-9]{2}:[0-9]{2})", pin["updatedAt"])
-            and pin["bypassActors"] == [], "Missing reviewed tag ruleset revision")
+    require(type(pin["id"]) is int and pin["id"] > 0 and pin["bypassActors"] == [],
+            "Missing reviewed tag ruleset revision")
+    revision_time(pin["updatedAt"])
     decision = q["securityDisposition"]
     require(decision["id"] == "CVE-2025-66382" and decision["accessProfile"] == "trusted-lan-no-application-auth"
             and decision["decision"] in {"FIXED", "NOT_AFFECTED", "OWNER_ACCEPTED_RESIDUAL_RISK"}
