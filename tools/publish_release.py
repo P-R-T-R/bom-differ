@@ -330,6 +330,7 @@ def main():
         if release["draft"]:
             download_assets(assets, work, set(assets) - PROOF_NAMES)
             z.check_zip(work / z.ZIP, files["MANIFEST.json"], work / "customer")
+            z.check_sbom_subjects(work / z.ZIP, manifest, qualification["imageArchiveSha256"])
             z.check_compose(work / "customer", manifest)
             transports = transport_assets(revision, qualification)
             download_assets(transports, work, transports)
@@ -342,6 +343,7 @@ def main():
         work.mkdir(mode=0o700)
         download_assets(assets, work, set(assets))
         z.check_zip(work / z.ZIP, files["MANIFEST.json"])
+        z.check_sbom_subjects(work / z.ZIP, manifest, qualification["imageArchiveSha256"])
         for name in ("SHA256SUMS", QUALIFICATION_FILE):
             if not (work / name).exists():
                 (work / name).write_bytes(files[name])

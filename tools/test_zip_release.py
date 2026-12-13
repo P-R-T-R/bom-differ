@@ -74,6 +74,27 @@ class ZipReleaseTests(unittest.TestCase):
             with self.subTest(changed=changed), self.assertRaises(ValueError):
                 z.catalog({**self.records, "release-qualification.json": encoded({**q, **changed})})
 
+    def test_sbom_subject_on_promotion(self):
+        manifest, qualification, _ = z.catalog(self.records)
+        transports = qualification["imageArchiveSha256"]
+        path = self.root / "subjects.zip"
+        for stale_role in (None, *z.ROLES):
+            with zipfile.ZipFile(path, "w") as archive:
+                for role, image in manifest["images"].items():
+                    declared = "sha256:" + "0" * 64 if role == stale_role else image["manifestDigest"]
+                    component = {"properties": [
+                        {"name": "bom-differ:docker-config-id", "value": image["imageId"]},
+                        {"name": "bom-differ:oci-manifest", "value": declared}],
+                        "hashes": [{"alg": "SHA-256", "content": transports[role]}]}
+                    archive.writestr(f"sbom/{role}.cdx.json", encoded({
+                        "bomFormat": "CycloneDX", "components": [{"name": "fixture"}],
+                        "metadata": {"component": component}}))
+            if stale_role is None:
+                z.check_sbom_subjects(path, manifest, transports)
+            else:
+                with self.assertRaisesRegex(ValueError, stale_role + " SBOM"):
+                    z.check_sbom_subjects(path, manifest, transports)
+
     def test_private_receipt_fields_and_duplicates_fail_closed(self):
         for field in (None, "securityDisposition", "tagProtection"):
             q = json.loads(self.records["release-qualification.json"])

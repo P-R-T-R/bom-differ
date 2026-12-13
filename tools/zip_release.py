@@ -163,6 +163,31 @@ def check_zip(path, manifest_bytes, destination=None):
                 with target.open("xb") as output:
                     output.write(archive.read(member))
 
+def sbom_subjects(zip_path, manifest, transport_hashes):
+    subjects = {}
+    with zipfile.ZipFile(zip_path) as customer:
+        for role in ROLES:
+            doc = json.loads(customer.read(f"sbom/{role}.cdx.json"))
+            component = doc["metadata"]["component"]
+            require(doc["bomFormat"] == "CycloneDX" and doc["components"], f"Missing {role} inventory")
+            def values(field, key, name, value):
+                return [p[value] for p in component[field] if p[key] == name]
+            config = values("properties", "name", "bom-differ:docker-config-id", "value")
+            archive = values("hashes", "alg", "SHA-256", "content")
+            require(config == [manifest["images"][role]["imageId"]] and archive == [transport_hashes[role]],
+                    f"{role} SBOM configuration or archive identity differs")
+            declared = values("properties", "name", "bom-differ:oci-manifest", "value")
+            expected = manifest["images"][role]["manifestDigest"]
+            subjects[role] = {"sbomManifestDigests": declared, "expectedManifestDigest": expected,
+                              "matches": declared == [expected]}
+    return subjects
+
+
+def check_sbom_subjects(zip_path, manifest, transport_hashes):
+    for role, subject in sbom_subjects(zip_path, manifest, transport_hashes).items():
+        require(subject["matches"], f"{role} SBOM names a different OCI manifest; hold upload")
+
+
 def check_compose(directory, manifest):
     files = [path for path in directory.iterdir() if path.name in {"compose.yaml", "compose.yml", "docker-compose.yml", "docker-compose.yaml"}]
     require(len(files) == 1 and not (directory / ".env").exists() and not (directory / "release.env").exists(),
