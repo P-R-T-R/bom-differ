@@ -110,4 +110,4 @@ jobs:
             test "$(cat "$RUNNER_TEMP/$role.digest")" = "$expected"
           done
       - name: Install the public ZIP and compare BOMs from a separate network client
-        run: bash tools/accept_zip.sh "$RUNNER_TEMP/customer-download"
+        run: bash tools/accept_zip_v030.sh "$RUNNER_TEMP/customer-download" "$RUNNER_TEMP/independent-trusted-root.jsonl"

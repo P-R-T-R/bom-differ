@@ -70,18 +70,19 @@ def verify(directory, trusted_root, workflow_commit):
             and trusted_root.resolve() != (directory / "trusted-root.jsonl").resolve(),
             "Supply the trusted root obtained independently of the release")
     pred_type = PREDICATE_TYPE
-    if json.loads((directory / "MANIFEST.json").read_bytes()).get("schemaVersion") == 2:
+    identity = json.loads((directory / "MANIFEST.json").read_bytes())
+    if identity.get("schemaVersion") == 2:
         import zip_release as z
 
         records = {name: (directory / name).read_bytes() for name in z.RECORDS}
-        _, _, sums = z.catalog(records)
+        _, _, sums = z.catalog(records, identity["version"])
         for name, value in sums.items():
             path = directory / name
             require(path.is_file() and not path.is_symlink() and sha(path) == value, f"Checksum mismatch: {name}")
-        for name in (z.ZIP, z.SOURCE):
+        for name in z.asset_names(identity["version"]):
             require((directory / (name + ".sha256")).read_bytes() == f"{sums[name]}  {name}\n".encode(),
                     f"Detached checksum differs for {name}")
-        expected = z.predicate(records, workflow_commit)
+        expected = z.predicate(records, workflow_commit, identity["version"])
         pred_type = PREDICATE_TYPE.removesuffix("/v1") + "/v2"
     else:
         manifest, sums, images, archive = expected_inputs(directory)

@@ -4,3 +4,4 @@ MANIFEST.json -text
 SHA256SUMS -text
 LICENSE -text -whitespace
 releases/0.2.0/* -text
+releases/0.3.0/* -text

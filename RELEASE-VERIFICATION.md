@@ -1,4 +1,28 @@
-# Verify bom differ 0.1.0
+# Проверка выпуска bom differ
+
+## v0.3.0 trusted-LAN ZIP
+
+Скачайте девять файлов выпуска в чистый каталог `download`: клиентский ZIP, отдельный архив исходников сторонних компонентов, оба файла `.sha256`, `MANIFEST.json`, `SHA256SUMS`, `release-qualification.json`, `release.sigstore.jsonl` и `trusted-root.jsonl`. [Файлы v0.3.0](https://github.com/P-R-T-R/bom-differ/releases/tag/v0.3.0)
+
+На доверенном компьютере с Git, Python 3.11+ и GitHub CLI получите проверяющие модули из аннотированного тега и независимо загрузите корни доверия Sigstore.
+
+```sh
+set -eu
+git init -q verifier
+git -C verifier fetch --depth=1 https://github.com/P-R-T-R/bom-differ.git refs/tags/v0.3.0
+test "$(git -C verifier cat-file -t FETCH_HEAD)" = tag
+commit=$(git -C verifier rev-parse 'FETCH_HEAD^{commit}')
+mkdir -p tools
+for module in verify_offline zip_release; do
+  git -C verifier show "$commit:tools/$module.py" > "tools/$module.py"
+done
+gh attestation trusted-root > independent-root.jsonl
+python3 tools/verify_offline.py --directory ./download --trusted-root ./independent-root.jsonl --workflow-commit "$commit"
+```
+
+Для автономной проверки перенесите каталог `download`, оба модуля, полный идентификатор коммита и отдельно полученный `independent-root.jsonl` на машину с Python и GitHub CLI. Выполните последнюю команду с этим идентификатором в переменной `commit`. Проверка связывает подписанный `SHA256SUMS` с точным выпуском, двумя образами, клиентским ZIP и архивом сторонних компонентов.
+
+## Архивная офлайн-поставка v0.1.0
 
 The public release includes the Linux/amd64 archive, `MANIFEST.json`, `SHA256SUMS`, `release-qualification.json` and `release.sigstore.jsonl`. Its GitHub Actions attestation signs the checksum record and identifies the publication workflow and release decision. The checksum record binds the archive and manifest. The manifest identifies both image manifests.
 

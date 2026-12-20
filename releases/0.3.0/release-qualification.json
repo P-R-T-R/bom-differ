@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "version": "0.3.0",
+  "status": "QUALIFIED_FOR_OWNER_DISPATCH",
+  "sourceRevision": "307f994e78fdd85107473c331f4c898a6841e7cd",
+  "archiveSha256": "e63c2620235e36a77d5a57e5ca79baf1e911a52ed1b664d854defe4643843e11",
+  "manifestSha256": "9b20c8b7942da079a54956c32e6998e3eb6b29136b8323d9c3c79644db34ec3f",
+  "correspondingSourceSha256": "632877f1faa893a5d84752247146aea6ae46a2ed8475962333f6cd3426a94e4e",
+  "images": {
+    "backend": "sha256:c66ee74e8c00be2730c8773c0ea12f0ac68609a55513a41506a9a94cef18db80",
+    "gateway": "sha256:04364b9da47ba440f16fd9baf0a6f06a090a2ffba8e499f68016ed42ca114df1"
+  },
+  "imageArchiveSha256": {
+    "backend": "0323c29ba5c1ab0225a188b11401e0167cf5a11fdaf63bb1e29dc568c22705f6",
+    "gateway": "af0b749424a5d13eabe6fe9f831ffa29fa71620054e415e1b460c56061de227a"
+  },
+  "qualificationEvidenceSha256": "60c1fc604c449b2c3db310d5de8d79293b47de9a33691f41c03dac7fa6cfb165",
+  "sealedAcceptanceEvidenceSha256": "5ab780c60ed3e411b7bde1ff66531e4dc70cf3501b817a00eec0c7663f52333f",
+  "materialDecisionSha256": "e1a84715bf4ed2946ea319e1452897c5fd0515ef41a563bf217ce6dc8db0c692",
+  "securityDisposition": {
+    "id": "CVE-2025-66382",
+    "accessProfile": "trusted-lan-no-application-auth",
+    "decision": "OWNER_ACCEPTED_RESIDUAL_RISK",
+    "evidenceSha256": "e1a84715bf4ed2946ea319e1452897c5fd0515ef41a563bf217ce6dc8db0c692"
+  },
+  "tagProtection": {
+    "id": 30043027,
+    "updatedAt": "2026-12-20T14:14:52.078+03:00",
+    "bypassActors": []
+  }
+}

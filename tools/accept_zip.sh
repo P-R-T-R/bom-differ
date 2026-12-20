@@ -15,8 +15,11 @@ import zip_release as z
 
 download, target = map(Path, sys.argv[2:])
 manifest = (download / "MANIFEST.json").read_bytes()
-z.check_zip(download / z.ZIP, manifest, target)
-print(z.check_compose(target, json.loads(manifest)))
+identity = json.loads(manifest)
+z.require(identity["version"] == "0.2.0", "Expected the v0.2.0 customer ZIP")
+archive, _ = z.asset_names("0.2.0")
+z.check_zip(download / archive, manifest, target)
+print(z.check_compose(target, identity))
 PY
 )
 cd "$customer"

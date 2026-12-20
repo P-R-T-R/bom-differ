@@ -25,9 +25,9 @@ def request(url, headers=None):
 
 def published_release(manifest, sums, tag, output=None, records=None):
     if records:
-        archive = z.ZIP
+        archive, source = z.asset_names(manifest["version"])
         expected = {**sums, "SHA256SUMS": digest(records["SHA256SUMS"]),
-                    z.SOURCE + ".sha256": digest(f"{sums[z.SOURCE]}  {z.SOURCE}\n".encode())}
+                    source + ".sha256": digest(f"{sums[source]}  {source}\n".encode())}
     else:
         archive = f"bom-differ-{manifest['version']}-linux-amd64.tar.gz"
         require(manifest["distributionStatus"] == APPROVED and manifest["version"] != FROZEN_VERSION
@@ -98,9 +98,9 @@ def main():
                     for package in packages.values()), "Expected distinct packages in the public GHCR namespace")
         files = read_index(Path(__file__).resolve().parents[1])
         records = None
-        if args.version == z.VERSION:
-            records = {name: files[z.PREFIX + name] for name in z.RECORDS}
-            manifest, _, sums = z.catalog(records)
+        if args.version in z.ZIP_VERSIONS:
+            records = {name: files[f"releases/{args.version}/{name}"] for name in z.RECORDS}
+            manifest, _, sums = z.catalog(records, args.version)
             require(packages == {r: f"p-r-t-r/bom-differ-{r}" for r in z.ROLES}, "Invalid public package names")
         else:
             manifest, sums = validate_catalog(files)
