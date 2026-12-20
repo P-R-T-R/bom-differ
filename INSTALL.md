@@ -1,4 +1,34 @@
-# Install bom differ on Linux/amd64
+# Установка bom differ v0.3.0
+
+Для прежних версий доступны инструкции по [LAN-поставке v0.2.0](#v020-trusted-lan-zip) и [офлайн-поставке v0.1.0](#v010-offline-package).
+
+## Быстрый запуск
+
+1. Скачайте клиентский ZIP и распакуйте его в отдельный каталог на машине Linux/amd64 с Docker Engine и плагином Docker Compose. При первом запуске Docker загрузит два образа из публичного GHCR без авторизации. [Скачать ZIP v0.3.0](https://github.com/P-R-T-R/bom-differ/releases/download/v0.3.0/bom-differ-0.3.0-linux-amd64.zip)
+2. По умолчанию шлюз слушает порт `8080` на всех IPv4-интерфейсах. Если нужен другой порт или адрес, перед запуском скопируйте `.env.example` в `.env` и задайте `BOM_DIFF_CUSTOMER_PORT` или `BOM_DIFF_CUSTOMER_BIND`.
+3. Из каталога с `compose.yaml` выполните:
+
+   ```sh
+   docker compose up -d
+   ```
+
+4. Откройте `http://<IPv4-адрес-сервера>:8080/` с компьютера в доверенной сети. Если меняли порт, укажите его в адресе. Вход в приложение не требуется. Для проверки выберите две тестовые таблицы и нажмите «Сравнить».
+
+При необходимости проверьте контрольные суммы и происхождение скачанных файлов. Манифест выпуска содержит точные идентификаторы обоих образов. [Проверка v0.3.0](RELEASE-VERIFICATION.md#v030-trusted-lan-zip) · [Сеть и безопасность](SECURITY.md)
+
+## Обновление с v0.2.0 и откат
+
+Сохраните каталог v0.2.0, его `.env`, если он есть, и имя работающего проекта Compose. Имя можно увидеть в `docker compose ls`. Распакуйте ZIP v0.3.0 в отдельный каталог и перенесите нужные настройки адреса и порта.
+
+Используйте одно и то же имя проекта при остановке и запуске. Например, если `docker compose ls` показывает имя `bom-differ`, выполните в каталоге v0.2.0 команду `docker compose -p bom-differ down`, а в каталоге v0.3.0 — `docker compose -p bom-differ up -d`. Откройте сервис по прежнему адресу и проверьте сравнение. Для отката остановите v0.3.0 и запустите сохранённую v0.2.0 с тем же именем проекта и прежними настройками.
+
+## Остановка и удаление
+
+В каталоге установленной версии выполните `docker compose down`. Если задавали имя проекта через `-p`, укажите его и при остановке. После остановки можно удалить распакованный каталог, когда он больше не нужен для отката.
+
+---
+
+Ниже приведены инструкции для предыдущих выпусков.
 
 ## v0.2.0 trusted-LAN ZIP
 
@@ -12,16 +42,16 @@ The offline bundle runs `bom differ` on one Linux amd64 Docker host. It opens tw
 
 The backend and gateway form one ready-to-run product. Install from the verified release archive with Docker and the documented host prerequisites. The customer uses the supplied lifecycle scripts and documented settings. The backend image contains readable Python modules and the browser receives compiled JavaScript. The delivery excludes the private engineering checkout and its build systems. The product license permits use for your own activities, including commercial activities, without limits on users, installations or duration. Operation requires no online activation, license server or telemetry. Third-party components retain the rights granted by their licenses.
 
-## Requirements
+### Requirements
 
 Use a local Linux x86-64 Docker Engine with the Docker Compose plugin. The machine needs POSIX shell, GNU Coreutils, OpenSSL, and curl, Docker access for the installer account, and a free IPv4 loopback port. Reserve space for the compressed archive, the extracted third-party sources and both loaded images. Allow at least 3 GiB of free disk space and 512 MiB of RAM for the application. Prepare Docker and these tools before transferring the bundle to an offline host.
 
 The preceding internal candidate was qualified on Alpine Linux 3.24.4 x86-64 with Docker Engine 29.9.3 (containerd store) and Compose 5.7.2, and on Docker Desktop Linux/amd64 Engine 29.9.2 (classic store) and Compose 5.6.1 under Windows Git Bash 5.3.15. Consult the release-specific acceptance record for this archive. Older engines and other architectures have no qualification claim.
 
-## Verify the release before installation
+### Verify the release before installation
 
 Use the release attestation and independently provisioned Sigstore trust roots to authenticate the checksum record, offline archive, manifest, and image identities. Follow [release verification](RELEASE-VERIFICATION.md) before extracting the archive. The guide inside the sealed 0.1.0 archive contains an earlier OpenPGP verification procedure. The current guide uses the published GitHub Actions attestation.
-## Install
+### Install
 
 1. Obtain the archive and its SHA-256 from your authorized distributor through a trusted channel. Compare the SHA-256 before extracting or running scripts.
 2. Extract the archive to a durable directory owned by the installer account and enter that directory. Avoid moving or deleting the directory while the installation is in service.
@@ -38,7 +68,7 @@ Use the release attestation and independently provisioned Sigstore trust roots t
 
 The service binds only to IPv4 loopback. For remote operation, use an SSH local tunnel with the selected port on both ends. The UI and API accept only `localhost` or `127.0.0.1` with the installed port, and browser requests must stay on those origins. Basic Auth protects UI, assets, and API. The health endpoint reports availability without exposing workbook data. The bundle verifies and loads its two included image archives. Compose uses the verified immutable configuration ID or OCI manifest digest reported by the local Docker image store. Installation uses no registry pull or source build.
 
-## Configuration
+### Configuration
 
 The scripts share these environment variables.
 
@@ -62,11 +92,11 @@ To rotate credentials, run `./uninstall.sh` to stop the current stack. Move the 
 
 If the service returns HTTP 503 because the workbook processor is busy, wait for the active preview or comparison to finish before retrying. HTTP 504 indicates the worker reached its processing deadline. Check the input sizes and selected sheets, then retry with a smaller workbook or a smaller sheet. Keep operator credentials and real workbooks out of public support reports.
 
-## Upgrade and rollback
+### Upgrade and rollback
 
 Keep the verified archives and extracted copy of the previous release. Extract and verify the replacement in a separate durable directory, then run its `install.sh` and `smoke.sh` with the same configuration and credentials. A service restart occurs as Compose switches the images. If the checks fail, run the old release's `install.sh` and `smoke.sh` with the same configuration to restore it. Keep copies of both bundles until the change is accepted.
 
-## Uninstall
+### Uninstall
 
 Run `./uninstall.sh` from an extracted release with the installation's project and state settings. This removes the project's containers and network. It retains the installed images, extracted releases, and credential directory so the account can reinstall or roll back. Review whether any other installation uses those images before removing them. Remove credential files only after retention and reinstall needs have been resolved.
 
