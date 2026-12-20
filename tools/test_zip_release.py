@@ -67,6 +67,20 @@ class ZipReleaseTests(unittest.TestCase):
         z.check_zip(self.root / z.ZIP, self.records["MANIFEST.json"], self.root / "installed")
         self.assertTrue((self.root / "installed" / "compose.yaml").is_file())
 
+    def test_previous_zip_is_accepted_only_as_the_rollback_baseline(self):
+        baseline = "0.2.0"
+        catalog = Path(__file__).resolve().parents[1] / "releases" / baseline
+        records = {name: (catalog / name).read_bytes() for name in z.RECORDS}
+        _, _, sums = z.catalog(records, baseline)
+        old_zip, old_source = z.asset_names(baseline)
+        signed = z.predicate(records, "76a94612e3c6aafd80d2e95b76a1de02d69940d8", baseline)
+        self.assertEqual(signed["version"], baseline)
+        self.assertEqual(signed["archiveSha256"], sums[old_zip])
+        self.assertEqual(signed["correspondingSource"], {"name": old_source, "sha256": sums[old_source]})
+        for wrong_records, version in ((records, z.VERSION), (self.records, baseline), (records, "0.4.0")):
+            with self.subTest(version=version), self.assertRaises(ValueError):
+                z.catalog(wrong_records, version)
+
     def test_wrong_profile_or_source(self):
         for changed in [{"securityDisposition": {"id": "CVE-2025-66382", "accessProfile": "authenticated-loopback"}},
                         {"correspondingSourceSha256": "0"*64}, {"status": "CANDIDATE"}]:

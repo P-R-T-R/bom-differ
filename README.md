@@ -1,10 +1,26 @@
 # bom differ
 
-## v0.2.0 trusted-LAN distribution
+## Быстрый запуск v0.3.0
+
+Скачайте клиентский ZIP и распакуйте его в отдельный каталог на машине Linux/amd64 с Docker Engine и Docker Compose. Для первой загрузки двух образов нужен доступ к публичному GHCR. [Скачать ZIP v0.3.0](https://github.com/P-R-T-R/bom-differ/releases/download/v0.3.0/bom-differ-0.3.0-linux-amd64.zip) · [Проверить файлы выпуска](RELEASE-VERIFICATION.md#v030-trusted-lan-zip)
+
+Из каталога с `compose.yaml` выполните:
+
+```sh
+docker compose up -d
+```
+
+С другого компьютера в доверенной сети откройте `http://<IPv4-адрес-сервера>:8080/`. Вход в приложение не требуется. По умолчанию порт доступен на всех IPv4-интерфейсах. Чтобы изменить адрес или порт до запуска, скопируйте `.env.example` в `.env` и задайте `BOM_DIFF_CUSTOMER_BIND` или `BOM_DIFF_CUSTOMER_PORT`. Ограничьте доступ к порту доверенными пользователями.
+
+Загрузите две ведомости в формате XLSX, XLS, CSV или TSV и нажмите «Сравнить». В v0.3.0 можно редактировать и объединять позиции, проверять состав групп и копировать изменения в электронную таблицу. Порядок обновления с v0.2.0 и отката приведён в описании выпуска и в `README.md` из ZIP. [Выпуск v0.3.0](https://github.com/P-R-T-R/bom-differ/releases/tag/v0.3.0)
+
+## Архив выпусков
+
+### v0.2.0 trusted-LAN distribution
 
 The v0.2.0 package format is a lightweight Linux/amd64 ZIP. Extract it and run `docker compose up -d` from its root on the customer server. Open `http://<server-ip>:8080/` from the trusted LAN. Compose pulls the backend and gateway from public GHCR by digest. The gateway serves the trusted local network without an application password. Follow the ZIP's README for port and bind settings, updates, rollback, and removal. Access outside that trusted network requires customer-managed controls. [Version-specific integrity checks](RELEASE-VERIFICATION.md#v020-trusted-lan-zip)
 
-## v0.1.0 offline distribution
+### v0.1.0 offline distribution (архив)
 
 Compare two bills of materials by item name and copy the result into a spreadsheet. Each workbook can be XLSX, XLS, CSV or TSV and up to 10 MiB. The result shows added and removed items, old and new quantities, and the difference.
 

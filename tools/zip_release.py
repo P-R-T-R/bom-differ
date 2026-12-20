@@ -10,17 +10,58 @@ import zipfile
 from datetime import datetime
 from pathlib import Path, PurePosixPath
 
-VERSION = "0.2.0"
-PREFIX = "releases/0.2.0/"
-ZIP = "bom-differ-0.2.0-linux-amd64.zip"
-SOURCE = "bom-differ-0.2.0-linux-amd64-corresponding-source.tar.gz"
+VERSION = "0.3.0"
+ZIP_VERSIONS = ("0.2.0", VERSION)
+
+
+def asset_names(version):
+    if version not in ZIP_VERSIONS:
+        raise ValueError("Unsupported customer ZIP version")
+    base = f"bom-differ-{version}-linux-amd64"
+    return base + ".zip", base + "-corresponding-source.tar.gz"
+
+
+PREFIX = f"releases/{VERSION}/"
+ZIP, SOURCE = asset_names(VERSION)
 RECORDS = {"MANIFEST.json", "SHA256SUMS", "release-qualification.json"}
 ROLES = ("backend", "gateway")
 HASH = re.compile(r"[0-9a-f]{64}")
 REV = re.compile(r"[0-9a-f]{40}")
-NOTES = ("bom differ 0.2.0 for Linux/amd64. Extract the customer ZIP and run `docker compose up -d` "
-         "on your trusted LAN. The separate corresponding-source archive contains third-party materials. "
-         "[Verification](https://github.com/P-R-T-R/bom-differ/blob/v0.2.0/RELEASE-VERIFICATION.md#v020-trusted-lan-zip)")
+NOTES = """# Быстрый запуск BOM Differ v0.3.0
+
+1. Скачайте [bom-differ-0.3.0-linux-amd64.zip](https://github.com/P-R-T-R/bom-differ/releases/download/v0.3.0/bom-differ-0.3.0-linux-amd64.zip). Архивы GitHub «Source code» для установки не нужны.
+2. Распакуйте ZIP в отдельный каталог на сервере Linux/amd64 с Docker Engine и плагином Docker Compose.
+3. При необходимости скопируйте `.env.example` в `.env` и задайте `BOM_DIFF_CUSTOMER_PORT` или `BOM_DIFF_CUSTOMER_BIND`. По умолчанию используются порт 8080 и все IPv4-интерфейсы.
+4. В распакованном каталоге выполните `docker compose up -d`.
+5. На другом компьютере в доверенной сети откройте `http://<IPv4-адрес-сервера>:8080/`. Если изменили порт, укажите его в адресе. Вход в приложение не требуется.
+
+Для первой загрузки образов нужен доступ к публичному GHCR. Вход в GHCR не требуется.
+
+## Что нового
+
+- Выбирайте две или более позиций результата и объединяйте их вручную, в том числе позиции с разными статусами и несоседние строки.
+- Выбирайте название, редактируйте название и описание, проверяйте автоматически рассчитанные количества перед подтверждением.
+- Повторно объединяйте группы, просматривайте исходные позиции и разъединяйте группы с восстановлением индивидуальных изменений.
+- Позиции со статусом «После объединения» остаются видимыми для редактирования и разъединения. В буфер копируются только позиции со статусами «Добавлено», «Удалено» и «Изменено».
+
+## Обновление и откат
+
+Сохраните каталог v0.2.0, настройки и имя проекта Compose. Остановите старую установку командой `docker compose down` из её каталога с прежним именем проекта, если оно задавалось через `-p`. Распакуйте новый ZIP в отдельный каталог, перенесите совместимые настройки порта и адреса в `.env` при необходимости и запустите `docker compose up -d` с тем же именем проекта. Проверьте доступ и сравнение таблиц.
+
+Для отката остановите новую версию командой `docker compose down` с тем же именем проекта и запустите сохранённую версию из её каталога.
+
+## Проверка и безопасность
+
+При желании проверьте происхождение файла `SHA256SUMS`, скачанного из выпуска. На отдельном компьютере с GitHub CLI выполните:
+
+```sh
+gh attestation verify SHA256SUMS --repo P-R-T-R/bom-differ --predicate-type https://github.com/P-R-T-R/bom-differ/release-authorization/v2
+```
+
+После успешной проверки сравните SHA-256 скачанного ZIP со строкой для него в проверенном `SHA256SUMS`. Для установки приложения GitHub CLI не требуется. [Проверка комплекта выпуска](https://github.com/P-R-T-R/bom-differ/blob/v0.3.0/RELEASE-VERIFICATION.md)
+
+Для необязательной проверки скачайте файл `bom-differ-0.3.0-linux-amd64.zip.sha256` из этого выпуска и выполните `sha256sum -c bom-differ-0.3.0-linux-amd64.zip.sha256`. Подробности настройки сети, ограничения обработки и сведения о сторонних компонентах приведены в `README.md` внутри ZIP. Для доступа из недоверенной сети используйте собственную защиту доступа.
+"""
 MAX_ZIP = 32 * 1024**2
 
 
@@ -45,7 +86,7 @@ def checksums(data):
 def pins(manifest, role):
     image = manifest["images"][role]
     name = f"ghcr.io/p-r-t-r/bom-differ-{role}"
-    return {f"{name}@{image['manifestDigest']}", f"{name}:{VERSION}@{image['manifestDigest']}"}
+    return {f"{name}@{image['manifestDigest']}", f"{name}:{manifest['version']}@{image['manifestDigest']}"}
 
 
 def revision_time(value):
@@ -84,7 +125,8 @@ def public_json(data):
     return json.loads(data, object_pairs_hook=unique)
 
 
-def catalog(records):
+def catalog(records, version=VERSION):
+    archive, source = asset_names(version)
     manifest = public_json(records["MANIFEST.json"])
     q = public_json(records["release-qualification.json"])
     require(set(q) == {"schemaVersion", "version", "status", "sourceRevision", "archiveSha256", "manifestSha256",
@@ -98,20 +140,20 @@ def catalog(records):
             and all(set(i) == {"manifestDigest", "imageId", "reference"} for i in manifest["images"].values()),
             "Unexpected customer manifest fields")
     sums = checksums(records["SHA256SUMS"])
-    require(set(sums) == {ZIP, SOURCE, "MANIFEST.json"} and sums["MANIFEST.json"] == digest(records["MANIFEST.json"]),
+    require(set(sums) == {archive, source, "MANIFEST.json"} and sums["MANIFEST.json"] == digest(records["MANIFEST.json"]),
             "Unexpected stable ZIP checksum ledger")
-    require(manifest["version"] == q["version"] == VERSION and manifest["schemaVersion"] == 2
+    require(manifest["version"] == q["version"] == version and manifest["schemaVersion"] == 2
             and manifest["platform"] == "linux/amd64" and set(manifest["images"]) == set(ROLES),
             "Unexpected stable ZIP manifest")
-    require(manifest["correspondingSource"]["name"] == SOURCE
-            and manifest["correspondingSource"]["sha256"] == sums[SOURCE], "Corresponding source mismatch")
+    require(manifest["correspondingSource"]["name"] == source
+            and manifest["correspondingSource"]["sha256"] == sums[source], "Corresponding source mismatch")
     for role, image in manifest["images"].items():
         require(all(re.fullmatch(r"sha256:[0-9a-f]{64}", image[k]) for k in ("imageId", "manifestDigest"))
                 and image["reference"] in pins(manifest, role), f"Invalid {role} identity")
     require(q["status"] == "QUALIFIED_FOR_OWNER_DISPATCH" and q["schemaVersion"] == 1
             and REV.fullmatch(q["sourceRevision"])
-            and q["archiveSha256"] == sums[ZIP] and q["manifestSha256"] == sums["MANIFEST.json"]
-            and q["correspondingSourceSha256"] == sums[SOURCE]
+            and q["archiveSha256"] == sums[archive] and q["manifestSha256"] == sums["MANIFEST.json"]
+            and q["correspondingSourceSha256"] == sums[source]
             and q["images"] == {r: manifest["images"][r]["manifestDigest"] for r in ROLES},
             "Qualification differs from customer materials")
     require(set(q["imageArchiveSha256"]) == set(ROLES) and all(HASH.fullmatch(v) for v in q["imageArchiveSha256"].values())
@@ -128,13 +170,14 @@ def catalog(records):
     return manifest, q, sums
 
 
-def predicate(records, commit):
-    manifest, q, sums = catalog(records)
+def predicate(records, commit, version=VERSION):
+    archive, source = asset_names(version)
+    manifest, q, sums = catalog(records, version)
     return {
-        "schemaVersion": 2, "version": VERSION, "repository": "P-R-T-R/bom-differ", "repositoryId": 1480315618,
-        "publishCommit": commit, "runtimeRevision": q["sourceRevision"], "archiveSha256": sums[ZIP],
+        "schemaVersion": 2, "version": version, "repository": "P-R-T-R/bom-differ", "repositoryId": 1480315618,
+        "publishCommit": commit, "runtimeRevision": q["sourceRevision"], "archiveSha256": sums[archive],
         "manifestSha256": sums["MANIFEST.json"], "qualificationSha256": digest(records["release-qualification.json"]),
-        "correspondingSource": {"name": SOURCE, "sha256": sums[SOURCE]},
+        "correspondingSource": {"name": source, "sha256": sums[source]},
         "images": {role: {"name": f"ghcr.io/p-r-t-r/bom-differ-{role}", "manifestDigest": image["manifestDigest"],
                           "configDigest": image["imageId"]} for role, image in manifest["images"].items()},
         "approval": {"trigger": "workflow_dispatch", "actorId": 73823083},
