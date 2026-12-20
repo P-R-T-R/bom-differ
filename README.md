@@ -12,7 +12,7 @@ docker compose up -d
 
 С другого компьютера в доверенной сети откройте `http://<IPv4-адрес-сервера>:8080/`. Вход в приложение не требуется. По умолчанию порт доступен на всех IPv4-интерфейсах. Чтобы изменить адрес или порт до запуска, скопируйте `.env.example` в `.env` и задайте `BOM_DIFF_CUSTOMER_BIND` или `BOM_DIFF_CUSTOMER_PORT`. Ограничьте доступ к порту доверенными пользователями.
 
-Загрузите две ведомости в формате XLSX, XLS, CSV или TSV и нажмите «Сравнить». В v0.3.0 можно редактировать и объединять позиции, проверять состав групп и копировать изменения в электронную таблицу. Порядок обновления с v0.2.0 и отката приведён в описании выпуска и в `README.md` из ZIP. [Выпуск v0.3.0](https://github.com/P-R-T-R/bom-differ/releases/tag/v0.3.0)
+Загрузите две ведомости в формате XLSX, XLS, CSV или TSV и нажмите «Сравнить». В v0.3.0 можно редактировать и объединять позиции, проверять состав групп и копировать изменения в электронную таблицу. Порядок обновления с v0.2.0 и отката приведён в инструкции по установке. [Установка и откат](INSTALL.md) · [Безопасность](SECURITY.md) · [Выпуск v0.3.0](https://github.com/P-R-T-R/bom-differ/releases/tag/v0.3.0)
 
 ## Архив выпусков
 
@@ -26,7 +26,7 @@ Compare two bills of materials by item name and copy the result into a spreadshe
 
 The Linux/amd64 offline archive supplies both images, Compose, configuration, lifecycle scripts, an adopted product license and corresponding third-party sources. The backend contains readable Python modules, and the gateway serves compiled browser JavaScript. The service runs locally with authentication and binds to an IPv4 loopback address.
 
-Start with the [installation and rollback instructions](INSTALL.md). Verify the release attestation and both checksums before using the archive. See [release verification](RELEASE-VERIFICATION.md). [Release downloads](https://github.com/P-R-T-R/bom-differ/releases/tag/v0.1.0) · [Release files](RELEASE-ASSETS.md) · [Compatibility](COMPATIBILITY.md)
+Start with the [installation and rollback instructions](INSTALL.md#v010-offline-package). Verify the release attestation and both checksums before using the archive. See [release verification](RELEASE-VERIFICATION.md). [Release downloads](https://github.com/P-R-T-R/bom-differ/releases/tag/v0.1.0) · [Release files](RELEASE-ASSETS.md) · [Compatibility](COMPATIBILITY.md)
 
 The registry images use the `ghcr.io/p-r-t-r/bom-differ-backend` and `ghcr.io/p-r-t-r/bom-differ-gateway` repositories. Use the OCI digests in the verified [release manifest](MANIFEST.json) to identify the exact images. An offline installation loads them from the archive.
 
